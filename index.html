@@ -4,19 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Viaje a Japón</title>
-<meta name="theme-color" content="#d7261e">
+<meta name="description" content="Itinerario del viaje a Japón con mapa, paradas por día y rutas en Google Maps.">
+<meta name="theme-color" content="#1f2a44">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Japón">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="view-map">
 <header>
-  <h1>Viaje a Japón</h1>
+  <svg class="sun" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/></svg>
+  <div class="ttl">
+    <h1>Viaje a Japón</h1>
+    <span class="jp" lang="ja">日本の旅</span>
+  </div>
   <div id="sync" role="status">Cargando…</div>
-  <button id="btnSettings" class="ghost light" aria-label="Ajustes">Ajustes</button>
+  <button id="btnSettings" class="icon" aria-label="Ajustes" title="Ajustes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+  </button>
 </header>
 <nav id="days" aria-label="Días"></nav>
 
@@ -46,7 +58,7 @@
         <div id="picked" class="meta">Ningún lugar elegido todavía.</div>
         <label>Nombre<input id="fname" required></label>
         <div class="two">
-          <label>Día<input id="fday" type="date"></label>
+          <label>Día<select id="fday"></select></label>
           <label>Hora<input id="ftime" type="time"></label>
         </div>
         <div class="two">
@@ -65,15 +77,15 @@
 </div>
 
 <nav id="tabs" aria-label="Secciones">
-  <button data-view="map" aria-pressed="true">Mapa</button>
-  <button data-view="list" aria-pressed="false">Itinerario</button>
-  <button data-view="add" aria-pressed="false">Añadir</button>
+  <button data-view="map" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg>Mapa</button>
+  <button data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/></svg>Itinerario</button>
+  <button data-view="add" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Añadir</button>
 </nav>
 
 <dialog id="settings">
   <form method="dialog" id="sform">
     <h2>Ajustes de guardado</h2>
-    <p>Las paradas se guardan en el archivo <code>data/viaje.json</code> de tu repositorio de GitHub. Para poder editar desde este dispositivo, pega aquí una clave de GitHub (solo se guarda en este navegador).</p>
+    <p>Las paradas se guardan en el archivo <code>data/viaje.json</code> de tu repositorio de GitHub. Para poder editar desde este dispositivo, pega aquí una clave de GitHub (solo se guarda en este dispositivo).</p>
     <label>Usuario de GitHub<input id="sowner"></label>
     <label>Repositorio<input id="srepo"></label>
     <label>Clave (token)<input id="stoken" type="password" placeholder="github_pat_…"></label>
@@ -94,6 +106,7 @@
 </dialog>
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="app.js?v=4"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

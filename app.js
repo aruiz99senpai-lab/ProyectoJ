@@ -6,24 +6,28 @@ const ls = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
+const say = t => { $('msg').textContent = t; };
 
 /* ---------- Transporte ---------- */
+// kind: cómo se dibuja en el mapa. walk/road = ruta real por calles; rail/air = curva.
 const MODES = {
-  walk:       {label: 'A pie',      g: 'walking',  dash: [0.6, 1.8]},
-  metro:      {label: 'Metro',      g: 'transit',  dash: null},
-  train:      {label: 'Tren',       g: 'transit',  dash: null},
-  shinkansen: {label: 'Shinkansen', g: 'transit',  dash: null, weight: 6},
-  bus:        {label: 'Autobús',    g: 'transit',  dash: [2.5, 1.5]},
-  taxi:       {label: 'Taxi',       g: 'driving',  dash: [0.4, 1.6]},
-  plane:      {label: 'Avión',      g: null,       dash: [3, 2]},
-  other:      {label: 'Otro',       g: 'transit',  dash: [1.5, 1.5]}
+  walk:       {label: 'A pie',      g: 'walking', kind: 'walk', profile: 'foot'},
+  metro:      {label: 'Metro',      g: 'transit', kind: 'rail'},
+  train:      {label: 'Tren',       g: 'transit', kind: 'rail'},
+  shinkansen: {label: 'Shinkansen', g: 'transit', kind: 'rail'},
+  bus:        {label: 'Autobús',    g: 'transit', kind: 'road', profile: 'car'},
+  taxi:       {label: 'Taxi',       g: 'driving', kind: 'road', profile: 'car'},
+  plane:      {label: 'Avión',      g: null,      kind: 'air'},
+  other:      {label: 'Otro',       g: 'transit', kind: 'road', profile: 'car'}
 };
+const modeOf = s => MODES[s.mode] ? s.mode : 'walk';
 const modeOptions = sel => Object.entries(MODES).map(([k, m]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${m.label}</option>`).join('');
 $('fmode').innerHTML = modeOptions('walk');
 
-const COLORS = ['#d7261e', '#1f5fbf', '#0f8a5f', '#c2410c', '#7c3aed', '#0e7490', '#b4237a', '#4d5b00', '#9a3412', '#334155'];
+// Colores tradicionales japoneses: shu, ai, matcha, fuji, kincha, asagi, sakura, sumi
+const COLORS = ['#c8312b', '#26456e', '#5f7a2e', '#7b5ea7', '#b07d1f', '#2f8f9d', '#d1607a', '#3b3a36'];
 
-/* ---------- GitHub storage ---------- */
+/* ---------- Guardado en GitHub ---------- */
 const guess = (() => {
   const h = location.hostname.match(/^([^.]+)\.github\.io$/i);
   const r = location.pathname.split('/').filter(Boolean)[0];
@@ -36,37 +40,49 @@ const headers = () => Object.assign({Accept: 'application/vnd.github+json'}, cfg
 const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
 const b64enc = s => { let b = ''; new TextEncoder().encode(s).forEach(x => b += String.fromCharCode(x)); return btoa(b); };
 
-let data = ls.get('jp-data', {version: 1, stops: []}), sha = ls.get('jp-sha', null), queue = Promise.resolve(), pending = 0;
+// Pasa datos antiguos (días por fecha) al formato con días con nombre
+function migrate(d) {
+  if (!Array.isArray(d.stops)) d.stops = [];
+  if (!Array.isArray(d.days)) {
+    const keys = [...new Set(d.stops.map(s => s.day || ''))].sort((a, b) => (a || '9999').localeCompare(b || '9999'));
+    d.days = keys.map((k, i) => ({id: 'd' + (i + 1), title: k ? '' : 'Sin título', date: k}));
+    d.stops.forEach(s => { s.day = 'd' + (keys.indexOf(s.day || '') + 1); });
+    d.version = 2;
+  }
+  return d;
+}
+
+let data = migrate(ls.get('jp-data', {version: 2, days: [], stops: []})), sha = ls.get('jp-sha', null), queue = Promise.resolve(), pending = 0;
 
 async function fetchRemote() {
   if (cfg.owner && cfg.repo) {
     const r = await fetch(api() + '?ref=' + BRANCH + '&t=' + Date.now(), {headers: headers(), cache: 'no-store'});
-    if (r.ok) { const j = await r.json(); return {data: JSON.parse(b64dec(j.content)), sha: j.sha}; }
+    if (r.ok) { const j = await r.json(); return {data: migrate(JSON.parse(b64dec(j.content))), sha: j.sha}; }
     if (r.status === 401) throw new Error('La clave de GitHub no es válida o ha caducado.');
     if (r.status !== 403 && r.status !== 404) throw new Error('GitHub respondió ' + r.status);
   }
   const r = await fetch(PATH + '?t=' + Date.now(), {cache: 'no-store'});
   if (!r.ok) throw new Error('No se encontró ' + PATH);
-  return {data: await r.json(), sha: null};
+  return {data: migrate(await r.json()), sha: null};
 }
 
 function setData(d, s) {
-  data = d; if (!Array.isArray(data.stops)) data.stops = [];
+  data = migrate(d);
   if (s !== undefined) sha = s;
   ls.set('jp-data', data); ls.set('jp-sha', sha);
   render();
 }
 
-const status = (t, err) => { $('sync').textContent = t; $('sync').style.fontWeight = err ? 700 : 400; };
+const status = (t, err) => { $('sync').textContent = t; $('sync').classList.toggle('err', !!err); };
 
 async function load() {
   try { const r = await fetchRemote(); setData(r.data, r.sha); status(cfg.token ? 'Sincronizado' : 'Solo lectura'); }
-  catch (e) { status(data.stops.length ? 'Sin conexión: copia guardada' : e.message, true); render(); }
+  catch (e) { status(data.stops.length ? 'Sin conexión · copia guardada' : e.message, true); render(); }
 }
 
 // Aplica un cambio y lo guarda en GitHub; si otro dispositivo guardó antes, recarga y lo vuelve a aplicar.
 function change(mutate, okMsg) {
-  if (!cfg.token || !cfg.owner || !cfg.repo) { openSettings('Para guardar cambios necesitas configurar tu clave de GitHub.'); return Promise.resolve(false); }
+  if (!cfg.token || !cfg.owner || !cfg.repo) { openSettings(); say('Para guardar cambios configura tu clave de GitHub en Ajustes.'); render(); return Promise.resolve(false); }
   const local = structuredClone(data); mutate(local); setData(local);
   pending++; status('Guardando…');
   queue = queue.then(async () => {
@@ -79,54 +95,54 @@ function change(mutate, okMsg) {
         if (r.status === 409 || r.status === 422) continue;
         if (r.status === 401 || r.status === 403) throw new Error('La clave no tiene permiso de escritura en este repositorio.');
         if (!r.ok) throw new Error('GitHub respondió ' + r.status);
-        const j = await r.json(); setData(data, j.content.sha);
+        const j = await r.json(); setData(data, j.content.sha); status('Sincronizado');
         return true;
       } catch (e) {
-        // TypeError = fallo de red: reintenta; cualquier otro error se muestra y se recarga lo guardado
         if (e instanceof TypeError && attempt < 2) { await new Promise(r => setTimeout(r, 1500)); continue; }
-        status(e instanceof TypeError ? 'Sin conexión: no se guardó' : e.message, true);
-        say('No se pudo guardar: ' + (e instanceof TypeError ? 'sin conexión.' : e.message));
+        const m = e instanceof TypeError ? 'sin conexión.' : e.message;
+        status('No se guardó', true); say('No se pudo guardar: ' + m);
         await load(); return false;
       }
     }
-    status('Conflicto al guardar, recargado', true); await load(); return false;
-  }).finally(() => { if (--pending === 0 && !/No se pudo|clave|GitHub|Conflicto/.test($('sync').textContent)) status('Sincronizado'); });
+    status('Conflicto al guardar', true); await load(); return false;
+  }).finally(() => { pending--; });
   return queue;
 }
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !pending) load(); });
 
-/* ---------- Settings ---------- */
-function openSettings(note) {
+/* ---------- Ajustes ---------- */
+function openSettings() {
   $('sowner').value = cfg.owner; $('srepo').value = cfg.repo; $('stoken').value = cfg.token;
-  if (note) say(note);
-  $('settings').showModal();
+  if (!$('settings').open) $('settings').showModal();
 }
-$('btnSettings').onclick = () => openSettings();
+$('btnSettings').onclick = openSettings;
 $('sform').addEventListener('submit', e => {
   if (e.submitter?.value !== 'save') return;
   cfg = {owner: $('sowner').value.trim(), repo: $('srepo').value.trim(), token: $('stoken').value.trim()};
   ls.set('jp-cfg', cfg); sha = null; load();
 });
 
-/* ---------- Helpers de días y orden ---------- */
+/* ---------- Días ---------- */
 const WD = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], MON = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const fmt = s => { const d = pd(s); return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]; };
-const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 
+// Lista de días en orden, cada uno con sus paradas; las paradas sin día van al final
 function groups() {
-  const g = new Map();
-  [...data.stops].sort((a, b) => (a.day || '9999').localeCompare(b.day || '9999') || (a.order ?? 0) - (b.order ?? 0))
-    .forEach(s => { const k = s.day || ''; if (!g.has(k)) g.set(k, []); g.get(k).push(s); });
-  return g;
+  const out = data.days.map((d, i) => ({...d, num: i + 1, color: COLORS[i % COLORS.length], stops: []}));
+  const idx = new Map(out.map(d => [d.id, d]));
+  let orphan = null;
+  [...data.stops].sort(byOrder).forEach(s => {
+    let g = idx.get(s.day);
+    if (!g) { if (!orphan) orphan = {id: '', title: 'Sin día', date: '', num: 0, color: '#8a8478', stops: []}; g = orphan; }
+    g.stops.push(s);
+  });
+  if (orphan) out.push(orphan);
+  return out;
 }
-function dayInfo() {
-  const keys = [...groups().keys()], dated = keys.filter(Boolean), first = dated[0];
-  const info = {};
-  keys.forEach((k, i) => info[k] = {num: k ? Math.round((pd(k) - pd(first)) / 864e5) + 1 : 0, color: COLORS[i % COLORS.length], label: k ? 'Día ' + (Math.round((pd(k) - pd(first)) / 864e5) + 1) : 'Sin fecha'});
-  return info;
-}
+const dayLabel = g => g.num ? 'Día ' + g.num + (g.title ? ' · ' + g.title : '') : g.title;
 const nextOrder = (stops, day) => Math.max(0, ...stops.filter(s => (s.day || '') === (day || '')).map(s => s.order ?? 0)) + 1;
 
 /* ---------- Google Maps ---------- */
@@ -134,17 +150,15 @@ const MAPS = 'https://www.google.com/maps/';
 const gq = s => (s.query || '').trim() || s.name;
 const placeUrl = s => MAPS + 'search/?api=1&query=' + encodeURIComponent(gq(s));
 const legUrl = (a, b) => {
-  const m = MODES[b.mode] || MODES.walk;
+  const m = MODES[modeOf(b)];
   const p = new URLSearchParams({api: '1', origin: gq(a), destination: gq(b)});
   if (m.g) p.set('travelmode', m.g);
   return MAPS + 'dir/?' + p;
 };
-
-// Ruta completa del día: Google Maps admite como mucho 9 paradas intermedias por enlace
-// y no admite paradas intermedias en transporte público, así que la ruta del día va a pie
-// (cada tramo concreto se abre con su transporte en "Cómo ir").
-function dayUrls(day) {
-  const pts = day.filter(s => !s.done);
+// Ruta completa del día. Google Maps admite 9 paradas intermedias por enlace y no admite
+// paradas intermedias en transporte público, así que la ruta del día va a pie.
+function dayUrls(stops) {
+  const pts = stops.filter(s => !s.done);
   if (pts.length < 2) return [];
   const out = [];
   for (let i = 0; i < pts.length - 1; i += 10) {
@@ -155,10 +169,61 @@ function dayUrls(day) {
   return out;
 }
 
+/* ---------- Recorridos reales (OSRM de OpenStreetMap, sin clave) ---------- */
+let routes = ls.get('jp-routes', {});
+const routeKey = (a, b, profile) => [profile, a.lat.toFixed(5), a.lng.toFixed(5), b.lat.toFixed(5), b.lng.toFixed(5)].join(',');
+const wanted = new Set();
+let routing = false;
+async function pumpRoutes() {
+  if (routing) return; routing = true;
+  try {
+    for (const key of wanted) {
+      wanted.delete(key);
+      if (routes[key]) continue;
+      const [profile, la, lo, lb, lob] = key.split(',');
+      try {
+        const r = await fetch(`https://routing.openstreetmap.de/routed-${profile}/route/v1/driving/${lo},${la};${lob},${lb}?overview=full&geometries=geojson`);
+        const j = await r.json();
+        const rt = j.routes?.[0];
+        routes[key] = rt ? {c: rt.geometry.coordinates.map(p => [+p[0].toFixed(5), +p[1].toFixed(5)]), d: Math.round(rt.distance), t: Math.round(rt.duration)} : {none: true};
+      } catch { continue; }
+      ls.set('jp-routes', routes);
+      drawLegs(); renderLegInfo();
+      await new Promise(r => setTimeout(r, 300));
+    }
+  } finally { routing = false; }
+}
+// Curva suave para trenes y aviones (no hay rutas ferroviarias públicas gratuitas)
+function arc(a, b) {
+  const [x1, y1] = [a.lng, a.lat], [x2, y2] = [b.lng, b.lat];
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+  const cx = mx - dy * .18, cy = my + dx * .18, pts = [];
+  for (let i = 0; i <= 32; i++) {
+    const t = i / 32, u = 1 - t;
+    pts.push([u * u * x1 + 2 * u * t * cx + t * t * x2, u * u * y1 + 2 * u * t * cy + t * t * y2]);
+  }
+  return pts;
+}
+function legGeometry(a, b) {
+  const m = MODES[modeOf(b)];
+  if (!m.profile) return {coords: arc(a, b)};
+  const key = routeKey(a, b, m.profile), r = routes[key];
+  if (r?.c) return {coords: r.c, dist: r.d, time: r.t};
+  if (!r) { wanted.add(key); setTimeout(pumpRoutes, 0); }
+  return {coords: [[a.lng, a.lat], [b.lng, b.lat]]};
+}
+const km = d => d >= 1000 ? (d / 1000).toFixed(1).replace('.', ',') + ' km' : Math.round(d / 10) * 10 + ' m';
+const mins = t => t >= 3600 ? Math.floor(t / 3600) + ' h ' + Math.round(t % 3600 / 60) + ' min' : Math.max(1, Math.round(t / 60)) + ' min';
+const legInfo = (a, b) => {
+  const m = MODES[modeOf(b)];
+  const r = a && a.lat != null && b.lat != null && m.profile ? routes[routeKey(a, b, m.profile)] : null;
+  return r?.d ? km(r.d) + (m.kind === 'walk' ? ' · ' + mins(r.t) : '') : '';
+};
+
 /* ---------- Mapa (MapLibre + OpenFreeMap, sin clave) ---------- */
 const map = new maplibregl.Map({
-  container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
-  center: [135.77, 35.0], zoom: 11, attributionControl: {compact: true}, cooperativeGestures: false
+  container: 'map', style: 'https://tiles.openfreemap.org/styles/positron',
+  center: [135.6, 34.85], zoom: 9, attributionControl: {compact: true}
 });
 map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
 map.addControl(new maplibregl.GeolocateControl({positionOptions: {enableHighAccuracy: true}, trackUserLocation: true}), 'top-right');
@@ -166,116 +231,165 @@ map.addControl(new maplibregl.GeolocateControl({positionOptions: {enableHighAccu
 // Etiquetas en español; si no hay traducción, en romaji; si no, el nombre original
 const LABEL = ['coalesce', ['get', 'name:es'], ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name']];
 let mapReady = false;
-map.on('load', () => {
+map.once('style.load', () => {
   for (const l of map.getStyle().layers) {
     const tf = l.layout && l.layout['text-field'];
     if (tf && JSON.stringify(tf).includes('name')) map.setLayoutProperty(l.id, 'text-field', LABEL);
+    // Tonos de papel washi, agua añil y parques verde musgo
+    if (l.type === 'background') map.setPaintProperty(l.id, 'background-color', '#f4efe4');
+    else if (l.type === 'fill' && /water/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#c6d6df');
+    else if (l.type === 'fill' && /park|wood|grass/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#e2e6cf');
   }
   map.addSource('legs', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
-  map.addLayer({id: 'legs-casing', type: 'line', source: 'legs', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#ffffff', 'line-width': 8, 'line-opacity': .9}});
-  for (const [k, m] of Object.entries(MODES)) {
-    const paint = {'line-color': ['get', 'color'], 'line-width': m.weight || 4.5};
-    if (m.dash) paint['line-dasharray'] = m.dash;
-    map.addLayer({id: 'leg-' + k, type: 'line', source: 'legs', filter: ['==', ['get', 'mode'], k], layout: {'line-cap': m.dash ? 'butt' : 'round', 'line-join': 'round'}, paint});
-    map.on('click', 'leg-' + k, e => {
+  const lay = (id, filter, paint, layout = {}) => map.addLayer({id, type: 'line', source: 'legs', filter, layout: Object.assign({'line-join': 'round'}, layout), paint});
+  const k = v => ['==', ['get', 'kind'], v];
+  lay('legs-casing', ['!=', ['get', 'kind'], 'walk'], {'line-color': '#fffdf8', 'line-width': 9, 'line-opacity': .95}, {'line-cap': 'round'});
+  lay('leg-road', k('road'), {'line-color': ['get', 'color'], 'line-width': 5}, {'line-cap': 'round'});
+  lay('leg-walk', k('walk'), {'line-color': ['get', 'color'], 'line-width': 5, 'line-dasharray': [0, 1.6]}, {'line-cap': 'round'});
+  lay('leg-rail', k('rail'), {'line-color': ['get', 'color'], 'line-width': 6});
+  lay('leg-rail-ties', k('rail'), {'line-color': '#fffdf8', 'line-width': 2, 'line-dasharray': [2, 2]});
+  lay('leg-air', k('air'), {'line-color': ['get', 'color'], 'line-width': 3, 'line-dasharray': [3, 2]});
+  for (const id of ['leg-road', 'leg-walk', 'leg-rail', 'leg-air']) {
+    map.on('click', id, e => {
       if (picking) return;
       const f = e.features[0].properties;
-      new maplibregl.Popup({offset: 8}).setLngLat(e.lngLat).setHTML(`<b>${esc(m.label)}</b>${f.notes ? '<br>' + esc(f.notes) : ''}<br><a href="${esc(f.url)}" target="_blank" rel="noopener">Cómo ir en Google Maps</a>`).addTo(map);
+      new maplibregl.Popup({offset: 8}).setLngLat(e.lngLat).setHTML(`<b>${esc(f.label)}</b>${f.info ? ' · ' + esc(f.info) : ''}${f.notes ? '<br>' + esc(f.notes) : ''}<br><a href="${esc(f.url)}" target="_blank" rel="noopener">Cómo ir en Google Maps</a>`).addTo(map);
     });
-    map.on('mouseenter', 'leg-' + k, () => map.getCanvas().style.cursor = 'pointer');
-    map.on('mouseleave', 'leg-' + k, () => map.getCanvas().style.cursor = '');
+    map.on('mouseenter', id, () => map.getCanvas().style.cursor = 'pointer');
+    map.on('mouseleave', id, () => map.getCanvas().style.cursor = '');
   }
-  mapReady = true; drawMap();
+  mapReady = true; drawLegs();
 });
 
 let tempMarker = null, markers = {}, fitted = false;
 let selected = ls.get('jp-day', 'all');
+let hashDay = +(location.hash.match(/^#dia-(\d+)$/) || [])[1] || 0; // #dia-2 abre ese día
+const visibleGroups = () => groups().filter(g => selected === 'all' || g.id === selected);
 
 function pinEl(color, text, cls) {
   const el = document.createElement('div');
   el.className = 'pin' + (cls ? ' ' + cls : '');
-  if (color) el.style.background = color;
-  const sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp);
+  if (color) el.style.setProperty('--c', color);
+  el.textContent = text;
   return el;
+}
+
+function drawLegs() {
+  if (!mapReady) return;
+  const features = [];
+  for (const g of visibleGroups()) {
+    g.stops.forEach((s, i) => {
+      const prev = g.stops[i - 1];
+      if (!prev || prev.lat == null || s.lat == null) return;
+      const m = MODES[modeOf(s)], geo = legGeometry(prev, s);
+      features.push({type: 'Feature', properties: {color: g.color, kind: m.kind, label: m.label, notes: s.legNotes || '', info: legInfo(prev, s), url: legUrl(prev, s)}, geometry: {type: 'LineString', coordinates: geo.coords}});
+    });
+  }
+  map.getSource('legs').setData({type: 'FeatureCollection', features});
 }
 
 function drawMap() {
   Object.values(markers).forEach(m => m.remove()); markers = {};
-  const info = dayInfo(), features = [], bounds = new maplibregl.LngLatBounds();
-  let routeDay = null;
-  for (const [k, day] of groups()) {
-    if (selected !== 'all' && selected !== k) continue;
-    routeDay = routeDay === null ? day : false;
-    const color = info[k].color;
-    day.forEach((s, i) => {
+  const bounds = new maplibregl.LngLatBounds(), vis = visibleGroups();
+  for (const g of vis) {
+    g.stops.forEach((s, i) => {
       if (s.lat == null) return;
       const ll = [s.lng, s.lat]; bounds.extend(ll);
-      const prev = day[i - 1];
-      if (prev && prev.lat != null) features.push({type: 'Feature', properties: {color, mode: MODES[s.mode] ? s.mode : 'walk', notes: s.legNotes || '', url: legUrl(prev, s)}, geometry: {type: 'LineString', coordinates: [[prev.lng, prev.lat], ll]}});
-      const popup = new maplibregl.Popup({offset: 22}).setHTML(
-        `<b>${i + 1}. ${esc(s.name)}</b><br>${esc(info[k].label)}${s.time ? ' · ' + esc(s.time) : ''}${s.notes ? '<br>' + esc(s.notes) : ''}<br><a href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
-      markers[s.id] = new maplibregl.Marker({element: pinEl(color, String(i + 1), s.done ? 'done' : ''), anchor: 'bottom', offset: [0, -4]}).setLngLat(ll).setPopup(popup).addTo(map);
+      const popup = new maplibregl.Popup({offset: 20}).setHTML(
+        `<b>${i + 1}. ${esc(s.name)}</b><br><span class="pday">${esc(dayLabel(g))}${s.time ? ' · ' + esc(s.time) : ''}</span>${s.notes ? '<br>' + esc(s.notes) : ''}<br><a href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+      markers[s.id] = new maplibregl.Marker({element: pinEl(g.color, String(i + 1), s.done ? 'done' : '')}).setLngLat(ll).setPopup(popup).addTo(map);
     });
   }
-  if (mapReady) map.getSource('legs').setData({type: 'FeatureCollection', features});
+  drawLegs();
 
-  // Botón flotante con la ruta del día (cuando se ve un solo día)
-  const urls = routeDay ? dayUrls(routeDay) : [];
-  $('maproute').innerHTML = urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' (' + (j + 1) + '/' + urls.length + ')' : ''}</a>`).join('')
-    || (routeDay === false ? '<span class="btn ghost" style="font-weight:500">Elige un día arriba para ver su ruta</span>' : '');
+  // Botón flotante con la ruta del día cuando se ve un solo día
+  const one = vis.length === 1 ? vis[0] : null, urls = one ? dayUrls(one.stops) : [];
+  $('maproute').innerHTML = urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' ' + (j + 1) + '/' + urls.length : ''}</a>`).join('')
+    || (vis.length > 1 ? '<span class="hint">Elige un día arriba para abrir su ruta en Google Maps</span>' : '');
 
   if (!bounds.isEmpty() && (!fitted || drawMap.refit)) {
-    map.fitBounds(bounds, {padding: {top: 50, bottom: 90, left: 40, right: 60}, maxZoom: 15, duration: fitted ? 600 : 0});
+    map.fitBounds(bounds, {padding: {top: 60, bottom: 110, left: 40, right: 60}, maxZoom: 15, duration: fitted ? 700 : 0});
     fitted = true; drawMap.refit = false;
   }
 }
 
-/* ---------- Lista ---------- */
-let editing = null, armed = null, picked = null;
+/* ---------- Itinerario ---------- */
+let editing = null, armed = null, picked = null, editDay = null;
 
-function renderDays() {
-  const info = dayInfo(), keys = [...groups().keys()];
+function renderDays(gs) {
   $('days').innerHTML = `<button data-day="all" aria-pressed="${selected === 'all'}">Todo el viaje</button>` +
-    keys.map(k => `<button data-day="${esc(k)}" aria-pressed="${selected === k}"><span class="dot" style="background:${info[k].color}"></span>${esc(info[k].label)}${k ? ' · ' + esc(fmt(k)) : ''}</button>`).join('');
+    gs.map(g => `<button data-day="${esc(g.id)}" aria-pressed="${selected === g.id}"><span class="dot" style="background:${g.color}"></span>${esc(g.num ? 'Día ' + g.num : g.title)}${g.title && g.num ? ' · ' + esc(g.title) : ''}</button>`).join('');
 }
 $('days').addEventListener('click', e => {
   const b = e.target.closest('button[data-day]'); if (!b) return;
   selected = b.dataset.day; ls.set('jp-day', selected); drawMap.refit = true; render();
-  if (selected && selected !== 'all') $('fday').value = selected;
+  if (selected !== 'all') $('fday').value = selected;
 });
 
+function dayOptions(sel) {
+  return data.days.map((d, i) => `<option value="${esc(d.id)}"${d.id === sel ? ' selected' : ''}>Día ${i + 1}${d.title ? ' · ' + esc(d.title) : ''}</option>`).join('') + `<option value=""${!sel ? ' selected' : ''}>Sin día</option>`;
+}
+
+// Actualiza solo las distancias de los tramos, sin redibujar la lista (no interrumpe un arrastre)
+function renderLegInfo() {
+  document.querySelectorAll('[data-leginfo]').forEach(el => {
+    const [a, b] = el.dataset.leginfo.split('|').map(id => data.stops.find(s => s.id === id));
+    if (a && b) el.textContent = legInfo(a, b);
+  });
+}
+
+const sortables = [];
 function render() {
-  if (selected !== 'all' && !groups().has(selected)) selected = 'all';
-  renderDays(); drawMap();
-  const info = dayInfo(), g = groups();
-  if (!data.stops.length) { $('list').innerHTML = '<div class="empty">Aún no hay paradas. Busca un lugar o elígelo en el mapa para añadir la primera.</div>'; return; }
+  if (hashDay && data.days[hashDay - 1]) { selected = data.days[hashDay - 1].id; hashDay = 0; drawMap.refit = true; }
+  const gs = groups();
+  if (selected !== 'all' && !gs.some(g => g.id === selected)) selected = 'all';
+  renderDays(gs); drawMap();
+  const cur = $('fday').value || (selected !== 'all' ? selected : data.days[0]?.id || '');
+  $('fday').innerHTML = dayOptions(cur);
+
   let html = '';
-  for (const [k, day] of g) {
-    if (selected !== 'all' && selected !== k) continue;
-    const urls = dayUrls(day);
-    html += `<div class="day"><div class="dayh"><h3>${esc(info[k].label)}${k ? '<small>' + esc(fmt(k)) + '</small>' : ''}</h3></div>`;
-    if (urls.length) html += `<div class="route">${urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' (' + (j + 1) + '/' + urls.length + ')' : ''}</a><button class="ghost" data-copy="${esc(u)}">Copiar enlace</button>`).join('')}</div>`;
-    day.forEach((s, i) => {
-      if (i > 0) {
-        const m = MODES[s.mode] || MODES.walk;
-        html += `<div class="leg"><select data-a="mode" data-id="${esc(s.id)}" aria-label="Transporte hasta ${esc(s.name)}">${modeOptions(s.mode || 'walk')}</select>${s.legNotes ? `<span>${esc(s.legNotes)}</span>` : ''}${m.g ? `<a class="btn ghost" href="${esc(legUrl(day[i - 1], s))}" target="_blank" rel="noopener">Cómo ir</a>` : ''}</div>`;
-      }
-      html += `<div class="stop${s.done ? ' done' : ''}"><span class="n" data-a="focus" data-id="${esc(s.id)}" style="background:${info[k].color}">${i + 1}</span><div>
-        <div class="t" data-a="focus" data-id="${esc(s.id)}">${esc(s.name)}</div>
-        ${s.time ? `<div class="meta">${esc(s.time)}</div>` : ''}
-        ${s.notes ? `<div class="notes">${esc(s.notes)}</div>` : ''}
+  for (const g of gs) {
+    if (selected !== 'all' && selected !== g.id) continue;
+    const urls = dayUrls(g.stops);
+    html += `<section class="day" style="--c:${g.color}">
+      <div class="dayh"><span class="hanko">${g.num || '・'}</span><div class="dt"><h3>${esc(g.num ? 'Día ' + g.num : g.title)}${g.title && g.num ? `<span>${esc(g.title)}</span>` : ''}</h3>${g.date ? `<small>${esc(fmt(g.date))}</small>` : ''}</div>${g.id ? `<button class="ghost sm" data-day-edit="${esc(g.id)}">${editDay === g.id ? 'Cerrar' : 'Editar día'}</button>` : ''}</div>`;
+    if (editDay === g.id) {
+      html += `<form class="dayform" data-day-form="${esc(g.id)}"><div class="two"><label>Nombre<input name="title" value="${esc(g.title)}" placeholder="Kioto"></label><label>Fecha<input name="date" type="date" value="${esc(g.date)}"></label></div>
+        <div class="row"><button>Guardar</button><button type="button" class="ghost" data-day-move="-1" ${g.num > 1 ? '' : 'disabled'}>Antes</button><button type="button" class="ghost" data-day-move="1" ${g.num < data.days.length ? '' : 'disabled'}>Después</button>
+        <button type="button" class="${armed === 'day:' + g.id ? 'confirm' : 'ghost'}" data-day-del="${esc(g.id)}">${armed === 'day:' + g.id ? (g.stops.length ? '¿Borrar con ' + g.stops.length + ' paradas?' : '¿Borrar día?') : 'Borrar día'}</button></div></form>`;
+    }
+    if (urls.length) html += `<div class="route">${urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' ' + (j + 1) + '/' + urls.length : ''}</a><button class="ghost" data-copy="${esc(u)}">Copiar enlace</button>`).join('')}</div>`;
+    html += `<ol class="stops" data-day="${esc(g.id)}">`;
+    g.stops.forEach((s, i) => {
+      const m = MODES[modeOf(s)], prev = g.stops[i - 1];
+      html += `<li class="stop${s.done ? ' done' : ''}" data-id="${esc(s.id)}">
+        <div class="leg"><span class="mode m-${m.kind}"></span><select data-a="mode" data-id="${esc(s.id)}" aria-label="Transporte hasta ${esc(s.name)}">${modeOptions(modeOf(s))}</select>${prev ? `<span class="meta" data-leginfo="${esc(prev.id)}|${esc(s.id)}">${esc(legInfo(prev, s))}</span>` : ''}${s.legNotes ? `<span class="meta">${esc(s.legNotes)}</span>` : ''}${prev && m.g ? `<a class="btn ghost sm" href="${esc(legUrl(prev, s))}" target="_blank" rel="noopener">Cómo ir</a>` : ''}</div>
+        <div class="card"><span class="grip" aria-label="Arrastrar para mover" title="Arrastrar para mover"><i></i><i></i><i></i></span>
+        <span class="n" data-a="focus" data-id="${esc(s.id)}">${i + 1}</span>
+        <div class="body"><div class="t" data-a="focus" data-id="${esc(s.id)}">${esc(s.name)}</div>
+        ${s.time ? `<div class="meta">${esc(s.time)}</div>` : ''}${s.notes ? `<div class="notes">${esc(s.notes)}</div>` : ''}
         <div class="acts">
-          <button class="ghost" data-a="up" data-id="${esc(s.id)}" aria-label="Subir" ${i ? '' : 'disabled'}>↑</button>
-          <button class="ghost" data-a="down" data-id="${esc(s.id)}" aria-label="Bajar" ${i < day.length - 1 ? '' : 'disabled'}>↓</button>
-          <a class="btn ghost" href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Google Maps</a>
-          <button class="ghost" data-a="done" data-id="${esc(s.id)}">${s.done ? 'Desmarcar' : 'Visitado'}</button>
-          <button class="ghost" data-a="edit" data-id="${esc(s.id)}">Editar</button>
-          <button class="${armed === s.id ? 'confirm' : 'ghost'}" data-a="del" data-id="${esc(s.id)}">${armed === s.id ? '¿Borrar?' : 'Borrar'}</button>
-        </div></div></div>`;
+          <a class="btn ghost sm" href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Maps</a>
+          <button class="ghost sm" data-a="done" data-id="${esc(s.id)}">${s.done ? 'Desmarcar' : 'Visitado'}</button>
+          <button class="ghost sm" data-a="edit" data-id="${esc(s.id)}">Editar</button>
+          <button class="${armed === s.id ? 'confirm' : 'ghost'} sm" data-a="del" data-id="${esc(s.id)}">${armed === s.id ? '¿Borrar?' : 'Borrar'}</button>
+        </div></div></div></li>`;
     });
-    html += '</div>';
+    html += `</ol>${g.stops.length ? '' : '<p class="meta emptyday">Sin paradas. Arrastra una aquí o añádela desde «Añadir».</p>'}</section>`;
   }
+  html += `<button class="ghost wide" id="addDay">+ Añadir día</button>`;
   $('list').innerHTML = html;
+
+  // Arrastrar paradas (por el asa) para reordenarlas o pasarlas a otro día
+  sortables.splice(0).forEach(s => s.destroy());
+  if (window.Sortable) document.querySelectorAll('ol.stops').forEach(ol => sortables.push(Sortable.create(ol, {
+    group: 'stops', handle: '.grip', animation: 160, ghostClass: 'ghosting', chosenClass: 'chosen',
+    onEnd: ev => {
+      if (ev.from === ev.to && ev.oldIndex === ev.newIndex) return;
+      const plan = [...document.querySelectorAll('ol.stops')].map(o => ({day: o.dataset.day, ids: [...o.children].map(li => li.dataset.id)}));
+      change(d => plan.forEach(p => p.ids.forEach((id, i) => { const s = d.stops.find(x => x.id === id); if (s) { s.day = p.day; s.order = i + 1; } })), 'Reordenar paradas');
+    }
+  })));
 }
 
 $('list').addEventListener('change', e => {
@@ -284,15 +398,42 @@ $('list').addEventListener('change', e => {
   change(d => { const s = d.stops.find(x => x.id === id); if (s) s.mode = mode; }, 'Cambiar transporte');
 });
 
+$('list').addEventListener('submit', e => {
+  const f = e.target.closest('form[data-day-form]'); if (!f) return;
+  e.preventDefault();
+  const id = f.dataset.dayForm, title = f.elements.title.value.trim(), date = f.elements.date.value;
+  editDay = null;
+  change(d => { const x = d.days.find(y => y.id === id); if (x) Object.assign(x, {title, date}); }, 'Editar día');
+});
+
 $('list').addEventListener('click', async e => {
-  const c = e.target.closest('[data-copy]');
+  const t = e.target;
+  const c = t.closest('[data-copy]');
   if (c) {
-    try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'Copiado'; }
-    catch { c.textContent = 'No se pudo copiar'; }
-    setTimeout(() => c.textContent = 'Copiar enlace', 2000);
+    try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'Copiado'; } catch { c.textContent = 'No se pudo copiar'; }
+    setTimeout(() => c.textContent = 'Copiar enlace', 2000); return;
+  }
+  if (t.closest('#addDay')) {
+    const id = 'd' + Date.now().toString(36);
+    editDay = id; change(d => d.days.push({id, title: '', date: ''}), 'Añadir día'); return;
+  }
+  const de = t.closest('[data-day-edit]');
+  if (de) { editDay = editDay === de.dataset.dayEdit ? null : de.dataset.dayEdit; armed = null; render(); return; }
+  const mv = t.closest('[data-day-move]');
+  if (mv) {
+    const id = mv.closest('form').dataset.dayForm, dir = +mv.dataset.dayMove;
+    change(d => { const i = d.days.findIndex(x => x.id === id), j = i + dir; if (i >= 0 && d.days[j]) [d.days[i], d.days[j]] = [d.days[j], d.days[i]]; }, 'Mover día');
     return;
   }
-  const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'SELECT') return;
+  const dd = t.closest('[data-day-del]');
+  if (dd) {
+    const id = dd.dataset.dayDel;
+    if (armed !== 'day:' + id) { armed = 'day:' + id; render(); return; }
+    armed = null; editDay = null; if (selected === id) selected = 'all';
+    change(d => { d.days = d.days.filter(x => x.id !== id); d.stops = d.stops.filter(x => x.day !== id); }, 'Borrar día');
+    return;
+  }
+  const b = t.closest('[data-a]'); if (!b || b.tagName === 'SELECT') return;
   const id = b.dataset.id, a = b.dataset.a, s = data.stops.find(x => x.id === id); if (!s) return;
   if (a !== 'del' && armed) { armed = null; render(); }
   if (a === 'focus') {
@@ -301,7 +442,7 @@ $('list').addEventListener('click', async e => {
   } else if (a === 'edit') {
     editing = id; picked = {lat: s.lat, lng: s.lng, query: s.query};
     $('fname').value = s.name; $('fday').value = s.day || ''; $('ftime').value = s.time || '';
-    $('fmode').value = s.mode || 'walk'; $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || '';
+    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || '';
     $('ftitle').textContent = 'Editar parada'; $('fsave').textContent = 'Guardar cambios'; $('fcancel').hidden = false;
     showPicked(); showView('add'); $('formbox').scrollIntoView({behavior: 'smooth'}); say('Puedes buscar otro lugar o elegirlo en el mapa para cambiar la ubicación.');
   } else if (a === 'done') {
@@ -310,19 +451,10 @@ $('list').addEventListener('click', async e => {
     if (armed !== id) { armed = id; render(); setTimeout(() => { if (armed === id) { armed = null; render(); } }, 4000); return; }
     armed = null; if (editing === id) resetForm();
     change(d => { d.stops = d.stops.filter(x => x.id !== id); }, 'Borrar ' + s.name);
-  } else if (a === 'up' || a === 'down') {
-    change(d => {
-      const day = [...d.stops].filter(x => (x.day || '') === (s.day || '')).sort((p, q) => (p.order ?? 0) - (q.order ?? 0));
-      day.forEach((x, i) => x.order = i + 1);
-      const i = day.findIndex(x => x.id === id), j = a === 'up' ? i - 1 : i + 1;
-      if (i < 0 || !day[j]) return;
-      [day[i].order, day[j].order] = [day[j].order, day[i].order];
-    }, 'Reordenar paradas');
   }
 });
 
 /* ---------- Búsqueda (OpenStreetMap Nominatim) ---------- */
-const say = t => { $('msg').textContent = t; };
 const shortQuery = r => {
   const a = r.address || {}, city = a.city || a.town || a.village || a.county || a.state || '';
   const name = r.name || (r.display_name || '').split(',')[0];
@@ -338,7 +470,7 @@ $('search').addEventListener('submit', async e => {
     const u = 'https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q, format: 'jsonv2', addressdetails: '1', countrycodes: 'jp', 'accept-language': 'es,en', limit: '6', viewbox: [c.lng - 1, c.lat + 1, c.lng + 1, c.lat - 1].join(',')});
     results = await (await fetch(u)).json();
     $('results').innerHTML = results.length ? results.map((r, i) => `<button type="button" data-i="${i}">${esc(r.name || r.display_name.split(',')[0])}<small>${esc(r.display_name)}</small></button>`).join('')
-      : '<p class="meta">Sin resultados. Prueba en inglés o con la ciudad (por ejemplo "Kinkakuji Kyoto"), o elige el punto en el mapa.</p>';
+      : '<p class="meta">Sin resultados. Prueba en inglés o con la ciudad (por ejemplo «Kinkakuji Kyoto»), o elige el punto en el mapa.</p>';
   } catch { $('results').innerHTML = '<p class="meta">No se pudo buscar. Revisa la conexión o elige el punto en el mapa.</p>'; }
 });
 $('results').addEventListener('click', e => {
@@ -371,7 +503,7 @@ function setPicked(lat, lng, query, name) {
   if (name && (!$('fname').value || !editing)) $('fname').value = name;
   showPicked();
   if (tempMarker) tempMarker.remove();
-  tempMarker = new maplibregl.Marker({element: pinEl(null, '+', 'new'), anchor: 'bottom', offset: [0, -4]}).setLngLat([lng, lat]).addTo(map);
+  tempMarker = new maplibregl.Marker({element: pinEl(null, '+', 'new')}).setLngLat([lng, lat]).addTo(map);
   map.flyTo({center: [lng, lat], zoom: Math.max(map.getZoom(), 15)});
 }
 function showPicked() {
@@ -379,10 +511,10 @@ function showPicked() {
 }
 
 function resetForm() {
-  editing = null; picked = null; $('f').reset(); $('fmode').value = 'walk';
+  const day = $('fday').value;
+  editing = null; picked = null; $('f').reset(); $('fmode').value = 'walk'; $('fday').value = day;
   $('ftitle').textContent = 'Añadir parada'; $('fsave').textContent = 'Añadir parada'; $('fcancel').hidden = true;
   if (tempMarker) { tempMarker.remove(); tempMarker = null; }
-  if (selected && selected !== 'all') $('fday').value = selected;
   showPicked();
 }
 $('fcancel').onclick = () => { resetForm(); say(''); };
@@ -400,20 +532,23 @@ $('f').addEventListener('submit', async e => {
   } else {
     const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const ok = await change(d => { d.stops.push(Object.assign({id, done: false, order: nextOrder(d.stops, v.day)}, v)); }, 'Añadir ' + name);
-    if (ok !== false) { say('Parada añadida.'); const day = v.day; resetForm(); $('fday').value = day; }
+    if (ok !== false) { say('Parada añadida.'); resetForm(); }
   }
 });
 
-/* ---------- Inicio ---------- */
 /* ---------- Vistas en móvil: Mapa / Itinerario / Añadir ---------- */
 function showView(v) {
-  document.body.className = document.body.className.replace(/\bview-\w+/, '') + ' view-' + v;
+  ['map', 'list', 'add'].forEach(x => document.body.classList.toggle('view-' + x, x === v));
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   if (v === 'map') requestAnimationFrame(() => map.resize());
   else $('panel').scrollTop = 0;
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) { if (picking) setPicking(false); showView(b.dataset.view); } });
-if (!$('fday').value && selected !== 'all') $('fday').value = selected;
+
+/* ---------- Inicio ---------- */
 render();
 load();
+if (location.hash === '#itinerario') showView('list');
+else if (location.hash === '#anadir') showView('add');
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

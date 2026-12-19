@@ -1,97 +1,131 @@
-:root{color-scheme:light;--bg:#ffffff;--card:#f5f3ef;--line:#e3dfd8;--ink:#1a1a22;--soft:#5d5d68;--red:#d7261e;--ind:#1f3a68;--tabs:0px}
+/* Paleta tradicional: washi (papel), sumi (tinta), shu (bermellón de los torii), ai (añil), kin (oro viejo) */
+:root{color-scheme:light;--washi:#f6f1e6;--paper:#fffdf8;--line:#e4dccb;--sumi:#1d1b18;--soft:#6b655a;--shu:#c8312b;--ai:#1f2a44;--ai2:#2c3b5e;--kin:#b08a3e;
+  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.2'%3E%3Cpath d='M0 20a20 20 0 0 1 40 0M6 20a14 14 0 0 1 28 0M12 20a8 8 0 0 1 16 0M-20 10a20 20 0 0 1 40 0M-14 10a14 14 0 0 1 28 0M-8 10a8 8 0 0 1 16 0M20 10a20 20 0 0 1 40 0M26 10a14 14 0 0 1 28 0M32 10a8 8 0 0 1 16 0'/%3E%3C/g%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;height:100dvh}
-header{background:var(--red);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));flex:none}
-h1{font-size:22px;line-height:1.1;margin:0;font-weight:900;flex:1}
-#sync{font-size:12px;opacity:.92;text-align:end;max-width:40vw}
-h2{font-size:20px;margin:0 0 10px}
-nav#days{display:flex;gap:6px;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;flex:none;scrollbar-width:none}
-nav#days button{flex:none;min-height:36px;padding:4px 14px;border-radius:20px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:14px;font-weight:700}
-nav#days button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+body{background:var(--washi);color:var(--sumi);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;height:100dvh;-webkit-tap-highlight-color:transparent}
 
+/* Cabecera añil con olas seigaiha y sol rojo */
+header{background:var(--ai) var(--seigaiha);background-size:40px 20px;color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));flex:none}
+.sun{width:34px;height:34px;flex:none}.sun circle{fill:var(--shu)}
+.ttl{flex:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{font:800 23px/1.1 "Shippori Mincho B1",serif;margin:0;letter-spacing:.02em}
+.jp{font:700 13px/1 "Shippori Mincho B1",serif;color:#e9d9b4;letter-spacing:.2em}
+#sync{font-size:12px;color:#d9dce6;text-align:end;max-width:34vw}
+#sync.err{color:#ffb4a8;font-weight:700}
+button.icon{background:transparent;border:1px solid rgba(255,255,255,.35);min-height:40px;min-width:40px;padding:0;border-radius:50%}
+button.icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.6}
+
+/* Días como tiras de papel */
+nav#days{display:flex;gap:8px;padding:9px 12px;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;flex:none;scrollbar-width:none}
+nav#days::-webkit-scrollbar{display:none}
+nav#days button{flex:none;min-height:38px;padding:4px 14px;border-radius:999px;background:var(--washi);color:var(--sumi);border:1px solid var(--line);font-size:14px;font-weight:700}
+nav#days button[aria-pressed=true]{background:var(--sumi);color:#fff;border-color:var(--sumi)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;box-shadow:0 0 0 2px #fff}
+
+/* Estructura */
 .wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
 #mapbox{position:relative;min-height:0}
-#map{position:absolute;inset:0;background:#eef0ea}
-#panel{overflow-y:auto;padding:14px 14px 24px;min-height:0}
+#map{position:absolute;inset:0;background:#f4efe4}
+#panel{overflow-y:auto;padding:16px 14px 28px;min-height:0;background:var(--washi)}
 
-/* Móvil: pestañas abajo */
-#tabs{display:flex;flex:none;border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
-#tabs button{flex:1;min-height:56px;background:none;color:var(--soft);border-radius:0;font-size:15px;border-top:3px solid transparent}
-#tabs button[aria-pressed=true]{color:var(--red);border-top-color:var(--red)}
+#tabs{display:flex;flex:none;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{flex:1;min-height:60px;background:none;color:var(--soft);border-radius:0;font-size:13px;flex-direction:column;gap:2px;font-weight:700;position:relative}
+#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tabs svg circle{fill:currentColor;stroke:none}
+#tabs button[aria-pressed=true]{color:var(--shu)}
+#tabs button[aria-pressed=true]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--shu);border-radius:0 0 3px 3px}
 @media(max-width:899px){
-  .wrap{grid-template-rows:minmax(0,1fr)}
   .wrap>*{grid-area:1/1}
   body.view-map #panel{display:none}
-  body:not(.view-map) #mapbox{visibility:hidden}
+  body:not(.view-map) #mapbox{display:none}
   body.view-list #formbox,body.view-add #listbox{display:none}
   body.view-add #formbox{margin-top:0}
 }
 @media(min-width:900px){
   #tabs{display:none}
-  .wrap{grid-template-columns:minmax(0,1fr) 440px}
+  .wrap{grid-template-columns:minmax(0,1fr) 460px}
   #panel{border-left:1px solid var(--line)}
 }
 
-#maproute{position:absolute;left:12px;right:60px;bottom:28px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
-#maproute>*{pointer-events:auto;box-shadow:0 3px 12px rgba(0,0,0,.25)}
-#pickbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:6px 6px 6px 16px;border-radius:12px;display:flex;gap:10px;align-items:center;font-weight:700;z-index:2;box-shadow:0 3px 12px rgba(0,0,0,.3);width:max-content;max-width:calc(100% - 24px)}
+/* Sobre el mapa */
+#maproute{position:absolute;left:12px;right:56px;bottom:30px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+#maproute>*{pointer-events:auto;box-shadow:0 4px 14px rgba(29,27,24,.28)}
+#maproute .hint{background:var(--paper);color:var(--sumi);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500}
+#pickbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--sumi);color:#fff;padding:6px 6px 6px 16px;border-radius:12px;display:flex;gap:10px;align-items:center;font-weight:700;z-index:2;box-shadow:0 3px 12px rgba(0,0,0,.3);width:max-content;max-width:calc(100% - 24px)}
 #pickbar[hidden]{display:none}
-#pickbar button{color:#fff;border-color:rgba(255,255,255,.5);min-height:38px}
+#pickbar button{color:#fff;background:transparent;border-color:rgba(255,255,255,.5);min-height:38px}
 
-button,.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:0;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+/* Controles */
+button,.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;cursor:pointer;background:var(--sumi);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 button:disabled{opacity:.35;cursor:default}
-.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.ghost.light{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);min-height:38px}
-.btn.map{background:var(--red);color:#fff}
-.on{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
-:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
-input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;width:100%}
+.ghost{background:var(--paper);color:var(--sumi);border:1px solid var(--line)}
+.sm{min-height:36px;padding:4px 12px;font-size:13px}
+.wide{width:100%;margin-top:4px;border-style:dashed}
+.btn.map{background:var(--shu);color:#fff}
+.confirm{background:var(--shu)!important;color:#fff!important;border-color:var(--shu)!important}
+:focus-visible{outline:3px solid var(--kin);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--sumi);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;width:100%}
 textarea{min-height:64px;resize:vertical}
 label{display:grid;gap:4px;font-size:14px;font-weight:500;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row input{flex:1 1 160px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 form{display:grid;gap:10px}
-#formbox{background:var(--card);border-radius:14px;padding:16px;margin-top:18px;display:grid;gap:14px}
+h2{font:800 22px/1.2 "Shippori Mincho B1",serif;margin:0 0 4px}
+#formbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px;display:grid;gap:14px}
 #results{display:grid;gap:4px}
-#results button{justify-content:flex-start;text-align:start;font-weight:500;background:var(--bg);color:var(--ink);border:1px solid var(--line);display:block}
+#results button{text-align:start;font-weight:500;background:var(--washi);color:var(--sumi);border:1px solid var(--line);display:block}
 #results small{color:var(--soft);display:block;font-size:13px}
 .meta{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 #msg{font-size:14px;color:var(--soft);min-height:1.3em;margin:0}
 
-.day{margin-bottom:24px}
-.dayh{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px}
-.dayh h3{margin:0;font-size:19px;flex:1}
-.dayh small{color:var(--soft);font-weight:500;font-size:14px;margin-left:6px}
-.route{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+/* Itinerario */
+.day{margin-bottom:28px}
+.dayh{display:flex;align-items:center;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hanko{width:42px;height:42px;flex:none;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 20px/1 "Shippori Mincho B1",serif;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+.dt{flex:1}
+.dt h3{margin:0;font:800 20px/1.2 "Shippori Mincho B1",serif}
+.dt h3 span{display:block;font-size:17px;color:var(--c)}
+.dt h3 span::before{content:""}
+.dt small{color:var(--soft);font-size:13px}
+.dayform{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.route{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
 .route .btn{flex:1 1 auto}
-.stop{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px 0}
-.n{width:30px;height:30px;border-radius:50%;color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px;cursor:pointer;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.stop.done .n{opacity:.45}
-.stop.done .t{text-decoration:line-through;color:var(--soft)}
-.t{font-weight:700;font-size:17px;overflow-wrap:anywhere;cursor:pointer}
-.notes{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.acts button,.acts a{min-height:36px;padding:4px 10px;font-size:13px}
-.leg{margin-left:14px;border-left:3px dashed var(--line);padding:4px 0 4px 22px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
-.leg select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
-.leg a{min-height:36px;padding:4px 10px;font-size:13px}
-.leg span{color:var(--soft)}
-.empty{background:var(--card);border-radius:14px;padding:22px;text-align:center;color:var(--soft)}
-.confirm{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.stops{list-style:none;margin:0;padding:0}
+.emptyday{padding:10px 0}
+.stop .leg{margin-left:30px;border-left:3px dotted var(--line);padding:6px 0 6px 20px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.stops>.stop:first-child .leg{display:none}
+.leg select{width:auto;min-height:34px;padding:2px 8px;font-size:14px;border-radius:999px;background:var(--washi)}
+.mode{width:22px;height:6px;border-radius:3px;background:var(--c)}
+.mode.m-walk{background:radial-gradient(circle,var(--c) 2px,transparent 2.5px) 0 50%/7px 6px repeat-x}
+.mode.m-rail{background:repeating-linear-gradient(90deg,var(--c) 0 5px,#fff 5px 8px);box-shadow:0 0 0 1.5px var(--c)}
+.mode.m-air{background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 10px)}
+.card{display:grid;grid-template-columns:22px 34px minmax(0,1fr);gap:8px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 6px}
+.stop.done .card{opacity:.6}
+.stop.done .t{text-decoration:line-through}
+.grip{cursor:grab;touch-action:none;display:grid;gap:3px;align-content:center;justify-items:center;height:100%;min-height:44px;padding:0 2px}
+.grip i{display:block;width:14px;height:2px;border-radius:1px;background:#b9b0a0}
+.chosen .card{box-shadow:0 10px 24px rgba(29,27,24,.18);border-color:var(--c)}
+.ghosting .card{opacity:.35;border-style:dashed}
+.n{width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px;cursor:pointer;margin-top:1px}
+.t{font-weight:700;font-size:17px;line-height:1.3;overflow-wrap:anywhere;cursor:pointer;padding-top:4px}
+.notes{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.acts .sm{padding:4px 10px}
 
-.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer}
-.pin span{transform:rotate(45deg);color:#fff;font:900 13px/1 "Zen Kaku Gothic New",sans-serif}
+/* Marcadores: sello circular con número */
+.pin{width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/26px "Zen Kaku Gothic New",sans-serif;text-align:center;border:2px solid #fffdf8;box-shadow:0 2px 6px rgba(29,27,24,.45);cursor:pointer}
 .pin.done{opacity:.5}
-.pin.new{background:var(--ink)}
-.maplibregl-popup-content{font:14px/1.45 "Zen Kaku Gothic New",sans-serif;border-radius:12px;padding:12px 14px}
+.pin.new{background:var(--sumi);font-size:18px}
+.maplibregl-popup-content{font:14px/1.45 "Zen Kaku Gothic New",sans-serif;border-radius:12px;padding:12px 16px;background:var(--paper)}
 .maplibregl-popup-content b{font-size:15px}
-.maplibregl-popup-content a{color:var(--red);font-weight:700}
+.maplibregl-popup-content a{color:var(--shu);font-weight:700}
+.pday{color:var(--soft)}
 .picking #map canvas{cursor:crosshair}
 
-dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,94vw);max-height:90dvh;overflow:auto;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,94vw);max-height:90dvh;overflow:auto;background:var(--paper);color:var(--sumi)}
+dialog::backdrop{background:rgba(29,27,24,.55)}
 dialog p,dialog li{font-size:15px}
 code{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
