@@ -5,31 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Viaje a Japón</title>
 <meta name="theme-color" content="#d7261e">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
-<body>
+<body class="view-map">
 <header>
   <h1>Viaje a Japón</h1>
   <div id="sync" role="status">Cargando…</div>
-  <button id="btnSettings" class="ghost light">Ajustes</button>
+  <button id="btnSettings" class="ghost light" aria-label="Ajustes">Ajustes</button>
 </header>
-<nav id="days" class="scroll" aria-label="Días"></nav>
+<nav id="days" aria-label="Días"></nav>
 
 <div class="wrap">
-  <div id="map" aria-label="Mapa del viaje"></div>
+  <div id="mapbox">
+    <div id="map" aria-label="Mapa del viaje"></div>
+    <div id="pickbar" hidden>Toca el mapa para elegir el lugar <button id="pickcancel" class="ghost">Cancelar</button></div>
+    <div id="maproute"></div>
+  </div>
 
   <aside id="panel">
-    <div id="list"></div>
+    <section id="listbox"><div id="list"></div></section>
 
     <section id="formbox">
       <h2 id="ftitle">Añadir parada</h2>
       <form id="search">
         <label for="q">Buscar un lugar</label>
         <div class="row">
-          <input id="q" placeholder="Templo Kinkaku-ji, Kioto" autocomplete="off">
+          <input id="q" placeholder="Kinkaku-ji, Kioto" autocomplete="off" enterkeyhint="search">
           <button type="submit">Buscar</button>
         </div>
         <div id="results"></div>
@@ -44,9 +50,7 @@
           <label>Hora<input id="ftime" type="time"></label>
         </div>
         <div class="two">
-          <label>Cómo llegar desde la anterior
-            <select id="fmode"></select>
-          </label>
+          <label>Cómo llegar desde la anterior<select id="fmode"></select></label>
           <label>Detalles del trayecto<input id="flegs" placeholder="Línea Ginza, 15 min"></label>
         </div>
         <label>Notas<textarea id="fnotes"></textarea></label>
@@ -59,6 +63,12 @@
     </section>
   </aside>
 </div>
+
+<nav id="tabs" aria-label="Secciones">
+  <button data-view="map" aria-pressed="true">Mapa</button>
+  <button data-view="list" aria-pressed="false">Itinerario</button>
+  <button data-view="add" aria-pressed="false">Añadir</button>
+</nav>
 
 <dialog id="settings">
   <form method="dialog" id="sform">
@@ -77,13 +87,13 @@
       </ol>
     </details>
     <div class="row">
-      <button value="save" id="ssave">Guardar</button>
+      <button value="save">Guardar</button>
       <button value="cancel" class="ghost" formnovalidate>Cerrar</button>
     </div>
   </form>
 </dialog>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="app.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

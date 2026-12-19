@@ -9,14 +9,14 @@ const ls = {
 
 /* ---------- Transporte ---------- */
 const MODES = {
-  walk:       {label: 'A pie',      g: 'walking',  dash: '2 8'},
+  walk:       {label: 'A pie',      g: 'walking',  dash: [0.6, 1.8]},
   metro:      {label: 'Metro',      g: 'transit',  dash: null},
   train:      {label: 'Tren',       g: 'transit',  dash: null},
   shinkansen: {label: 'Shinkansen', g: 'transit',  dash: null, weight: 6},
-  bus:        {label: 'Autobús',    g: 'transit',  dash: '10 6'},
-  taxi:       {label: 'Taxi',       g: 'driving',  dash: '1 6'},
-  plane:      {label: 'Avión',      g: null,       dash: '14 10'},
-  other:      {label: 'Otro',       g: 'transit',  dash: '6 6'}
+  bus:        {label: 'Autobús',    g: 'transit',  dash: [2.5, 1.5]},
+  taxi:       {label: 'Taxi',       g: 'driving',  dash: [0.4, 1.6]},
+  plane:      {label: 'Avión',      g: null,       dash: [3, 2]},
+  other:      {label: 'Otro',       g: 'transit',  dash: [1.5, 1.5]}
 };
 const modeOptions = sel => Object.entries(MODES).map(([k, m]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${m.label}</option>`).join('');
 $('fmode').innerHTML = modeOptions('walk');
@@ -155,57 +155,79 @@ function dayUrls(day) {
   return out;
 }
 
-/* ---------- Mapa ---------- */
-const map = L.map('map', {zoomControl: true}).setView([35.0, 135.77], 12);
-const bases = {
-  'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}),
-  'Calles (nombres latinos)': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Tiles &copy; Esri'}),
-  'Satélite': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, attribution: 'Tiles &copy; Esri'})
-};
-const baseName = bases[ls.get('jp-base')] ? ls.get('jp-base') : 'OpenStreetMap';
-bases[baseName].addTo(map);
-L.control.layers(bases, null, {position: 'topright'}).addTo(map);
-map.on('baselayerchange', e => ls.set('jp-base', e.name));
-const layer = L.layerGroup().addTo(map);
-let tempMarker = null, markers = {}, fitted = false;
-
-const Locate = L.Control.extend({
-  options: {position: 'topleft'},
-  onAdd() {
-    const b = L.DomUtil.create('a', 'leaflet-bar');
-    b.href = '#'; b.title = 'Mi ubicación'; b.setAttribute('role', 'button'); b.textContent = '◎';
-    Object.assign(b.style, {width: '34px', height: '34px', lineHeight: '32px', textAlign: 'center', fontSize: '20px', background: '#fff', color: '#16161d', display: 'block', textDecoration: 'none'});
-    L.DomEvent.on(b, 'click', e => { L.DomEvent.stop(e); map.locate({setView: true, maxZoom: 16}); });
-    return b;
-  }
+/* ---------- Mapa (MapLibre + OpenFreeMap, sin clave) ---------- */
+const map = new maplibregl.Map({
+  container: 'map', style: 'https://tiles.openfreemap.org/styles/liberty',
+  center: [135.77, 35.0], zoom: 11, attributionControl: {compact: true}, cooperativeGestures: false
 });
-map.addControl(new Locate());
-let meMarker = null;
-map.on('locationfound', e => { if (meMarker) meMarker.remove(); meMarker = L.circleMarker(e.latlng, {radius: 8, color: '#fff', weight: 3, fillColor: '#1f5fbf', fillOpacity: 1}).addTo(map); });
-map.on('locationerror', () => say('No se pudo obtener tu ubicación.'));
+map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+map.addControl(new maplibregl.GeolocateControl({positionOptions: {enableHighAccuracy: true}, trackUserLocation: true}), 'top-right');
 
+// Etiquetas en español; si no hay traducción, en romaji; si no, el nombre original
+const LABEL = ['coalesce', ['get', 'name:es'], ['get', 'name:latin'], ['get', 'name_en'], ['get', 'name']];
+let mapReady = false;
+map.on('load', () => {
+  for (const l of map.getStyle().layers) {
+    const tf = l.layout && l.layout['text-field'];
+    if (tf && JSON.stringify(tf).includes('name')) map.setLayoutProperty(l.id, 'text-field', LABEL);
+  }
+  map.addSource('legs', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
+  map.addLayer({id: 'legs-casing', type: 'line', source: 'legs', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#ffffff', 'line-width': 8, 'line-opacity': .9}});
+  for (const [k, m] of Object.entries(MODES)) {
+    const paint = {'line-color': ['get', 'color'], 'line-width': m.weight || 4.5};
+    if (m.dash) paint['line-dasharray'] = m.dash;
+    map.addLayer({id: 'leg-' + k, type: 'line', source: 'legs', filter: ['==', ['get', 'mode'], k], layout: {'line-cap': m.dash ? 'butt' : 'round', 'line-join': 'round'}, paint});
+    map.on('click', 'leg-' + k, e => {
+      if (picking) return;
+      const f = e.features[0].properties;
+      new maplibregl.Popup({offset: 8}).setLngLat(e.lngLat).setHTML(`<b>${esc(m.label)}</b>${f.notes ? '<br>' + esc(f.notes) : ''}<br><a href="${esc(f.url)}" target="_blank" rel="noopener">Cómo ir en Google Maps</a>`).addTo(map);
+    });
+    map.on('mouseenter', 'leg-' + k, () => map.getCanvas().style.cursor = 'pointer');
+    map.on('mouseleave', 'leg-' + k, () => map.getCanvas().style.cursor = '');
+  }
+  mapReady = true; drawMap();
+});
+
+let tempMarker = null, markers = {}, fitted = false;
 let selected = ls.get('jp-day', 'all');
 
+function pinEl(color, text, cls) {
+  const el = document.createElement('div');
+  el.className = 'pin' + (cls ? ' ' + cls : '');
+  if (color) el.style.background = color;
+  const sp = document.createElement('span'); sp.textContent = text; el.appendChild(sp);
+  return el;
+}
+
 function drawMap() {
-  layer.clearLayers(); markers = {};
-  const info = dayInfo(), bounds = [];
+  Object.values(markers).forEach(m => m.remove()); markers = {};
+  const info = dayInfo(), features = [], bounds = new maplibregl.LngLatBounds();
+  let routeDay = null;
   for (const [k, day] of groups()) {
     if (selected !== 'all' && selected !== k) continue;
+    routeDay = routeDay === null ? day : false;
     const color = info[k].color;
     day.forEach((s, i) => {
       if (s.lat == null) return;
-      const ll = [s.lat, s.lng]; bounds.push(ll);
-      if (i > 0 && day[i - 1].lat != null) {
-        const m = MODES[s.mode] || MODES.walk;
-        L.polyline([[day[i - 1].lat, day[i - 1].lng], ll], {color, weight: m.weight || 4, opacity: .85, dashArray: m.dash})
-          .bindTooltip(m.label + (s.legNotes ? ' · ' + esc(s.legNotes) : ''), {sticky: true}).addTo(layer);
-      }
-      const icon = L.divIcon({className: '', html: `<div class="pin${s.done ? ' done' : ''}" style="background:${color}">${i + 1}</div>`, iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14]});
-      markers[s.id] = L.marker(ll, {icon, title: s.name}).addTo(layer).bindPopup(
-        `<b>${esc(s.name)}</b><br>${esc(info[k].label)}${s.time ? ' · ' + esc(s.time) : ''}${s.notes ? '<br>' + esc(s.notes) : ''}<br><a href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+      const ll = [s.lng, s.lat]; bounds.extend(ll);
+      const prev = day[i - 1];
+      if (prev && prev.lat != null) features.push({type: 'Feature', properties: {color, mode: MODES[s.mode] ? s.mode : 'walk', notes: s.legNotes || '', url: legUrl(prev, s)}, geometry: {type: 'LineString', coordinates: [[prev.lng, prev.lat], ll]}});
+      const popup = new maplibregl.Popup({offset: 22}).setHTML(
+        `<b>${i + 1}. ${esc(s.name)}</b><br>${esc(info[k].label)}${s.time ? ' · ' + esc(s.time) : ''}${s.notes ? '<br>' + esc(s.notes) : ''}<br><a href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+      markers[s.id] = new maplibregl.Marker({element: pinEl(color, String(i + 1), s.done ? 'done' : ''), anchor: 'bottom', offset: [0, -4]}).setLngLat(ll).setPopup(popup).addTo(map);
     });
   }
-  if (bounds.length && (!fitted || drawMap.refit)) { map.fitBounds(bounds, {padding: [40, 40], maxZoom: 15}); fitted = true; drawMap.refit = false; }
+  if (mapReady) map.getSource('legs').setData({type: 'FeatureCollection', features});
+
+  // Botón flotante con la ruta del día (cuando se ve un solo día)
+  const urls = routeDay ? dayUrls(routeDay) : [];
+  $('maproute').innerHTML = urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' (' + (j + 1) + '/' + urls.length + ')' : ''}</a>`).join('')
+    || (routeDay === false ? '<span class="btn ghost" style="font-weight:500">Elige un día arriba para ver su ruta</span>' : '');
+
+  if (!bounds.isEmpty() && (!fitted || drawMap.refit)) {
+    map.fitBounds(bounds, {padding: {top: 50, bottom: 90, left: 40, right: 60}, maxZoom: 15, duration: fitted ? 600 : 0});
+    fitted = true; drawMap.refit = false;
+  }
 }
 
 /* ---------- Lista ---------- */
@@ -232,7 +254,7 @@ function render() {
     if (selected !== 'all' && selected !== k) continue;
     const urls = dayUrls(day);
     html += `<div class="day"><div class="dayh"><h3>${esc(info[k].label)}${k ? '<small>' + esc(fmt(k)) + '</small>' : ''}</h3></div>`;
-    if (urls.length) html += `<div class="route">${urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta en Google Maps${urls.length > 1 ? ' (' + (j + 1) + '/' + urls.length + ')' : ''}</a><button class="ghost" data-copy="${esc(u)}">Copiar enlace</button>`).join('')}</div>`;
+    if (urls.length) html += `<div class="route">${urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' (' + (j + 1) + '/' + urls.length + ')' : ''}</a><button class="ghost" data-copy="${esc(u)}">Copiar enlace</button>`).join('')}</div>`;
     day.forEach((s, i) => {
       if (i > 0) {
         const m = MODES[s.mode] || MODES.walk;
@@ -274,13 +296,14 @@ $('list').addEventListener('click', async e => {
   const id = b.dataset.id, a = b.dataset.a, s = data.stops.find(x => x.id === id); if (!s) return;
   if (a !== 'del' && armed) { armed = null; render(); }
   if (a === 'focus') {
-    if (markers[id]) { map.setView(markers[id].getLatLng(), Math.max(map.getZoom(), 15)); markers[id].openPopup(); $('map').scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+    const mk = markers[id];
+    if (mk) { showView('map'); map.flyTo({center: mk.getLngLat(), zoom: Math.max(map.getZoom(), 15)}); if (!mk.getPopup().isOpen()) mk.togglePopup(); }
   } else if (a === 'edit') {
     editing = id; picked = {lat: s.lat, lng: s.lng, query: s.query};
     $('fname').value = s.name; $('fday').value = s.day || ''; $('ftime').value = s.time || '';
     $('fmode').value = s.mode || 'walk'; $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || '';
     $('ftitle').textContent = 'Editar parada'; $('fsave').textContent = 'Guardar cambios'; $('fcancel').hidden = false;
-    showPicked(); $('formbox').scrollIntoView({behavior: 'smooth'}); say('Puedes buscar otro lugar o elegirlo en el mapa para cambiar la ubicación.');
+    showPicked(); showView('add'); $('formbox').scrollIntoView({behavior: 'smooth'}); say('Puedes buscar otro lugar o elegirlo en el mapa para cambiar la ubicación.');
   } else if (a === 'done') {
     change(d => { const x = d.stops.find(y => y.id === id); if (x) x.done = !x.done; }, (s.done ? 'Desmarcar ' : 'Visitado ') + s.name);
   } else if (a === 'del') {
@@ -326,15 +349,16 @@ $('results').addEventListener('click', e => {
 });
 
 let picking = false;
-$('pick').onclick = () => {
-  picking = !picking; document.body.classList.toggle('picking', picking); $('pick').classList.toggle('on', picking);
-  $('pick').textContent = picking ? 'Toca el mapa…' : 'Elegir en el mapa';
-  if (picking) $('map').scrollIntoView({behavior: 'smooth', block: 'nearest'});
-};
+function setPicking(on) {
+  picking = on; document.body.classList.toggle('picking', on); $('pickbar').hidden = !on;
+  if (on) showView('map');
+}
+$('pick').onclick = () => setPicking(true);
+$('pickcancel').onclick = () => { setPicking(false); showView('add'); };
 map.on('click', async e => {
   if (!picking) return;
-  $('pick').click();
-  const {lat, lng} = e.latlng;
+  setPicking(false); showView('add');
+  const {lat, lng} = e.lngLat;
   setPicked(lat, lng, lat.toFixed(6) + ',' + lng.toFixed(6), '');
   try {
     const r = await (await fetch('https://nominatim.openstreetmap.org/reverse?' + new URLSearchParams({lat, lon: lng, format: 'jsonv2', addressdetails: '1', 'accept-language': 'es,en', zoom: '18'}))).json();
@@ -347,9 +371,8 @@ function setPicked(lat, lng, query, name) {
   if (name && (!$('fname').value || !editing)) $('fname').value = name;
   showPicked();
   if (tempMarker) tempMarker.remove();
-  tempMarker = L.marker([lat, lng], {icon: L.divIcon({className: '', html: '<div class="pin new">+</div>', iconSize: [28, 28], iconAnchor: [14, 14]})}).addTo(map);
-  map.setView([lat, lng], Math.max(map.getZoom(), 15));
-  $('fname').focus();
+  tempMarker = new maplibregl.Marker({element: pinEl(null, '+', 'new'), anchor: 'bottom', offset: [0, -4]}).setLngLat([lng, lat]).addTo(map);
+  map.flyTo({center: [lng, lat], zoom: Math.max(map.getZoom(), 15)});
 }
 function showPicked() {
   $('picked').textContent = picked ? 'Lugar: ' + (picked.query || picked.lat.toFixed(5) + ', ' + picked.lng.toFixed(5)) : 'Ningún lugar elegido todavía.';
@@ -382,9 +405,14 @@ $('f').addEventListener('submit', async e => {
 });
 
 /* ---------- Inicio ---------- */
-const setTop = () => document.documentElement.style.setProperty('--top', ($('days').getBoundingClientRect().bottom + scrollY) + 'px');
-const topObserver = new ResizeObserver(setTop);
-topObserver.observe(document.body);
+/* ---------- Vistas en móvil: Mapa / Itinerario / Añadir ---------- */
+function showView(v) {
+  document.body.className = document.body.className.replace(/\bview-\w+/, '') + ' view-' + v;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  if (v === 'map') requestAnimationFrame(() => map.resize());
+  else $('panel').scrollTop = 0;
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) { if (picking) setPicking(false); showView(b.dataset.view); } });
 if (!$('fday').value && selected !== 'all') $('fday').value = selected;
 render();
 load();
