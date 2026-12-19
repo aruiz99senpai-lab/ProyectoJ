@@ -10,6 +10,16 @@
       "id": "d2",
       "title": "Kioto",
       "date": ""
+    },
+    {
+      "id": "d3",
+      "title": "Kioto → Nagano",
+      "date": "2026-12-27"
+    },
+    {
+      "id": "d4",
+      "title": "Monkey Park y tarde libre",
+      "date": "2026-12-28"
     }
   ],
   "stops": [
@@ -235,6 +245,146 @@
       "order": 13,
       "done": false,
       "mode": "walk",
+      "legNotes": ""
+    },
+    {
+      "id": "d3s1",
+      "name": "PIECE HOSTEL KYOTO",
+      "query": "PIECE HOSTEL KYOTO, Kioto",
+      "lat": 34.983611,
+      "lng": 135.7621203,
+      "day": "d3",
+      "time": "",
+      "notes": "Pendiente antes de salir: enviar las maletas desde el punto más cercano al hotel que se pueda.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d3s2",
+      "name": "Estación de Kioto",
+      "query": "Kyoto Station, Kioto",
+      "lat": 34.985849,
+      "lng": 135.7587667,
+      "day": "d3",
+      "time": "12:01",
+      "notes": "Los andenes pueden cambiar: comprobad la información en la estación.\nGuía de transbordo y avisos (Klook): https://www.klook.com/es/notice_content/200660/",
+      "order": 2,
+      "done": false,
+      "mode": "walk",
+      "legNotes": ""
+    },
+    {
+      "id": "d3s3",
+      "name": "Estación de Nagoya (transbordo)",
+      "query": "Nagoya Station",
+      "lat": 35.1711834,
+      "lng": 136.8839084,
+      "day": "d3",
+      "time": "12:34",
+      "notes": "Transbordo de 26 min.",
+      "order": 3,
+      "done": false,
+      "mode": "shinkansen",
+      "legNotes": "Nozomi 16 · 12:01 → 12:34 · 33 min · andén: llega al 12, sale del 14 · asiento reservado, coche estándar"
+    },
+    {
+      "id": "d3s4",
+      "name": "Estación de Nagano",
+      "query": "Nagano Station",
+      "lat": 36.6431173,
+      "lng": 138.188563,
+      "day": "d3",
+      "time": "16:00",
+      "notes": "",
+      "order": 4,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Shinano 13 · 13:00 → 16:00 · 3 h · andén 10 · asiento reservado, coche estándar"
+    },
+    {
+      "id": "d3s5",
+      "name": "Yamanouchi Sekisanchi",
+      "query": "Yamanouchi Sekisanchi",
+      "lat": 36.7400651,
+      "lng": 138.417049,
+      "day": "d3",
+      "time": "",
+      "notes": "Hotel. Por la noche: onsen y cena. Paseo opcional por Yamanouchi y a dormir pronto.",
+      "order": 5,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Nagano → Yamanouchi (por confirmar: tren Nagaden hasta Yudanaka o autobús)"
+    },
+    {
+      "id": "d4s1",
+      "name": "Yamanouchi Sekisanchi",
+      "query": "Yamanouchi Sekisanchi",
+      "lat": 36.7400651,
+      "lng": 138.417049,
+      "day": "d4",
+      "time": "",
+      "notes": "",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d4s2",
+      "name": "Jigokudani Monkey Park",
+      "query": "Jigokudani Monkey Park",
+      "lat": 36.7328117,
+      "lng": 138.4623185,
+      "day": "d4",
+      "time": "09:00",
+      "notes": "Entradas ya reservadas y pagadas. Abre a las 9:00: llegar a esa hora para evitar aglomeraciones.\nPlan: estar de vuelta en Yamanouchi a las 12:00.",
+      "order": 2,
+      "done": false,
+      "mode": "bus",
+      "legNotes": "Hasta el inicio del sendero (por confirmar) + paseo de 25–35 min por sendero fácil, según la nieve"
+    },
+    {
+      "id": "d4s3",
+      "name": "Vuelta a Yamanouchi",
+      "query": "Yamanouchi Sekisanchi",
+      "lat": 36.7400651,
+      "lng": 138.417049,
+      "day": "d4",
+      "time": "12:00",
+      "notes": "",
+      "order": 3,
+      "done": false,
+      "mode": "bus",
+      "legNotes": ""
+    },
+    {
+      "id": "d4s4",
+      "name": "Templo Zenkō-ji (opción A ⭐)",
+      "query": "Zenko-ji, Nagano",
+      "lat": 36.6614233,
+      "lng": 138.1876577,
+      "day": "d4",
+      "time": "",
+      "notes": "Tarde, opción favorita: comer en Nagano, ver Zenkō-ji (uno de los primeros templos budistas de Japón) y pasear por la zona, buena para compras alternativas. Cierra a las 16:00 en invierno.\nOpción B: quedarnos en la montaña y subir a Shiga Kōgen (pistas de esquí, naturaleza y nieve) y volver a cenar a Yamanouchi.",
+      "order": 4,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Yamanouchi → Nagano (por confirmar)"
+    },
+    {
+      "id": "d4s5",
+      "name": "Yamanouchi Sekisanchi",
+      "query": "Yamanouchi Sekisanchi",
+      "lat": 36.7400651,
+      "lng": 138.417049,
+      "day": "d4",
+      "time": "",
+      "notes": "Cena y descanso. Al día siguiente salimos temprano de la estación de Nagano hacia Tokio.",
+      "order": 5,
+      "done": false,
+      "mode": "train",
       "legNotes": ""
     }
   ]

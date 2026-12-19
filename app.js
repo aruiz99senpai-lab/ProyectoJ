@@ -7,6 +7,8 @@ const ls = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 const say = t => { $('msg').textContent = t; };
+// Texto escapado con los enlaces https:// convertidos en enlaces pulsables
+const linkify = t => esc(t).replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.length > 44 ? u.slice(8, 44) + '…' : u.slice(8)}</a>`);
 
 /* ---------- Transporte ---------- */
 // kind: cómo se dibuja en el mapa. walk/road = ruta real por calles; rail/air = curva.
@@ -156,13 +158,23 @@ const legUrl = (a, b) => {
   return MAPS + 'dir/?' + p;
 };
 // Ruta completa del día. Google Maps admite 9 paradas intermedias por enlace y no admite
-// paradas intermedias en transporte público, así que la ruta del día va a pie.
+// paradas intermedias en transporte público, así que en los días de ciudad la ruta va a pie.
+const distKm = (a, b) => {
+  const r = Math.PI / 180, x = (b.lng - a.lng) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r;
+  return Math.hypot(x, y) * 6371;
+};
 function dayUrls(stops) {
   const pts = stops.filter(s => !s.done);
   if (pts.length < 2) return [];
+  // Día de viaje largo (más de 30 km): de la primera a la última parada en transporte público
+  const total = pts.slice(1).reduce((t, s, i) => t + (s.lat != null && pts[i].lat != null ? distKm(pts[i], s) : 0), 0);
+  const loop = gq(pts[0]) === gq(pts[pts.length - 1]);
+  if (total > 30 && !loop) return [MAPS + 'dir/?' + new URLSearchParams({api: '1', origin: gq(pts[0]), destination: gq(pts[pts.length - 1]), travelmode: 'transit'})];
+  // Día de ciudad: todas las paradas a pie. Día largo que vuelve al mismo sitio: todas las paradas y Google elige el modo.
   const out = [];
   for (let i = 0; i < pts.length - 1; i += 10) {
-    const seg = pts.slice(i, i + 11), p = new URLSearchParams({api: '1', origin: gq(seg[0]), destination: gq(seg[seg.length - 1]), travelmode: 'walking'});
+    const seg = pts.slice(i, i + 11), p = new URLSearchParams({api: '1', origin: gq(seg[0]), destination: gq(seg[seg.length - 1])});
+    if (total <= 30) p.set('travelmode', 'walking');
     if (seg.length > 2) p.set('waypoints', seg.slice(1, -1).map(gq).join('|'));
     out.push(MAPS + 'dir/?' + p);
   }
@@ -296,7 +308,7 @@ function drawMap() {
       if (s.lat == null) return;
       const ll = [s.lng, s.lat]; bounds.extend(ll);
       const popup = new maplibregl.Popup({offset: 20}).setHTML(
-        `<b>${i + 1}. ${esc(s.name)}</b><br><span class="pday">${esc(dayLabel(g))}${s.time ? ' · ' + esc(s.time) : ''}</span>${s.notes ? '<br>' + esc(s.notes) : ''}<br><a href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
+        `<b>${i + 1}. ${esc(s.name)}</b><br><span class="pday">${esc(dayLabel(g))}${s.time ? ' · ' + esc(s.time) : ''}</span>${s.notes ? '<br>' + linkify(s.notes) : ''}<br><a href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
       markers[s.id] = new maplibregl.Marker({element: pinEl(g.color, String(i + 1), s.done ? 'done' : '')}).setLngLat(ll).setPopup(popup).addTo(map);
     });
   }
@@ -367,7 +379,7 @@ function render() {
         <div class="card"><span class="grip" aria-label="Arrastrar para mover" title="Arrastrar para mover"><i></i><i></i><i></i></span>
         <span class="n" data-a="focus" data-id="${esc(s.id)}">${i + 1}</span>
         <div class="body"><div class="t" data-a="focus" data-id="${esc(s.id)}">${esc(s.name)}</div>
-        ${s.time ? `<div class="meta">${esc(s.time)}</div>` : ''}${s.notes ? `<div class="notes">${esc(s.notes)}</div>` : ''}
+        ${s.time ? `<div class="meta">${esc(s.time)}</div>` : ''}${s.notes ? `<div class="notes">${linkify(s.notes)}</div>` : ''}
         <div class="acts">
           <a class="btn ghost sm" href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Maps</a>
           <button class="ghost sm" data-a="done" data-id="${esc(s.id)}">${s.done ? 'Desmarcar' : 'Visitado'}</button>
