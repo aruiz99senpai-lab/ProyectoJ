@@ -140,6 +140,21 @@ const legUrl = (a, b) => {
   return MAPS + 'dir/?' + p;
 };
 
+// Ruta completa del día: Google Maps admite como mucho 9 paradas intermedias por enlace
+// y no admite paradas intermedias en transporte público, así que la ruta del día va a pie
+// (cada tramo concreto se abre con su transporte en "Cómo ir").
+function dayUrls(day) {
+  const pts = day.filter(s => !s.done);
+  if (pts.length < 2) return [];
+  const out = [];
+  for (let i = 0; i < pts.length - 1; i += 10) {
+    const seg = pts.slice(i, i + 11), p = new URLSearchParams({api: '1', origin: gq(seg[0]), destination: gq(seg[seg.length - 1]), travelmode: 'walking'});
+    if (seg.length > 2) p.set('waypoints', seg.slice(1, -1).map(gq).join('|'));
+    out.push(MAPS + 'dir/?' + p);
+  }
+  return out;
+}
+
 /* ---------- Mapa ---------- */
 const map = L.map('map', {zoomControl: true}).setView([35.0, 135.77], 12);
 const bases = {
@@ -215,7 +230,9 @@ function render() {
   let html = '';
   for (const [k, day] of g) {
     if (selected !== 'all' && selected !== k) continue;
+    const urls = dayUrls(day);
     html += `<div class="day"><div class="dayh"><h3>${esc(info[k].label)}${k ? '<small>' + esc(fmt(k)) + '</small>' : ''}</h3></div>`;
+    if (urls.length) html += `<div class="route">${urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta en Google Maps${urls.length > 1 ? ' (' + (j + 1) + '/' + urls.length + ')' : ''}</a><button class="ghost" data-copy="${esc(u)}">Copiar enlace</button>`).join('')}</div>`;
     day.forEach((s, i) => {
       if (i > 0) {
         const m = MODES[s.mode] || MODES.walk;
@@ -245,7 +262,14 @@ $('list').addEventListener('change', e => {
   change(d => { const s = d.stops.find(x => x.id === id); if (s) s.mode = mode; }, 'Cambiar transporte');
 });
 
-$('list').addEventListener('click', e => {
+$('list').addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy]');
+  if (c) {
+    try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'Copiado'; }
+    catch { c.textContent = 'No se pudo copiar'; }
+    setTimeout(() => c.textContent = 'Copiar enlace', 2000);
+    return;
+  }
   const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'SELECT') return;
   const id = b.dataset.id, a = b.dataset.a, s = data.stops.find(x => x.id === id); if (!s) return;
   if (a !== 'del' && armed) { armed = null; render(); }
