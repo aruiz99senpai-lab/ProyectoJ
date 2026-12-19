@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viaje a Japón</title>
+<meta name="theme-color" content="#d7261e">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Viaje a Japón</h1>
+  <div id="sync" role="status">Cargando…</div>
+  <button id="btnSettings" class="ghost light">Ajustes</button>
+</header>
+<nav id="days" class="scroll" aria-label="Días"></nav>
+
+<div class="wrap">
+  <div id="map" aria-label="Mapa del viaje"></div>
+
+  <aside id="panel">
+    <div id="list"></div>
+
+    <section id="formbox">
+      <h2 id="ftitle">Añadir parada</h2>
+      <form id="search">
+        <label for="q">Buscar un lugar</label>
+        <div class="row">
+          <input id="q" placeholder="Templo Kinkaku-ji, Kioto" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </div>
+        <div id="results"></div>
+        <button type="button" id="pick" class="ghost">Elegir en el mapa</button>
+      </form>
+
+      <form id="f" autocomplete="off">
+        <div id="picked" class="meta">Ningún lugar elegido todavía.</div>
+        <label>Nombre<input id="fname" required></label>
+        <div class="two">
+          <label>Día<input id="fday" type="date"></label>
+          <label>Hora<input id="ftime" type="time"></label>
+        </div>
+        <div class="two">
+          <label>Cómo llegar desde la anterior
+            <select id="fmode"></select>
+          </label>
+          <label>Detalles del trayecto<input id="flegs" placeholder="Línea Ginza, 15 min"></label>
+        </div>
+        <label>Notas<textarea id="fnotes"></textarea></label>
+        <div class="row">
+          <button type="submit" id="fsave">Añadir parada</button>
+          <button type="button" id="fcancel" class="ghost" hidden>Cancelar</button>
+        </div>
+        <p id="msg" role="status"></p>
+      </form>
+    </section>
+  </aside>
+</div>
+
+<dialog id="settings">
+  <form method="dialog" id="sform">
+    <h2>Ajustes de guardado</h2>
+    <p>Las paradas se guardan en el archivo <code>data/viaje.json</code> de tu repositorio de GitHub. Para poder editar desde este dispositivo, pega aquí una clave de GitHub (solo se guarda en este navegador).</p>
+    <label>Usuario de GitHub<input id="sowner"></label>
+    <label>Repositorio<input id="srepo"></label>
+    <label>Clave (token)<input id="stoken" type="password" placeholder="github_pat_…"></label>
+    <details>
+      <summary>Cómo crear la clave</summary>
+      <ol>
+        <li>Entra en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Pon un nombre, una caducidad que cubra el viaje y en <b>Repository access</b> elige <b>Only select repositories</b> con este repositorio.</li>
+        <li>En <b>Permissions → Repository permissions</b>, pon <b>Contents</b> en <b>Read and write</b>.</li>
+        <li>Pulsa <b>Generate token</b>, cópialo y pégalo aquí.</li>
+      </ol>
+    </details>
+    <div class="row">
+      <button value="save" id="ssave">Guardar</button>
+      <button value="cancel" class="ghost" formnovalidate>Cerrar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
