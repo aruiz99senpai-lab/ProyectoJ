@@ -1,6 +1,6 @@
 {
-  "name": "Viaje a Japón",
-  "short_name": "Japón",
+  "name": "Proyecto J",
+  "short_name": "Proyecto J",
   "description": "Itinerario del viaje a Japón con mapa, paradas por día y rutas en Google Maps.",
   "lang": "es",
   "start_url": "./",
