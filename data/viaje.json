@@ -384,7 +384,7 @@
       "notes": "Cena y descanso. Al día siguiente salimos temprano de la estación de Nagano hacia Tokio.",
       "order": 5,
       "done": false,
-      "mode": "train",
+      "mode": "bus",
       "legNotes": ""
     }
   ]
