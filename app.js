@@ -32,7 +32,7 @@ const COLORS = ['#c8312b', '#26456e', '#5f7a2e', '#7b5ea7', '#b07d1f', '#2f8f9d'
 const DEFAULT_CITIES = {
   viaje: {name: 'Llegada y vuelta', color: '#1d1b18'}, kioto: {name: 'Kioto', color: '#e2728f'},
   nagano: {name: 'Nagano', color: '#c7cdd3'}, tokio: {name: 'Tokio', color: '#2456a6'},
-  fuji: {name: 'Fuji', color: '#3f8a4f'}, osaka: {name: 'Osaka', color: '#1f8fc4'}
+  fuji: {name: 'Fuji', color: '#3f8a4f'}, osaka: {name: 'Osaka', color: '#d23a2f'}
 };
 const cities = () => data.cities || DEFAULT_CITIES;
 const cityColor = id => (id && cities()[id]?.color) || null;

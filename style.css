@@ -19,6 +19,8 @@ button.icon svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.6}
 /* Días como tiras de papel */
 nav#days{display:flex;gap:8px;padding:9px 12px;background:var(--paper);border-bottom:1px solid var(--line);overflow-x:auto;flex:none;scrollbar-width:none}
 nav#days::-webkit-scrollbar{display:none}
+/* En ordenador los días se reparten en varias líneas para verlos todos */
+@media(min-width:900px){nav#days{flex-wrap:wrap;overflow:visible;gap:6px}nav#days button{min-height:32px;padding:2px 12px;font-size:13px}}
 nav#days button{flex:none;min-height:38px;padding:4px 14px;border-radius:999px;background:var(--washi);color:var(--sumi);border:1px solid var(--line);font-size:14px;font-weight:700}
 nav#days button[aria-pressed=true]{background:var(--sumi);color:#fff;border-color:var(--sumi)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;box-shadow:0 0 0 2px #fff}
