@@ -4,22 +4,117 @@
     {
       "id": "d1",
       "title": "Llegada a Japón",
-      "date": ""
+      "date": "2026-12-25",
+      "city": "viaje"
     },
     {
       "id": "d2",
       "title": "Kioto",
-      "date": ""
+      "date": "2026-12-26",
+      "city": "kioto",
+      "notes": "Planning Alberto"
     },
     {
       "id": "d3",
-      "title": "Kioto → Nagano",
-      "date": "2026-12-27"
+      "title": "Yamanouchi",
+      "date": "2026-12-27",
+      "city": "nagano",
+      "notes": "Check-out Kioto: antes de las 11:00.\nCheck-in Nagano: 15:00–22:00.\nEnviar las maletas a Tokio por la mañana (ver desde dónde)."
     },
     {
       "id": "d4",
-      "title": "Monkey Park y tarde libre",
-      "date": "2026-12-28"
+      "title": "Jigokudani",
+      "date": "2026-12-28",
+      "city": "nagano"
+    },
+    {
+      "id": "d5",
+      "title": "Tokyo",
+      "date": "2026-12-29",
+      "city": "tokio",
+      "notes": "Check-out Nagano: 6:00–22:00.\nCheck-in Tokio: 15:00–22:00.\nRecogemos las maletas en Tokio."
+    },
+    {
+      "id": "d6",
+      "title": "Disneyland",
+      "date": "2026-12-30",
+      "city": "tokio",
+      "notes": "¿Cómo ir y volver? Por decidir."
+    },
+    {
+      "id": "d7",
+      "title": "Nochevieja en Tokyo",
+      "date": "2026-12-31",
+      "city": "tokio",
+      "notes": "Tiendecitas y Nochevieja."
+    },
+    {
+      "id": "d8",
+      "title": "Año Nuevo",
+      "date": "2027-01-01",
+      "city": "tokio",
+      "notes": "Año Nuevo. Sumo: no.\nEnviar la maleta a Kioto."
+    },
+    {
+      "id": "d9",
+      "title": "Mt. Fuji",
+      "date": "2027-01-02",
+      "city": "fuji",
+      "notes": "Check-out Tokio: 10:00.\nCheck-in ryokan: 15:00–17:00."
+    },
+    {
+      "id": "d10",
+      "title": "Kawaguchiko",
+      "date": "2027-01-03",
+      "city": "fuji",
+      "notes": "Check-out ryokan: 10:00.\nCheck-in Yamanashi: 15:00–22:00."
+    },
+    {
+      "id": "d11",
+      "title": "Vuelta a Tokyo",
+      "date": "2027-01-04",
+      "city": "tokio",
+      "notes": "Check-out Yamanashi: 6:00–10:00.\nCheck-in hotel Disney: 14:00–00:00.\nDescanso en Tokio."
+    },
+    {
+      "id": "d12",
+      "title": "Disneysea",
+      "date": "2027-01-05",
+      "city": "tokio",
+      "notes": "Check-out hotel Disney: 10:00.\nCheck-in Gion: 16:00–00:00. Ojo: el tren llega a Kioto a las 23:03.\nRecoger la maleta."
+    },
+    {
+      "id": "d13",
+      "title": "Kioto",
+      "date": "2027-01-06",
+      "city": "kioto"
+    },
+    {
+      "id": "d14",
+      "title": "Kioto",
+      "date": "2027-01-07",
+      "city": "kioto"
+    },
+    {
+      "id": "d15",
+      "title": "Osaka",
+      "date": "2027-01-08",
+      "city": "osaka",
+      "notes": "Check-out Gion: 10:00.\nCheck-in Osaka: 15:00–00:00."
+    },
+    {
+      "id": "d16",
+      "title": "Osaka",
+      "date": "2027-01-09",
+      "city": "osaka",
+      "notes": "Check-out Osaka: 10:00.\nCheck-in aeropuerto: desde las 15:00.\nHay trenes al aeropuerto hasta las 21:00."
+    },
+    {
+      "id": "d17",
+      "title": "Vuelta a España",
+      "date": "2027-01-10",
+      "city": "viaje",
+      "notes": "Check-out hotel del aeropuerto: 11:00.\nVuelta a las 9:00; llegada a España a las 20:30."
     }
   ],
   "stops": [
@@ -255,11 +350,12 @@
       "lng": 135.7621203,
       "day": "d3",
       "time": "",
-      "notes": "Pendiente antes de salir: enviar las maletas desde el punto más cercano al hotel que se pueda.",
+      "notes": "Check-out antes de las 11:00. Enviar las maletas a Tokio por la mañana (ver desde dónde).",
       "order": 1,
       "done": false,
       "mode": "",
-      "legNotes": ""
+      "legNotes": "",
+      "city": "kioto"
     },
     {
       "id": "d3s2",
@@ -273,7 +369,8 @@
       "order": 2,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "",
+      "city": "kioto"
     },
     {
       "id": "d3s3",
@@ -287,7 +384,8 @@
       "order": 3,
       "done": false,
       "mode": "shinkansen",
-      "legNotes": "Nozomi 16 · 12:01 → 12:34 · 33 min · andén: llega al 12, sale del 14 · asiento reservado, coche estándar"
+      "legNotes": "Nozomi 16 · 12:01 → 12:34 · 33 min · andén: llega al 12, sale del 14 · asiento reservado, coche estándar",
+      "city": "kioto"
     },
     {
       "id": "d3s4",
@@ -311,7 +409,7 @@
       "lng": 138.417049,
       "day": "d3",
       "time": "",
-      "notes": "Hotel. Por la noche: onsen y cena. Paseo opcional por Yamanouchi y a dormir pronto.",
+      "notes": "Hotel. Check-in 15:00–22:00. Por la noche: onsen y cena. Paseo opcional por Yamanouchi y a dormir pronto.",
       "order": 5,
       "done": false,
       "mode": "train",
@@ -386,6 +484,516 @@
       "done": false,
       "mode": "bus",
       "legNotes": ""
+    },
+    {
+      "id": "d5s1",
+      "name": "Yamanouchi Sekisanchi",
+      "query": "Yamanouchi Sekisanchi",
+      "lat": 36.7400651,
+      "lng": 138.417049,
+      "day": "d5",
+      "time": "",
+      "notes": "",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": "",
+      "city": "nagano"
+    },
+    {
+      "id": "d5s2",
+      "name": "Estación de Nagano",
+      "query": "Nagano Station",
+      "lat": 36.6431173,
+      "lng": 138.188563,
+      "day": "d5",
+      "time": "10:26",
+      "notes": "",
+      "order": 2,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Yamanouchi → Nagano (por confirmar)",
+      "city": "nagano"
+    },
+    {
+      "id": "d5s3",
+      "name": "Estación de Tokio",
+      "query": "Tokyo Station",
+      "lat": 35.681619,
+      "lng": 139.7653303,
+      "day": "d5",
+      "time": "11:52",
+      "notes": "Comprobad en el billete si llega a Tokio o a Ueno.",
+      "order": 3,
+      "done": false,
+      "mode": "shinkansen",
+      "legNotes": "Tren a Tokio · 10:26 → 11:52"
+    },
+    {
+      "id": "d5s4",
+      "name": "Akihabara",
+      "query": "Akihabara, Tokyo",
+      "lat": 35.6988944,
+      "lng": 139.7740416,
+      "day": "d5",
+      "time": "",
+      "notes": "Tiendecitas.",
+      "order": 4,
+      "done": false,
+      "mode": "metro",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d5s5",
+      "name": "Tokyoguest Nihonbashi",
+      "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
+      "lat": 35.686858,
+      "lng": 139.778267,
+      "day": "d5",
+      "time": "",
+      "notes": "Check-in 15:00–22:00. Recoger las maletas.",
+      "order": 5,
+      "done": false,
+      "mode": "metro",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d6s1",
+      "name": "Tokyoguest Nihonbashi",
+      "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
+      "lat": 35.686858,
+      "lng": 139.778267,
+      "day": "d6",
+      "time": "",
+      "notes": "",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d6s2",
+      "name": "Tokyo Disneyland",
+      "query": "Tokyo Disneyland",
+      "lat": 35.6326586,
+      "lng": 139.8814172,
+      "day": "d6",
+      "time": "",
+      "notes": "",
+      "order": 2,
+      "done": false,
+      "mode": "train",
+      "legNotes": "¿Cómo ir? Por decidir"
+    },
+    {
+      "id": "d6s3",
+      "name": "Tokyoguest Nihonbashi",
+      "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
+      "lat": 35.686858,
+      "lng": 139.778267,
+      "day": "d6",
+      "time": "",
+      "notes": "",
+      "order": 3,
+      "done": false,
+      "mode": "train",
+      "legNotes": "¿Cómo volver? Por decidir"
+    },
+    {
+      "id": "d7s1",
+      "name": "Tokyoguest Nihonbashi",
+      "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
+      "lat": 35.686858,
+      "lng": 139.778267,
+      "day": "d7",
+      "time": "",
+      "notes": "Tiendecitas y Nochevieja.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d8s1",
+      "name": "Tokyoguest Nihonbashi",
+      "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
+      "lat": 35.686858,
+      "lng": 139.778267,
+      "day": "d8",
+      "time": "",
+      "notes": "Año Nuevo. Enviar la maleta a Kioto.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d9s1",
+      "name": "Tokyoguest Nihonbashi",
+      "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
+      "lat": 35.686858,
+      "lng": 139.778267,
+      "day": "d9",
+      "time": "",
+      "notes": "Check-out 10:00.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": "",
+      "city": "tokio"
+    },
+    {
+      "id": "d9s2",
+      "name": "Shukubo Kakurinbo (ryokan templo)",
+      "query": "Temple lodging shukubo kakurinbo, Minobu",
+      "lat": 35.3796021,
+      "lng": 138.4274801,
+      "day": "d9",
+      "time": "",
+      "notes": "Ryokan en un templo. Check-in 15:00–17:00.",
+      "order": 2,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d10s1",
+      "name": "Shukubo Kakurinbo (ryokan templo)",
+      "query": "Temple lodging shukubo kakurinbo, Minobu",
+      "lat": 35.3796021,
+      "lng": 138.4274801,
+      "day": "d10",
+      "time": "",
+      "notes": "Check-out 10:00.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d10s2",
+      "name": "Lakepia Angel Yamanakako",
+      "query": "Lakepia Angel Yamanakako",
+      "lat": 35.4299213,
+      "lng": 138.8431939,
+      "day": "d10",
+      "time": "",
+      "notes": "Check-in 15:00–22:00. Ubicación en el mapa aproximada; Google Maps la busca por el nombre.",
+      "order": 2,
+      "done": false,
+      "mode": "bus",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d11s1",
+      "name": "Lakepia Angel Yamanakako",
+      "query": "Lakepia Angel Yamanakako",
+      "lat": 35.4299213,
+      "lng": 138.8431939,
+      "day": "d11",
+      "time": "",
+      "notes": "Check-out 6:00–10:00.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": "",
+      "city": "fuji"
+    },
+    {
+      "id": "d11s2",
+      "name": "Flexstay Inn Shin-Urayasu",
+      "query": "FLEXSTAY INN SHINURAYASU",
+      "lat": 35.641308,
+      "lng": 139.904556,
+      "day": "d11",
+      "time": "",
+      "notes": "Hotel cerca de Disney. Check-in 14:00–00:00. Descanso en Tokio.",
+      "order": 2,
+      "done": false,
+      "mode": "bus",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d12s1",
+      "name": "Flexstay Inn Shin-Urayasu",
+      "query": "FLEXSTAY INN SHINURAYASU",
+      "lat": 35.641308,
+      "lng": 139.904556,
+      "day": "d12",
+      "time": "",
+      "notes": "Check-out 10:00.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d12s2",
+      "name": "Tokyo DisneySea",
+      "query": "Tokyo DisneySea",
+      "lat": 35.6272587,
+      "lng": 139.8844109,
+      "day": "d12",
+      "time": "",
+      "notes": "Salir hacia las 19:15.",
+      "order": 2,
+      "done": false,
+      "mode": "train",
+      "legNotes": ""
+    },
+    {
+      "id": "d12s3",
+      "name": "Estación de Tokio",
+      "query": "Tokyo Station",
+      "lat": 35.681619,
+      "lng": 139.7653303,
+      "day": "d12",
+      "time": "20:54",
+      "notes": "",
+      "order": 3,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d12s4",
+      "name": "Estación de Kioto",
+      "query": "Kyoto Station, Kioto",
+      "lat": 34.985849,
+      "lng": 135.7587667,
+      "day": "d12",
+      "time": "23:03",
+      "notes": "",
+      "order": 4,
+      "done": false,
+      "mode": "shinkansen",
+      "legNotes": "Tren a Kioto · 20:54 → 23:03",
+      "city": "kioto"
+    },
+    {
+      "id": "d12s5",
+      "name": "M's Hotel Sanjo Wakoku",
+      "query": "M's HOTEL SANJO WAKOKU, Kyoto",
+      "lat": 35.0111081,
+      "lng": 135.7758683,
+      "day": "d12",
+      "time": "",
+      "notes": "Check-in 16:00–00:00 (llegamos tarde). Recoger la maleta.",
+      "order": 5,
+      "done": false,
+      "mode": "taxi",
+      "legNotes": "Por confirmar",
+      "city": "kioto"
+    },
+    {
+      "id": "d13s1",
+      "name": "M's Hotel Sanjo Wakoku",
+      "query": "M's HOTEL SANJO WAKOKU, Kyoto",
+      "lat": 35.0111081,
+      "lng": 135.7758683,
+      "day": "d13",
+      "time": "",
+      "notes": "",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d14s1",
+      "name": "M's Hotel Sanjo Wakoku",
+      "query": "M's HOTEL SANJO WAKOKU, Kyoto",
+      "lat": 35.0111081,
+      "lng": 135.7758683,
+      "day": "d14",
+      "time": "",
+      "notes": "",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d15s1",
+      "name": "M's Hotel Sanjo Wakoku",
+      "query": "M's HOTEL SANJO WAKOKU, Kyoto",
+      "lat": 35.0111081,
+      "lng": 135.7758683,
+      "day": "d15",
+      "time": "",
+      "notes": "Check-out 10:00.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": "",
+      "city": "kioto"
+    },
+    {
+      "id": "d15s2",
+      "name": "Estación de Kioto",
+      "query": "Kyoto Station, Kioto",
+      "lat": 34.985849,
+      "lng": 135.7587667,
+      "day": "d15",
+      "time": "11:10",
+      "notes": "",
+      "order": 2,
+      "done": false,
+      "mode": "metro",
+      "legNotes": "Por confirmar",
+      "city": "kioto"
+    },
+    {
+      "id": "d15s3",
+      "name": "Estación de Osaka",
+      "query": "Osaka Station",
+      "lat": 34.702842,
+      "lng": 135.49422,
+      "day": "d15",
+      "time": "11:36",
+      "notes": "",
+      "order": 3,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Tren a Osaka · 11:10 → 11:36"
+    },
+    {
+      "id": "d15s4",
+      "name": "Via Inn Umeda",
+      "query": "VIA INN UMEDA, Osaka",
+      "lat": 34.7024656,
+      "lng": 135.5014065,
+      "day": "d15",
+      "time": "",
+      "notes": "Check-in 15:00–00:00.",
+      "order": 4,
+      "done": false,
+      "mode": "walk",
+      "legNotes": ""
+    },
+    {
+      "id": "d16s1",
+      "name": "Via Inn Umeda",
+      "query": "VIA INN UMEDA, Osaka",
+      "lat": 34.7024656,
+      "lng": 135.5014065,
+      "day": "d16",
+      "time": "",
+      "notes": "Check-out 10:00.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d16s2",
+      "name": "Castillo de Osaka",
+      "query": "Osaka Castle",
+      "lat": 34.6871828,
+      "lng": 135.5253958,
+      "day": "d16",
+      "time": "",
+      "notes": "",
+      "order": 2,
+      "done": false,
+      "mode": "metro",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d16s3",
+      "name": "Dotonbori",
+      "query": "Dotonbori, Osaka",
+      "lat": 34.6690306,
+      "lng": 135.5015715,
+      "day": "d16",
+      "time": "",
+      "notes": "",
+      "order": 3,
+      "done": false,
+      "mode": "metro",
+      "legNotes": "Por confirmar"
+    },
+    {
+      "id": "d16s4",
+      "name": "Don Quijote Dotonbori",
+      "query": "Don Quijote Dotonbori",
+      "lat": 34.6687239,
+      "lng": 135.503184,
+      "day": "d16",
+      "time": "",
+      "notes": "",
+      "order": 4,
+      "done": false,
+      "mode": "walk",
+      "legNotes": ""
+    },
+    {
+      "id": "d16s5",
+      "name": "Kansai Airport Washington Hotel",
+      "query": "Kansai Airport Washington Hotel",
+      "lat": 34.4111082,
+      "lng": 135.3015492,
+      "day": "d16",
+      "time": "",
+      "notes": "Check-in desde las 15:00.",
+      "order": 5,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Por confirmar · hay trenes hasta las 21:00"
+    },
+    {
+      "id": "d17s1",
+      "name": "Kansai Airport Washington Hotel",
+      "query": "Kansai Airport Washington Hotel",
+      "lat": 34.4111082,
+      "lng": 135.3015492,
+      "day": "d17",
+      "time": "",
+      "notes": "Check-out 11:00.",
+      "order": 1,
+      "done": false,
+      "mode": "",
+      "legNotes": ""
+    },
+    {
+      "id": "d17s2",
+      "name": "Aeropuerto Internacional de Kansai (KIX)",
+      "query": "Kansai International Airport",
+      "lat": 34.43478,
+      "lng": 135.24402,
+      "day": "d17",
+      "time": "09:00",
+      "notes": "Vuelta a las 9:00. Llegada a España a las 20:30.",
+      "order": 2,
+      "done": false,
+      "mode": "train",
+      "legNotes": "Por confirmar"
     }
-  ]
+  ],
+  "cities": {
+    "viaje": {
+      "name": "Llegada y vuelta",
+      "color": "#1d1b18"
+    },
+    "kioto": {
+      "name": "Kioto",
+      "color": "#e2728f"
+    },
+    "nagano": {
+      "name": "Nagano",
+      "color": "#c7cdd3"
+    },
+    "tokio": {
+      "name": "Tokio",
+      "color": "#2456a6"
+    },
+    "fuji": {
+      "name": "Fuji",
+      "color": "#3f8a4f"
+    },
+    "osaka": {
+      "name": "Osaka",
+      "color": "#1f8fc4"
+    }
+  }
 }

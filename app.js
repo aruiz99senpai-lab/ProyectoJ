@@ -26,8 +26,20 @@ const modeOf = s => MODES[s.mode] ? s.mode : 'walk';
 const modeOptions = sel => Object.entries(MODES).map(([k, m]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${m.label}</option>`).join('');
 $('fmode').innerHTML = modeOptions('walk');
 
-// Colores tradicionales japoneses: shu, ai, matcha, fuji, kincha, asagi, sakura, sumi
+// Colores para días sin ciudad: shu, ai, matcha, fuji, kincha, asagi, sakura, sumi
 const COLORS = ['#c8312b', '#26456e', '#5f7a2e', '#7b5ea7', '#b07d1f', '#2f8f9d', '#d1607a', '#3b3a36'];
+// Ciudades: cada día tiene una y cada parada puede tener otra; de ahí sale su color
+const DEFAULT_CITIES = {
+  viaje: {name: 'Llegada y vuelta', color: '#1d1b18'}, kioto: {name: 'Kioto', color: '#e2728f'},
+  nagano: {name: 'Nagano', color: '#c7cdd3'}, tokio: {name: 'Tokio', color: '#2456a6'},
+  fuji: {name: 'Fuji', color: '#3f8a4f'}, osaka: {name: 'Osaka', color: '#1f8fc4'}
+};
+const cities = () => data.cities || DEFAULT_CITIES;
+const cityColor = id => (id && cities()[id]?.color) || null;
+const isLight = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .299 + (n >> 8 & 255) * .587 + (n & 255) * .114) > 170; };
+const inkOn = c => isLight(c) ? '#1d1b18' : '#ffffff';
+const stopColor = (s, g) => cityColor(s.city) || g.color;
+const cityOptions = (sel, empty) => `<option value="">${empty}</option>` + Object.entries(cities()).map(([k, c]) => `<option value="${esc(k)}"${k === sel ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
 
 /* ---------- Guardado en GitHub ---------- */
 const guess = (() => {
@@ -133,7 +145,7 @@ const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 
 // Lista de días en orden, cada uno con sus paradas; las paradas sin día van al final
 function groups() {
-  const out = data.days.map((d, i) => ({...d, num: i + 1, color: COLORS[i % COLORS.length], stops: []}));
+  const out = data.days.map((d, i) => ({...d, num: i + 1, color: cityColor(d.city) || COLORS[i % COLORS.length], stops: []}));
   const idx = new Map(out.map(d => [d.id, d]));
   let orphan = null;
   [...data.stops].sort(byOrder).forEach(s => {
@@ -253,9 +265,9 @@ map.once('style.load', () => {
     else if (l.type === 'fill' && /park|wood|grass/.test(l.id)) map.setPaintProperty(l.id, 'fill-color', '#e2e6cf');
   }
   map.addSource('legs', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
-  const lay = (id, filter, paint, layout = {}) => map.addLayer({id, type: 'line', source: 'legs', filter, layout: Object.assign({'line-join': 'round'}, layout), paint});
+  const lay = (id, filter, paint, layout = {}) => map.addLayer({id, type: 'line', source: 'legs', ...(filter ? {filter} : {}), layout: Object.assign({'line-join': 'round'}, layout), paint});
   const k = v => ['==', ['get', 'kind'], v];
-  lay('legs-casing', ['!=', ['get', 'kind'], 'walk'], {'line-color': '#fffdf8', 'line-width': 9, 'line-opacity': .95}, {'line-cap': 'round'});
+  lay('legs-casing', null, {'line-color': ['get', 'casing'], 'line-width': 9, 'line-opacity': ['get', 'co']}, {'line-cap': 'round'});
   lay('leg-road', k('road'), {'line-color': ['get', 'color'], 'line-width': 5}, {'line-cap': 'round'});
   lay('leg-walk', k('walk'), {'line-color': ['get', 'color'], 'line-width': 5, 'line-dasharray': [0, 1.6]}, {'line-cap': 'round'});
   lay('leg-rail', k('rail'), {'line-color': ['get', 'color'], 'line-width': 6});
@@ -281,7 +293,7 @@ const visibleGroups = () => groups().filter(g => selected === 'all' || g.id === 
 function pinEl(color, text, cls) {
   const el = document.createElement('div');
   el.className = 'pin' + (cls ? ' ' + cls : '');
-  if (color) el.style.setProperty('--c', color);
+  if (color) { el.style.setProperty('--c', color); el.style.color = inkOn(color); }
   el.textContent = text;
   return el;
 }
@@ -293,8 +305,9 @@ function drawLegs() {
     g.stops.forEach((s, i) => {
       const prev = g.stops[i - 1];
       if (!prev || prev.lat == null || s.lat == null) return;
-      const m = MODES[modeOf(s)], geo = legGeometry(prev, s);
-      features.push({type: 'Feature', properties: {color: g.color, kind: m.kind, label: m.label, notes: s.legNotes || '', info: legInfo(prev, s), url: legUrl(prev, s)}, geometry: {type: 'LineString', coordinates: geo.coords}});
+      const m = MODES[modeOf(s)], geo = legGeometry(prev, s), color = stopColor(s, g), light = isLight(color);
+      // Tramo del color de la ciudad de destino; los colores claros llevan borde oscuro para verse sobre el mapa
+      features.push({type: 'Feature', properties: {color, casing: light ? '#6b655a' : '#fffdf8', co: m.kind === 'walk' && !light ? 0 : .95, kind: m.kind, label: m.label, notes: s.legNotes || '', info: legInfo(prev, s), url: legUrl(prev, s)}, geometry: {type: 'LineString', coordinates: geo.coords}});
     });
   }
   map.getSource('legs').setData({type: 'FeatureCollection', features});
@@ -309,7 +322,7 @@ function drawMap() {
       const ll = [s.lng, s.lat]; bounds.extend(ll);
       const popup = new maplibregl.Popup({offset: 20}).setHTML(
         `<b>${i + 1}. ${esc(s.name)}</b><br><span class="pday">${esc(dayLabel(g))}${s.time ? ' · ' + esc(s.time) : ''}</span>${s.notes ? '<br>' + linkify(s.notes) : ''}<br><a href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Abrir en Google Maps</a>`);
-      markers[s.id] = new maplibregl.Marker({element: pinEl(g.color, String(i + 1), s.done ? 'done' : '')}).setLngLat(ll).setPopup(popup).addTo(map);
+      markers[s.id] = new maplibregl.Marker({element: pinEl(stopColor(s, g), String(i + 1), s.done ? 'done' : '')}).setLngLat(ll).setPopup(popup).addTo(map);
     });
   }
   drawLegs();
@@ -358,23 +371,28 @@ function render() {
   renderDays(gs); drawMap();
   const cur = $('fday').value || (selected !== 'all' ? selected : data.days[0]?.id || '');
   $('fday').innerHTML = dayOptions(cur);
+  const curCity = $('fcity').value; $('fcity').innerHTML = cityOptions(curCity, 'La del día');
 
   let html = '';
   for (const g of gs) {
     if (selected !== 'all' && selected !== g.id) continue;
     const urls = dayUrls(g.stops);
-    html += `<section class="day" style="--c:${g.color}">
+    html += `<section class="day" style="--c:${g.color};--on:${inkOn(g.color)}">
       <div class="dayh"><span class="hanko">${g.num || '・'}</span><div class="dt"><h3>${esc(g.num ? 'Día ' + g.num : g.title)}${g.title && g.num ? `<span>${esc(g.title)}</span>` : ''}</h3>${g.date ? `<small>${esc(fmt(g.date))}</small>` : ''}</div>${g.id ? `<button class="ghost sm" data-day-edit="${esc(g.id)}">${editDay === g.id ? 'Cerrar' : 'Editar día'}</button>` : ''}</div>`;
     if (editDay === g.id) {
       html += `<form class="dayform" data-day-form="${esc(g.id)}"><div class="two"><label>Nombre<input name="title" value="${esc(g.title)}" placeholder="Kioto"></label><label>Fecha<input name="date" type="date" value="${esc(g.date)}"></label></div>
+        <label>Ciudad (color)<select name="city">${cityOptions(g.city || '', 'Sin ciudad')}</select></label>
+        <label>Notas del día<textarea name="notes" placeholder="Check-in, check-out, maletas…">${esc(g.notes || '')}</textarea></label>
         <div class="row"><button>Guardar</button><button type="button" class="ghost" data-day-move="-1" ${g.num > 1 ? '' : 'disabled'}>Antes</button><button type="button" class="ghost" data-day-move="1" ${g.num < data.days.length ? '' : 'disabled'}>Después</button>
         <button type="button" class="${armed === 'day:' + g.id ? 'confirm' : 'ghost'}" data-day-del="${esc(g.id)}">${armed === 'day:' + g.id ? (g.stops.length ? '¿Borrar con ' + g.stops.length + ' paradas?' : '¿Borrar día?') : 'Borrar día'}</button></div></form>`;
     }
+    if (g.notes) html += `<p class="daynotes">${linkify(g.notes)}</p>`;
     if (urls.length) html += `<div class="route">${urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' ' + (j + 1) + '/' + urls.length : ''}</a><button class="ghost" data-copy="${esc(u)}">Copiar enlace</button>`).join('')}</div>`;
     html += `<ol class="stops" data-day="${esc(g.id)}">`;
     g.stops.forEach((s, i) => {
       const m = MODES[modeOf(s)], prev = g.stops[i - 1];
-      html += `<li class="stop${s.done ? ' done' : ''}" data-id="${esc(s.id)}">
+      const sc = stopColor(s, g);
+      html += `<li class="stop${s.done ? ' done' : ''}" data-id="${esc(s.id)}" style="--c:${sc};--on:${inkOn(sc)}">
         <div class="leg"><span class="mode m-${m.kind}"></span><select data-a="mode" data-id="${esc(s.id)}" aria-label="Transporte hasta ${esc(s.name)}">${modeOptions(modeOf(s))}</select>${prev ? `<span class="meta" data-leginfo="${esc(prev.id)}|${esc(s.id)}">${esc(legInfo(prev, s))}</span>` : ''}${s.legNotes ? `<span class="meta">${esc(s.legNotes)}</span>` : ''}${prev && m.g ? `<a class="btn ghost sm" href="${esc(legUrl(prev, s))}" target="_blank" rel="noopener">Cómo ir</a>` : ''}</div>
         <div class="card"><span class="grip" aria-label="Arrastrar para mover" title="Arrastrar para mover"><i></i><i></i><i></i></span>
         <span class="n" data-a="focus" data-id="${esc(s.id)}">${i + 1}</span>
@@ -413,9 +431,9 @@ $('list').addEventListener('change', e => {
 $('list').addEventListener('submit', e => {
   const f = e.target.closest('form[data-day-form]'); if (!f) return;
   e.preventDefault();
-  const id = f.dataset.dayForm, title = f.elements.title.value.trim(), date = f.elements.date.value;
+  const id = f.dataset.dayForm, title = f.elements.title.value.trim(), date = f.elements.date.value, city = f.elements.city.value, notes = f.elements.notes.value.trim();
   editDay = null;
-  change(d => { const x = d.days.find(y => y.id === id); if (x) Object.assign(x, {title, date}); }, 'Editar día');
+  change(d => { const x = d.days.find(y => y.id === id); if (x) Object.assign(x, {title, date, city, notes}); }, 'Editar día');
 });
 
 $('list').addEventListener('click', async e => {
@@ -454,7 +472,7 @@ $('list').addEventListener('click', async e => {
   } else if (a === 'edit') {
     editing = id; picked = {lat: s.lat, lng: s.lng, query: s.query};
     $('fname').value = s.name; $('fday').value = s.day || ''; $('ftime').value = s.time || '';
-    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || '';
+    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || ''; $('fcity').value = s.city || '';
     $('ftitle').textContent = 'Editar parada'; $('fsave').textContent = 'Guardar cambios'; $('fcancel').hidden = false;
     showPicked(); showView('add'); $('formbox').scrollIntoView({behavior: 'smooth'}); say('Puedes buscar otro lugar o elegirlo en el mapa para cambiar la ubicación.');
   } else if (a === 'done') {
@@ -535,7 +553,7 @@ $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('fname').value.trim(); if (!name) return;
   if (!picked && !editing) { say('Primero busca el lugar o elígelo en el mapa.'); return; }
-  const v = {name, day: $('fday').value, time: $('ftime').value, mode: $('fmode').value, legNotes: $('flegs').value.trim(), notes: $('fnotes').value.trim()};
+  const v = {name, day: $('fday').value, city: $('fcity').value, time: $('ftime').value, mode: $('fmode').value, legNotes: $('flegs').value.trim(), notes: $('fnotes').value.trim()};
   if (picked) Object.assign(v, {lat: picked.lat, lng: picked.lng, query: (picked.query && !/^-?\d/.test(picked.query)) ? picked.query : name});
   if (editing) {
     const id = editing;
