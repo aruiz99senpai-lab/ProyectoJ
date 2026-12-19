@@ -1,0 +1,67 @@
+# Proyecto J · Japón 2026/27
+
+App web instalable (PWA) con el itinerario del viaje a Japón (25 dic 2026 – 10 ene 2027): mapa, paradas por día, transporte entre paradas y enlaces a Google Maps.
+
+**Web:** https://aruiz99senpai-lab.github.io/ProyectoJ/
+Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (Android: "Instalar aplicación").
+
+## Cómo funciona
+
+| Pieza | Qué es |
+|---|---|
+| `index.html`, `style.css`, `app.js` | La app. Sin compilación: se edita y se sube tal cual. |
+| `data/viaje.json` | Todos los datos: ciudades, días y paradas. La app lo lee y lo escribe en GitHub. |
+| `sw.js`, `manifest.webmanifest`, `icons/` | App instalable y funcionamiento sin conexión. |
+
+- **Alojamiento:** GitHub Pages (gratis). Se publica solo al subir a la rama `main`, tarda alrededor de 1 minuto.
+- **Mapa:** MapLibre + OpenFreeMap (estilo *positron*), sin clave. Nombres en español o romaji y colores washi.
+- **Rutas reales** a pie y por carretera: OSRM de OpenStreetMap (`routing.openstreetmap.de`), sin clave. Se guardan en el navegador. Los tramos en tren, metro y Shinkansen se dibujan como una curva con aspecto de vía de tren, porque no hay rutas ferroviarias gratuitas.
+- **Buscador de lugares:** Nominatim de OpenStreetMap.
+- **Google Maps:** solo enlaces, sin API. Están el botón "Ruta del día" (a pie con todas las paradas en días de ciudad, en transporte público de la primera a la última parada en días de más de 30 km) y los botones "Cómo ir" (cada tramo con su modo de transporte) y "Maps" (cada parada).
+- **Editar desde la app:** necesita una clave de GitHub (*fine-grained token*, Contents: Read and write, solo este repo), que se pega en el engranaje ⚙ una vez en cada dispositivo. Cada cambio hace un commit en `data/viaje.json`.
+- **Atajos de URL:** `#dia-5` abre el día 5, `#itinerario` abre la lista y `#anadir` abre el formulario.
+
+## Datos (`data/viaje.json`)
+
+```json
+{
+  "version": 2,
+  "cities": { "kioto": { "name": "Kioto", "color": "#e2728f" } },
+  "days":   [ { "id": "d2", "title": "Kioto", "date": "2026-12-26", "city": "kioto", "notes": "…" } ],
+  "stops":  [ { "id": "kyoto02", "day": "d2", "order": 2, "name": "Fushimi Inari-taisha",
+                "query": "Fushimi Inari-taisha, Kioto", "lat": 34.97, "lng": 135.78,
+                "time": "", "notes": "", "done": false, "city": "",
+                "mode": "train", "legNotes": "JR Nara Line hasta Inari" } ]
+}
+```
+
+- El número de cada día es su posición en `days`.
+- `query` es lo que se busca en Google Maps: el nombre y la ciudad, nunca coordenadas.
+- `mode` y `legNotes` describen cómo se llega a esa parada desde la anterior. Los modos son `walk`, `metro`, `train`, `shinkansen`, `bus`, `taxi`, `plane` y `other`.
+- Cada parada toma el color de su `city` y, si no tiene, el de la ciudad del día. Así, por ejemplo, el tramo Kioto → Nagoya del día 3 sale en rosa.
+
+## Colores por ciudad
+
+| Ciudad | Color | Días |
+|---|---|---|
+| Llegada y vuelta | Negro `#1d1b18` | 1, 17 |
+| Kioto | Rosa `#e2728f` | 2, 13, 14 |
+| Nagano | Gris nieve `#c7cdd3` | 3, 4 |
+| Tokio | Azul `#2456a6` | 5–8, 11, 12 |
+| Fuji | Verde `#3f8a4f` | 9, 10 |
+| Osaka | Rojo `#d23a2f` | 15, 16 |
+
+## Al cambiar la app
+
+- Sube la versión en `index.html` (`style.css?v=N`, `app.js?v=N`) y en `sw.js` (`SHELL = 'shell-vN'` y los mismos `?v=N`). Si no, los móviles siguen con la versión anterior.
+- Antes de tocar `data/viaje.json` haz `git pull`, porque la app hace commits ("Cambiar transporte", "Reordenar paradas"…).
+
+## Pendiente
+
+- Muchos tramos tienen el transporte marcado "Por confirmar": Nagano ↔ Yamanouchi, el Monkey Park, cómo ir a Disneyland, el acceso a los hoteles de Fuji, los traslados en Osaka…
+- Los días 7, 8, 13 y 14 solo tienen el hotel, y el día 10 (Kawaguchiko) solo los dos hoteles.
+- Día 12: el tren llega a Kioto a las 23:03 y el check-in termina a las 00:00.
+- Día 17: la vuelta es a las 9:00, pero el check-out del hotel del aeropuerto pone 11:00.
+- Día 5: comprobar si el tren de Nagano llega a la estación de Tokio o a la de Ueno.
+- Día 4: hay que elegir entre la opción A (Zenkō-ji) y la opción B (Shiga Kōgen).
+- Lakepia Angel y Don Quijote Dotonbori tienen una posición aproximada en el mapa.
