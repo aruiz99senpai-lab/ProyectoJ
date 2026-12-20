@@ -1110,17 +1110,19 @@
     },
     {
       "id": "d9s9",
-      "name": "Shukubo Kakurinbo (ryokan templo)",
+      "name": "Shukubo Kakurinbo (Ryokan)",
       "query": "Temple lodging shukubo kakurinbo, Minobu",
       "lat": 35.3796021,
       "lng": 138.4274801,
       "day": "d9",
       "time": "16:00",
-      "notes": "Check-in (objetivo 16:00; con la ruta tapada, 16:15). Oficial de 15:00 a 22:00, pero con cena hay que llegar antes de las 17:00. Reservad el turno de baño privado al llegar. Si queda luz, paseo hasta la puerta Sanmon de Kuonji.\nCena shōjin-ryōri (cocina budista vegetariana, especialidad de yuba) a las 18:00. Desayuno de 7:00 a 8:00.\nAparcar: parking gratuito de Kakurinbo.",
+      "notes": "Check-in (objetivo 16:00). Oficial de 15:00 a 17:00, si llegamos más tarde no hay cena para nosotros. Reservamos el turno de baño privado al llegar. Si queda luz, paseo hasta la puerta Sanmon de Kuonji.\nCena Shōjin-Ryōri (cocina budista vegetariana, especialidad de yuba) a las 18:00. Desayuno de 7:00 a 8:00.\nAparcar: parking gratuito de Kakurinbo.",
       "order": 99,
       "done": false,
       "mode": "car",
-      "legNotes": "Shin-Fuji IC → Shin-Shimizu JCT → Chubu Odan → Minobu-san IC · ~1 h"
+      "legNotes": "Shin-Fuji IC → Shin-Shimizu JCT → Chubu Odan → Minobu-san IC · ~1 h",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d10s1",
