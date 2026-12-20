@@ -562,17 +562,20 @@
     },
     {
       "id": "d6s1",
-      "name": "Tokyoguest Nihonbashi",
-      "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
-      "lat": 35.686858,
-      "lng": 139.778267,
+      "name": "TokyoGuest日本橋 - CITY HOTEL",
+      "query": "TokyoGuest日本橋 - CITY HOTEL",
+      "lat": 35.6878945,
+      "lng": 139.7772492,
       "day": "d6",
       "time": "",
       "notes": "",
       "order": 1,
       "done": false,
-      "mode": "",
-      "legNotes": ""
+      "mode": "walk",
+      "legNotes": "",
+      "gmaps": "https://www.google.com/maps/place/TokyoGuest%E6%97%A5%E6%9C%AC%E6%A9%8B+-+CITY+HOTEL/@35.6878994,139.7772659,916m/data=!3m1!1e3!4m13!1m2!2m1!1sTOKYOGUEST+NIHONBASHI,+Nihonbashi+Kobunacho+4-9,+Tokyo!3m9!1s0x6018895464c6a04f:0x239522c2ed87e612!5m2!4m1!1i2!8m2!3d35.6878945!4d139.7772492!15sCjZUT0tZT0dVRVNUIE5JSE9OQkFTSEksIE5paG9uYmFzaGkgS29idW5hY2hvIDQtOSwgVG9reW-SAQVob3RlbOABAA!16s%2Fg%2F11qgqjdyjs?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d6s2",
