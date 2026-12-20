@@ -1434,13 +1434,14 @@
       "lat": 35.3796021,
       "lng": 138.4274801,
       "day": "d10",
-      "time": "10:15",
+      "time": "09:45",
       "notes": "Check-out y salida por la Ruta 300.",
       "order": 13,
       "done": false,
       "mode": "cable",
       "legNotes": "Teleférico de bajada y a pie",
-      "variant": "cloudy"
+      "variant": "cloudy",
+      "city": ""
     },
     {
       "id": "d10c5",
