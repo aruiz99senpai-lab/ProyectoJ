@@ -1009,12 +1009,13 @@
       "lng": 138.6762721,
       "day": "d9",
       "time": "14:20",
-      "notes": "La foto viral de Fuji: desde abajo, la escalera del puente parece subir a la cima. Haced cola y sed discretos: es una calle de vecinos. 30 min. No lo quitéis aunque vayáis tarde.\nAparcar: [parking de 17 plazas bajo el puente (富士山夢の大橋 駐車場)](https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E5%A4%A2%E3%81%AE%E5%A4%A7%E6%A9%8B%20%E9%A7%90%E8%BB%8A%E5%A0%B4). Si está lleno, dad una vuelta: no paréis en el puente.",
+      "notes": "La foto viral de Fuji: desde abajo, la escalera del puente parece subir a la cima. Si no hay mucha gente la hacemos si no pasando.\nAparcar: [parking de 17 plazas bajo el puente (富士山夢の大橋 駐車場)](https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%A3%AB%E5%B1%B1%E5%A4%A2%E3%81%AE%E5%A4%A7%E6%A9%8B%20%E9%A7%90%E8%BB%8A%E5%A0%B4).",
       "order": 14,
       "done": false,
       "mode": "car",
       "legNotes": "Sengokuhara → Shin-Gotemba IC → Shin-Tomei → Shin-Fuji IC · ~45–50 min (comed en el coche)",
-      "variant": "visible"
+      "variant": "visible",
+      "city": ""
     },
     {
       "id": "d9v6",
