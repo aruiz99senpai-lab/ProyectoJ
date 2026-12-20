@@ -61,11 +61,13 @@ Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (And
 
 ## Pendiente
 
-- Muchos tramos tienen el transporte marcado "Por confirmar": Nagano ↔ Yamanouchi, el Monkey Park, cómo ir a Disneyland, el acceso a los hoteles de Fuji, los traslados en Osaka…
-- Los días 7, 8, 13 y 14 solo tienen el hotel.
-- Días 9–11 (road trip del Fuji, coche de alquiler en Haneda): falta confirmar con Kakurinbo el acceso en coche en Año Nuevo y cómo ir del hotel de Tokio a Haneda y de Haneda al hotel de Disney.
+- Muchos tramos tienen el transporte marcado "Por confirmar", con una propuesta en `legNotes`: Nagano ↔ Yamanouchi, el Monkey Park, cómo ir a Disneyland, los metros de Tokio, el acceso a los hoteles de Fuji, los traslados en Osaka…
+- Los días 6 (Disneyland), 12 (DisneySea), 13 y 14 (Kioto) y 15 y 16 (Osaka) siguen sin plan detallado.
+- Día 9: falta confirmar con Kakurinbo el acceso en coche en Año Nuevo.
+- Día 11: hay que reservar teamLab Planets (el día está montado con entrada a las 15:00).
+- Día 7: reservar la cena de Nochevieja.
 - Día 12: el tren llega a Kioto a las 23:03 y el check-in termina a las 00:00.
 - Día 17: la vuelta es a las 9:00, pero el check-out del hotel del aeropuerto pone 11:00.
-- Día 5: comprobar si el tren de Nagano llega a la estación de Tokio o a la de Ueno.
 - Día 4: hay que elegir entre la opción A (Zenkō-ji) y la opción B (Shiga Kōgen).
-- Lakepia Angel y Don Quijote Dotonbori tienen una posición aproximada en el mapa.
+- Posición aproximada en el mapa (el botón Maps lleva al sitio exacto): Lakepia Angel, Omiya Yokocho, Don Quijote Dotonbori, GiGO Akihabara Building 3, JANPARA Akihabara 5 y SHIBUYA109.
+- Día 1: confirmar hasta qué hora hace check-in el PIECE HOSTEL (llegamos hacia las 23:45).
