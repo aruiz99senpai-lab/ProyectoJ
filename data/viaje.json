@@ -195,12 +195,15 @@
       "lat": 34.9666662,
       "lng": 135.7781523,
       "day": "d2",
-      "time": "08:00",
-      "notes": "Miles de torii rojos montaña arriba. Abierto 24 h y gratis. Subimos hasta el cruce de Yotsutsuji (mirador sobre Kioto, ~45 min de subida) y bajamos: la cima añade 1 h más y no tiene vistas. 2 h.",
+      "time": "07:15",
+      "notes": "Miles de torii rojos montaña arriba. Abierto 24 h y gratis. Subimos hasta el cruce de Yotsutsuji (mirador sobre Kioto, ~45 min de subida) y si vemos que hasta la polla, pues bajamos. Si queremos subir a la cima añade 1 h más y no tiene vistas. 2 - 3h.",
       "order": 2,
       "done": false,
       "mode": "train",
-      "legNotes": "JR Nara Line de Kioto a Inari (2 paradas, 5 min)"
+      "legNotes": "JR Nara Line de Kioto a Inari (2 paradas, 5 min)",
+      "gmaps": "",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "kyoto03",
