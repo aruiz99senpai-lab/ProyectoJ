@@ -1626,12 +1626,15 @@
       "lat": 35.641308,
       "lng": 139.904556,
       "day": "d11",
-      "time": "17:30",
+      "time": "19:30",
       "notes": "Hotel cerca de Disney. Check-in 14:00–00:00: confirmamos cómo funciona la recepción. Cena cerca y a dormir pronto: mañana DisneySea.",
       "order": 99,
       "done": false,
       "mode": "train",
-      "legNotes": "Por confirmar: Yurikamome a Toyosu + línea Yūrakuchō a Shin-Kiba + JR Keiyō hasta Shin-Urayasu (~40 min)"
+      "legNotes": "Por confirmar: Yurikamome a Toyosu + línea Yūrakuchō a Shin-Kiba + JR Keiyō hasta Shin-Urayasu (~40 min)",
+      "gmaps": "",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d5a1",
