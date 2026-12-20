@@ -12,7 +12,7 @@
       "title": "Kioto",
       "date": "2026-12-26",
       "city": "kioto",
-      "notes": "Planning Alberto"
+      "notes": "Planning Alberto\nSábado: habrá mucha gente. Atardece hacia las 16:50 y casi todos los templos cierran entre las 16:00 y las 16:30, así que por la mañana vamos a buen ritmo.\nNo hace falta reservar nada: todo es con entrada en taquilla o gratis. Llevamos efectivo (muchos templos solo aceptan efectivo, ~500–600 ¥ por entrada) y la app GO para pedir taxi.\nTotal de entradas aprox.: 2.500–3.500 ¥ por persona, según lo que paguemos."
     },
     {
       "id": "d3",
@@ -178,8 +178,8 @@
       "lat": 34.983611,
       "lng": 135.7621203,
       "day": "d2",
-      "time": "",
-      "notes": "Alojamiento",
+      "time": "07:45",
+      "notes": "Salimos pronto: llegamos tarde la noche antes, pero en Fushimi Inari la diferencia entre las 8:00 y las 10:00 es enorme. ~10 min a pie hasta la estación de Kioto.",
       "order": 1,
       "done": false,
       "mode": "",
@@ -192,12 +192,12 @@
       "lat": 34.9666662,
       "lng": 135.7781523,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "08:00",
+      "notes": "Miles de torii rojos montaña arriba. Abierto 24 h y gratis. Subimos hasta el cruce de Yotsutsuji (mirador sobre Kioto, ~45 min de subida) y bajamos: la cima añade 1 h más y no tiene vistas. 2 h.",
       "order": 2,
       "done": false,
       "mode": "train",
-      "legNotes": "JR Nara Line hasta Inari"
+      "legNotes": "JR Nara Line de Kioto a Inari (2 paradas, 5 min)"
     },
     {
       "id": "kyoto03",
@@ -206,12 +206,12 @@
       "lat": 34.976025,
       "lng": 135.7737627,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "10:20",
+      "notes": "Puente Tsūten-kyō sobre un valle de arces y jardín zen del Hōjō, con su tablero de musgo. En invierno abre 9:00–16:00; ~600 ¥ cada zona. 50 min.",
       "order": 3,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "~20 min a pie (o JR una parada hasta Tōfukuji)"
     },
     {
       "id": "kyoto04",
@@ -220,12 +220,12 @@
       "lat": 35.0270213,
       "lng": 135.7982058,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "11:45",
+      "notes": "El Pabellón de Plata: jardín de arena con el «cono lunar» y un paseo por la ladera de musgo con vistas. Dic–feb 9:00–16:30, 500 ¥. 45 min.\nDespués comemos cerca, 12:30–13:15: por ejemplo udon en Omen, junto a la entrada del camino (habrá cola).",
       "order": 4,
       "done": false,
       "mode": "taxi",
-      "legNotes": ""
+      "legNotes": "Taxi ~25 min (~3.000–3.500 ¥). Si no pasa ninguno, lo pedimos con la app GO"
     },
     {
       "id": "kyoto05",
@@ -234,12 +234,12 @@
       "lat": 35.0240638,
       "lng": 135.7973229,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "13:20",
+      "notes": "Templo pequeño y tranquilo con puerta de paja y musgo, y dos montículos de arena a la entrada. Gratis. 20 min.",
       "order": 5,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "5 min a pie"
     },
     {
       "id": "kyoto06",
@@ -248,8 +248,8 @@
       "lat": 35.0214532,
       "lng": 135.7942948,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "13:45",
+      "notes": "Paseo de ~2 km junto a un canal, entre casas y cafés. Lo hacemos a ritmo tranquilo hasta el santuario Otoyo. 25 min.",
       "order": 6,
       "done": false,
       "mode": "walk",
@@ -262,8 +262,8 @@
       "lat": 35.0182042,
       "lng": 135.7964378,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "14:10",
+      "notes": "Pequeño santuario conocido por sus ratones guardianes en vez de los típicos perros-león. Gratis. 10 min.",
       "order": 7,
       "done": false,
       "mode": "walk",
@@ -276,12 +276,12 @@
       "lat": 35.0148543,
       "lng": 135.7941588,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "14:30",
+      "notes": "Templo en ladera con la pagoda Tahōtō y el Buda que mira hacia atrás (Mikaeri Amida). Abre 9:00–17:00, última entrada 16:00; ~600 ¥. 45 min.",
       "order": 8,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "~10 min a pie"
     },
     {
       "id": "kyoto09",
@@ -290,12 +290,12 @@
       "lat": 35.0114138,
       "lng": 135.7944841,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "15:25",
+      "notes": "Gran puerta Sanmon (se puede subir, ~600–800 ¥, hasta las 16:30) y el acueducto de ladrillo Suirokaku, gratis. 40 min.",
       "order": 9,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "5 min a pie"
     },
     {
       "id": "kyoto10",
@@ -304,12 +304,12 @@
       "lat": 35.0159823,
       "lng": 135.7824263,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "16:25",
+      "notes": "El gran torii rojo y el santuario de colores. El recinto es gratis; el jardín (~600 ¥) seguramente ya habrá cerrado (~16:30). 25 min, con la luz del atardecer.",
       "order": 10,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "~15 min a pie"
     },
     {
       "id": "kyoto11",
@@ -318,12 +318,12 @@
       "lat": 34.9904465,
       "lng": 135.7595597,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "17:20",
+      "notes": "Uno de los mayores edificios de madera del mundo. Gratis, pero en invierno cierra a las 16:30: a esta hora solo lo vemos por fuera. Propuesta: verlo mañana a primera hora (abre 6:20, a 7 min del hostel) antes del check-out.",
       "order": 11,
       "done": false,
       "mode": "metro",
-      "legNotes": ""
+      "legNotes": "Por confirmar: metro Tōzai de Higashiyama a Karasuma-Oike + línea Karasuma hasta Kioto (~25 min), o taxi (~20 min)"
     },
     {
       "id": "kyoto12",
@@ -332,12 +332,12 @@
       "lat": 34.9875205,
       "lng": 135.7592518,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "17:40",
+      "notes": "Mirador a 100 m con Kioto iluminado de noche. Hasta las 21:00 (última subida 20:30); ~900–1.200 ¥. 40 min.",
       "order": 12,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "5 min a pie"
     },
     {
       "id": "kyoto13",
@@ -346,12 +346,12 @@
       "lat": 34.985849,
       "lng": 135.7587667,
       "day": "d2",
-      "time": "",
-      "notes": "",
+      "time": "18:30",
+      "notes": "Edificio espectacular: subimos la gran escalera hasta el jardín de la azotea (Skyway, gratis). Cena en el Kyoto Ramen Kōji (10.ª planta, sin reserva) o en los restaurantes de la estación.",
       "order": 13,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "5 min a pie"
     },
     {
       "id": "d3s1",
