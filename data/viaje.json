@@ -126,11 +126,12 @@
       "lng": 135.24402,
       "day": "d1",
       "time": "",
-      "notes": "Llegada a Japón",
+      "notes": "20:10 - Llegada a Japón",
       "order": 1,
       "done": false,
-      "mode": "",
-      "legNotes": ""
+      "mode": "walk",
+      "legNotes": "",
+      "city": ""
     },
     {
       "id": "llegada02",
