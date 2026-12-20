@@ -178,12 +178,15 @@
       "lat": 34.983611,
       "lng": 135.7621203,
       "day": "d2",
-      "time": "07:45",
-      "notes": "Salimos pronto: llegamos tarde la noche antes, pero en Fushimi Inari la diferencia entre las 8:00 y las 10:00 es enorme. ~10 min a pie hasta la estación de Kioto.",
+      "time": "06:30",
+      "notes": "Salimos pronto. En Fushimi Inari la diferencia entre las 7:30 y las 9:00 es enorme. ~10 min a pie hasta la estación de Kioto.",
       "order": 1,
       "done": false,
-      "mode": "",
-      "legNotes": ""
+      "mode": "walk",
+      "legNotes": "",
+      "gmaps": "",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "kyoto02",
