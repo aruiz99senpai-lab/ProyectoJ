@@ -1775,6 +1775,23 @@
       "gmaps": "",
       "city": "",
       "variant": ""
+    },
+    {
+      "id": "smxw79n8jfq1d",
+      "done": false,
+      "order": 14,
+      "name": "PIECE HOSTEL KYOTO",
+      "gmaps": "https://www.google.com/maps/place/PIECE+HOSTEL+KYOTO/@34.9836154,135.7595454,924m/data=!3m2!1e3!4b1!4m9!3m8!1s0x600108b285e22bbf:0x118deae1f912a9c5!5m2!4m1!1i2!8m2!3d34.983611!4d135.7621203!16s%2Fg%2F12hqx1myk?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "day": "d2",
+      "city": "",
+      "variant": "",
+      "time": "20:00",
+      "mode": "walk",
+      "legNotes": "",
+      "notes": "A dormir.",
+      "lat": 34.983611,
+      "lng": 135.7621203,
+      "query": "PIECE HOSTEL KYOTO"
     }
   ],
   "cities": {
