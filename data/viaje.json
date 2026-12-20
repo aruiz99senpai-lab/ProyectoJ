@@ -1961,15 +1961,17 @@
       "day": "d11",
       "done": false,
       "legNotes": "Por confirmar: línea Yūrakuchō de Sakuradamon a Toyosu + Yurikamome hasta Shin-Toyosu (~35 min)",
-      "notes": "RESERVAR: entrada con día y hora en la web oficial; en vacaciones se agota. Horario habitual hasta las 22:00, última entrada 1 h antes (confirmamos al reservar).\nSe va descalzo y en algunas salas el agua llega a las rodillas: pantalón que se pueda remangar (prestan pantalón corto) y mejor sin falda, porque hay suelos de espejo. Taquillas gratis. 1 h 30–2 h.",
-      "time": "15:00",
+      "notes": "Se va descalzo y en algunas salas el agua llega a las rodillas: pantalón que se pueda remangar (prestan pantalón corto) y mejor sin falda, porque hay suelos de espejo. Taquillas gratis. 1 h 30–2 h.",
+      "time": "16:00",
       "order": 6,
       "name": "teamLab Planets TOKYO",
       "query": "teamLab Planets TOKYO, Toyosu",
       "lat": 35.64938,
       "lng": 139.789728,
       "mode": "metro",
-      "gmaps": "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO%2C+Toyosu"
+      "gmaps": "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO%2C+Toyosu",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d7t1",
