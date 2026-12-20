@@ -1449,12 +1449,13 @@
       "lng": 138.6576545,
       "day": "d10",
       "time": "11:15",
-      "notes": "Tubos de lava bajo el bosque de Aokigahara; en invierno hay más hielo. Entrada combinada con Narusawa. Tramos bajos y resbaladizos.\nAparcar: [parking gratuito (富岳風穴 駐車場)](https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B2%B3%E9%A2%A8%E7%A9%B4%20%E9%A7%90%E8%BB%8A%E5%A0%B4).",
+      "notes": "Tubos de hielo bajo el bosque de Aokigahara; en invierno hay más hielo. Entrada combinada con Narusawa. Tramos bajos y resbaladizos.\nAparcar: [parking gratuito (富岳風穴 駐車場)](https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E5%B2%B3%E9%A2%A8%E7%A9%B4%20%E9%A7%90%E8%BB%8A%E5%A0%B4).",
       "order": 14,
       "done": false,
       "mode": "car",
       "legNotes": "Ruta 300 (ojo al hielo)",
-      "variant": "cloudy"
+      "variant": "cloudy",
+      "city": ""
     },
     {
       "id": "d10c6",
