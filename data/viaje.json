@@ -311,11 +311,14 @@
       "lng": 135.7824263,
       "day": "d2",
       "time": "16:25",
-      "notes": "El gran torii rojo y el santuario de colores. El recinto es gratis; el jardín (~600 ¥) seguramente ya habrá cerrado (~16:30). 25 min, con la luz del atardecer.",
+      "notes": "El gran torii rojo y el santuario de colores. El recinto es gratis; el jardín (~600 ¥) está guapo, si vamos bien de tiempo hacer. Cierra a las (~17:00). 25 - 60 min, con la luz del atardecer.",
       "order": 10,
       "done": false,
       "mode": "walk",
-      "legNotes": "~15 min a pie"
+      "legNotes": "~15 min a pie",
+      "gmaps": "",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "kyoto11",
