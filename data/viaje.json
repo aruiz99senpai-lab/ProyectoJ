@@ -1539,12 +1539,13 @@
       "lng": 138.8528547,
       "day": "d10",
       "time": "17:00",
-      "notes": "Las luces lucen igual con nubes.\nO bien: [Gotemba Premium Outlets](https://www.google.com/maps/search/?api=1&query=Gotemba%20Premium%20Outlets) (~30 min): más de 200 tiendas, rebajas y fukubukuro de Año Nuevo, cierra a las 20:00 y el 3 ene estará lleno.\nAparcar: [parking de Hananomiyako](https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E4%B8%AD%E6%B9%96%E8%8A%B1%E3%81%AE%E9%83%BD%E5%85%AC%E5%9C%92%20%E9%A7%90%E8%BB%8A%E5%A0%B4), 300 ¥.",
+      "notes": "Las luces lucen igual con nubes.\nAparcar: [parking de Hananomiyako](https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E4%B8%AD%E6%B9%96%E8%8A%B1%E3%81%AE%E9%83%BD%E5%85%AC%E5%9C%92%20%E9%A7%90%E8%BB%8A%E5%A0%B4), 300 ¥.",
       "order": 20,
       "done": false,
       "mode": "car",
       "legNotes": "",
-      "variant": "cloudy"
+      "variant": "cloudy",
+      "city": ""
     },
     {
       "id": "d10c12",
