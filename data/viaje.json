@@ -1667,7 +1667,7 @@
       "day": "d5",
       "done": false,
       "legNotes": "",
-      "notes": "Recreativos y máquinas de gancho. Horario habitual 10:00–23:30. Ojo: el GiGO Akihabara 1 cerró en agosto de 2025, vamos al Building 3. Si buscamos una colaboración concreta, la miramos antes en la web. 35 min.\nUbicación aproximada en el mapa: el botón Maps lleva al sitio exacto.",
+      "notes": "Recreativos y máquinas de gancho. Horario habitual 10:00–23:30. Ojo: el GiGO Akihabara 1 cerró en agosto de 2025, vamos al Building 3. Si buscamos una colaboración concreta, la miramos antes en la web. 35 min.",
       "time": "15:10",
       "name": "GiGO Akihabara Building 3",
       "query": "GiGO Akihabara Building 3",
@@ -1675,7 +1675,9 @@
       "lng": 139.7709,
       "mode": "walk",
       "order": 13,
-      "gmaps": "https://www.google.com/maps/search/?api=1&query=GiGO+Akihabara+Building+3"
+      "gmaps": "https://www.google.com/maps/search/?api=1&query=GiGO+Akihabara+Building+3",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d5a5",
