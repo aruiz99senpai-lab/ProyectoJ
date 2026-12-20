@@ -931,12 +931,13 @@
       "lng": 139.4026901,
       "day": "d9",
       "time": "",
-      "notes": "Comprad la comida para el coche: el día no da para sentarse a comer. Famosa por su melon pan.\nAparcar: parking gratuito del área de servicio (sentido kudari, hacia Nagoya).",
+      "notes": "Compramos la comida para el coche: el día no da para sentarse a comer. Famosa por su melon pan.\nAparcar: parking gratuito del área de servicio (sentido kudari, hacia Nagoya).",
       "order": 3,
       "done": false,
       "mode": "car",
-      "legNotes": "Shuto → Tomei. No uséis Hakoneguchi IC (Ekiden).",
-      "city": "tokio"
+      "legNotes": "Shuto → Tomei. Evitar Hakoneguchi IC (Ekiden), cortado por Hakone Ekiden.",
+      "city": "tokio",
+      "variant": ""
     },
     {
       "id": "d9v1",
