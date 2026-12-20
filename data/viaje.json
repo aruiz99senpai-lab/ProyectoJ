@@ -1025,12 +1025,13 @@
       "lng": 138.6939336,
       "day": "d9",
       "time": "14:50",
-      "notes": "Solo si vais con adelanto. Fuji Dragon Tower, mirador de 360°: el Fuji visto desde el mar. 20 min.\nAparcar: parking propio del parque (sin confirmar).",
+      "notes": "Solo si vamos con tiempo. Fuji Dragon Tower, mirador de 360°: el Fuji visto desde el mar. 20 min.\nAparcar: parking propio del parque (sin confirmar).",
       "order": 15,
       "done": false,
       "mode": "car",
       "legNotes": "",
-      "variant": "visible"
+      "variant": "visible",
+      "city": ""
     },
     {
       "id": "d9c1",
