@@ -53,7 +53,7 @@
       "title": "Año Nuevo",
       "date": "2027-01-01",
       "city": "tokio",
-      "notes": "Año Nuevo. Sumo: no.\nEnviar la maleta a Kioto."
+      "notes": "Año Nuevo. Sumo: no.\nEnviar la maleta a Kioto.\nCoche: se puede cancelar gratis hasta hoy a las 9:30; después no se devuelve. Imprimir el voucher y escribir a IX Rental por WhatsApp (+81 70-9175-7234) para avisar de la recogida de mañana a las 9:30."
     },
     {
       "id": "d9",
@@ -911,17 +911,17 @@
     },
     {
       "id": "d9s2",
-      "name": "Aeropuerto de Haneda (recogida del coche)",
-      "query": "Haneda Airport",
-      "lat": 35.5456924,
-      "lng": 139.7760994,
+      "name": "Haneda T3 · parking P5, planta 8 (recogida del coche)",
+      "query": "Haneda Airport P5 Parking, Terminal 3, Tokyo",
+      "lat": 35.5432903,
+      "lng": 139.7677139,
       "day": "d9",
       "time": "09:30",
-      "notes": "Recogida del coche: ETC, neumáticos de invierno y GPS en inglés. Unos 30 min de papeleo. Salida hacia las 10:00.",
+      "notes": "IX Rental · Honda Stepwagon o similar (furgoneta automática de 7 plazas, caben 3 maletas). Recogida a las 9:30. Contad ~30 min de papeleo.\nCómo llegar: en el vestíbulo de la Terminal 3, buscad el mapa 3D del parking. Id a la 3.ª planta del parking P5, subid en ascensor a la 8.ª y allí espera el personal, en la zona C. [punto de encuentro en Google Maps](https://maps.app.goo.gl/LqaGvm7XzaPUW3Co9).\nEscribidles por WhatsApp antes de ir y al llegar a la terminal. Contacto IX Rental: WhatsApp +81 70-9175-7234 · ☎ +81 3-5809-3228 · LINE @ixrental. Oficina de 9:01 a 20:00.\nLlevar: pasaporte; carnet de conducir físico + permiso internacional (convención de 1949) de TODOS los que vayan a conducir; tarjeta de CRÉDITO física a nombre del conductor principal (no débito; Visa, Mastercard o JCB; mejor llevar 2); voucher impreso.\nFianza: retienen ~100.000 ¥ en la tarjeta. Si el coche vuelve bien, se devuelve en 7 días hábiles (Klook dice que puede tardar 30–60 días).\nIncluido: neumáticos de invierno, GPS, seguro a todo riesgo y hasta 4 conductores adicionales gratis (registradlos aquí). La tarjeta ETC se paga en la tienda. Kilometraje ilimitado, lleno a lleno.\nAl recogerlo: fotos y vídeo del coche por fuera, de los golpes y del depósito lleno. Pedid el GPS en inglés y comprobad que lleva los neumáticos de invierno (スタッドレス).",
       "order": 2,
       "done": false,
       "mode": "train",
-      "legNotes": "Por confirmar (Keikyu o monorraíl)",
+      "legNotes": "Por confirmar: línea Toei Asakusa desde Ningyōchō, que sigue directa como Keikyu hasta la estación Haneda Airport Terminal 3 (~35 min). Mirad que el tren vaya al aeropuerto.",
       "city": "tokio"
     },
     {
@@ -1597,13 +1597,13 @@
     },
     {
       "id": "d11s2",
-      "name": "Aeropuerto de Haneda (devolución del coche)",
-      "query": "Haneda Airport",
-      "lat": 35.5456924,
-      "lng": 139.7760994,
+      "name": "Haneda T3 · parking P5, planta 8 (devolución del coche)",
+      "query": "Haneda Airport P5 Parking, Terminal 3, Tokyo",
+      "lat": 35.5432903,
+      "lng": 139.7677139,
       "day": "d11",
       "time": "09:15",
-      "notes": "Devolución a las 9:30 como muy tarde. Llenad el depósito antes (hacia las 8:45) y guardad el ticket: [gasolineras cerca de Haneda](https://www.google.com/maps/search/?api=1&query=gas%20station%20near%20Haneda%20Airport).",
+      "notes": "Devolución a las 9:30 como muy tarde: se alquila justo 48 h. Fuera de hora hay recargo, y si se pasa de las 20:00 la devolución se mueve al día siguiente y se cobra.\nSubid con el coche hasta la 8.ª planta del parking P5; allí el personal revisa el coche. [punto de encuentro en Google Maps](https://maps.app.goo.gl/LqaGvm7XzaPUW3Co9).\nAvisad por WhatsApp antes de salir de Yamanakako. Contacto IX Rental: WhatsApp +81 70-9175-7234 · ☎ +81 3-5809-3228 · LINE @ixrental. Oficina de 9:01 a 20:00.\nLleno a lleno: repostad cerca del aeropuerto (hacia las 8:45) y guardad el ticket y una foto del indicador: [gasolineras cerca de Haneda](https://www.google.com/maps/search/?api=1&query=gas%20station%20near%20Haneda%20Airport). Pagad los peajes ETC que os indiquen.",
       "order": 2,
       "done": false,
       "mode": "car",
