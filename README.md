@@ -39,6 +39,7 @@ Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (And
 - **Días con dos rutas (Fuji visible / Fuji tapado):** el día lleva `variants: true` y `variant: "visible" | "cloudy"`, que es la ruta elegida y se cambia con el interruptor (con clave de GitHub se guarda para todos; sin clave, solo en ese dispositivo). Puede tener `visibleNotes` y `cloudyNotes`. Cada parada lleva `variant: "visible" | "cloudy"`, o nada si es de las dos rutas. Las paradas comunes del final usan `order: 99`.
 - Las notas admiten enlaces con texto: `[Parking de Tōgendai](https://…)`.
 - `query` es lo que se busca en Google Maps: el nombre y la ciudad, nunca coordenadas.
+- `gmaps` (opcional) es un enlace de Google Maps propio de la parada: el botón «Maps» lo abre en lugar de buscar `query`. Si es un enlace largo con coordenadas, el formulario sitúa la parada con ellas.
 - `mode` y `legNotes` describen cómo se llega a esa parada desde la anterior. Los modos son `walk`, `metro`, `train`, `shinkansen`, `bus`, `taxi`, `car` (coche de alquiler), `cable` (teleférico), `plane` y `other`.
 - Cada parada toma el color de su `city` y, si no tiene, el de la ciudad del día. Así, por ejemplo, el tramo Kioto → Nagoya del día 3 sale en rosa.
 

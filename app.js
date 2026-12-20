@@ -177,7 +177,20 @@ const nextOrder = (stops, day) => Math.max(0, ...stops.filter(s => (s.day || '')
 /* ---------- Google Maps ---------- */
 const MAPS = 'https://www.google.com/maps/';
 const gq = s => (s.query || '').trim() || s.name;
-const placeUrl = s => MAPS + 'search/?api=1&query=' + encodeURIComponent(gq(s));
+const okUrl = u => /^https:\/\/\S+$/i.test((u || '').trim());
+const placeUrl = s => okUrl(s.gmaps) ? s.gmaps.trim() : MAPS + 'search/?api=1&query=' + encodeURIComponent(gq(s));
+// Saca las coordenadas (y el nombre, si lo trae) de un enlace largo de Google Maps.
+// Los enlaces cortos (maps.app.goo.gl) no llevan coordenadas.
+function parseGmaps(u) {
+  let t = u; try { t = decodeURIComponent(u.replace(/\+/g, ' ')); } catch {}
+  const m = t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) ||
+    t.match(/[?&](?:q|query|ll|destination|center)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+  if (!m) return null;
+  const lat = +m[1], lng = +m[2];
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  const n = t.match(/\/place\/([^/@?]+)/);
+  return {lat, lng, name: n ? n[1].trim() : ''};
+}
 const legUrl = (a, b) => {
   const m = MODES[modeOf(b)];
   const p = new URLSearchParams({api: '1', origin: gq(a), destination: gq(b)});
@@ -497,7 +510,7 @@ $('list').addEventListener('click', async e => {
   } else if (a === 'edit') {
     editing = id; picked = {lat: s.lat, lng: s.lng, query: s.query};
     $('fname').value = s.name; $('fday').value = s.day || ''; $('ftime').value = s.time || '';
-    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || ''; fitAll(); $('fcity').value = s.city || ''; syncVariantField(); $('fvariant').value = s.variant || '';
+    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fgmaps').value = s.gmaps || ''; $('fnotes').value = s.notes || ''; fitAll(); $('fcity').value = s.city || ''; syncVariantField(); $('fvariant').value = s.variant || '';
     $('ftitle').textContent = 'Editar parada'; $('fsave').textContent = 'Guardar cambios'; $('fcancel').hidden = false;
     showPicked(); showView('add'); $('formbox').scrollIntoView({behavior: 'smooth'}); say('Puedes buscar otro lugar o elegirlo en el mapa para cambiar la ubicación.');
   } else if (a === 'done') {
@@ -583,6 +596,14 @@ function setPicked(lat, lng, query, name) {
   tempMarker = new maplibregl.Marker({element: pinEl(null, '+', 'new')}).setLngLat([lng, lat]).addTo(map);
   map.flyTo({center: [lng, lat], zoom: Math.max(map.getZoom(), 15)});
 }
+$('fgmaps').addEventListener('change', () => {
+  const u = $('fgmaps').value.trim();
+  if (!u) return;
+  if (!okUrl(u)) { say('El enlace tiene que empezar por https://'); return; }
+  const p = parseGmaps(u);
+  if (p) { setPicked(p.lat, p.lng, p.name || p.lat.toFixed(6) + ',' + p.lng.toFixed(6), p.name); say('Lugar tomado del enlace de Google Maps.'); }
+  else if (!picked) say('Este enlace no trae coordenadas (los cortos maps.app.goo.gl no las llevan): busca el lugar o elígelo en el mapa. El enlace se guardará igual.');
+});
 function showPicked() {
   $('picked').textContent = picked ? 'Lugar: ' + (picked.query || picked.lat.toFixed(5) + ', ' + picked.lng.toFixed(5)) : 'Ningún lugar elegido todavía.';
 }
@@ -600,8 +621,10 @@ $('fcancel').onclick = () => { resetForm(); say(''); };
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('fname').value.trim(); if (!name) return;
-  if (!picked && !editing) { say('Primero busca el lugar o elígelo en el mapa.'); return; }
-  const v = {name, day: $('fday').value, city: $('fcity').value, variant: $('fvariantbox').hidden ? '' : $('fvariant').value, time: $('ftime').value, mode: $('fmode').value, legNotes: $('flegs').value.trim(), notes: $('fnotes').value.trim()};
+  const gmaps = $('fgmaps').value.trim();
+  if (gmaps && !okUrl(gmaps)) { say('El enlace de Google Maps tiene que empezar por https://'); return; }
+  if (!picked && !editing) { say(gmaps ? 'Ese enlace no trae coordenadas: busca también el lugar o elígelo en el mapa para situarlo.' : 'Primero busca el lugar o elígelo en el mapa.'); return; }
+  const v = {name, gmaps, day: $('fday').value, city: $('fcity').value, variant: $('fvariantbox').hidden ? '' : $('fvariant').value, time: $('ftime').value, mode: $('fmode').value, legNotes: $('flegs').value.trim(), notes: $('fnotes').value.trim()};
   if (picked) Object.assign(v, {lat: picked.lat, lng: picked.lng, query: (picked.query && !/^-?\d/.test(picked.query)) ? picked.query : name});
   if (editing) {
     const id = editing;
