@@ -1699,7 +1699,7 @@
       "day": "d5",
       "done": false,
       "legNotes": "",
-      "notes": "Cientos de máquinas de cápsulas. Llevamos monedas de 100 ¥ y miramos el precio de cada máquina, que cambia según la colección. Horario habitual 11:00–20:00; algún festivo cierra antes. 25 min.",
+      "notes": "Cientos de máquinas de gachapon. Llevamos monedas de 100 ¥ y miramos el precio de cada máquina, que cambia según la colección. Horario habitual 11:00–20:00; algún festivo cierra antes.",
       "time": "16:30",
       "name": "Akihabara Gachapon Hall",
       "query": "Akihabara Gachapon Hall",
@@ -1707,7 +1707,9 @@
       "lng": 139.7712502,
       "mode": "walk",
       "order": 15,
-      "gmaps": "https://www.google.com/maps/search/?api=1&query=Akihabara+Gachapon+Hall"
+      "gmaps": "https://www.google.com/maps/search/?api=1&query=Akihabara+Gachapon+Hall",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d5a7",
