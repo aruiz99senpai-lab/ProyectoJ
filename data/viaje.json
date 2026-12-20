@@ -535,11 +535,14 @@
       "lng": 139.7653303,
       "day": "d5",
       "time": "11:52",
-      "notes": "Llegamos a la estación de Tokio (no a Ueno).",
+      "notes": "Llegamos a la estación de Tokio.",
       "order": 3,
       "done": false,
       "mode": "shinkansen",
-      "legNotes": "Kagayaki 524 · sale 10:26 del andén 13 · llega 11:52 · asiento reservado"
+      "legNotes": "Kagayaki 524 · sale 10:26 del andén 13 · llega 11:52 · asiento reservado",
+      "gmaps": "",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d5s5",
