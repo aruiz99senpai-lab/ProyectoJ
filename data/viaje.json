@@ -555,7 +555,7 @@
     },
     {
       "id": "d5s5",
-      "name": "Tokyoguest Nihonbashi",
+      "name": "TokyoGuest日本橋 - CITY HOTEL",
       "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
       "lat": 35.686858,
       "lng": 139.778267,
@@ -565,7 +565,9 @@
       "order": 5,
       "done": false,
       "mode": "metro",
-      "legNotes": "Por confirmar"
+      "legNotes": "Por confirmar",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d6s1",
