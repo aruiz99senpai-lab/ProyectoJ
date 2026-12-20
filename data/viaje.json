@@ -1716,7 +1716,7 @@
       "day": "d5",
       "done": false,
       "legNotes": "",
-      "notes": "Electrónica de segunda mano. Antes de comprar miramos estado, accesorios, garantía y si funciona en España (bandas del móvil, cargador a 100 V). Horario habitual 11:00–19:30. 35 min.\nUbicación aproximada en el mapa: el botón Maps lleva al sitio exacto.",
+      "notes": "Electrónica de segunda mano. Antes de comprar miramos estado, accesorios, garantía y si funciona en España (bandas del móvil, cargador a 100 V). Horario habitual 11:00–19:30. 35 min.",
       "time": "16:55",
       "name": "JANPARA Akihabara 5",
       "query": "Janpara Akihabara 5",
@@ -1724,7 +1724,9 @@
       "lng": 139.7712029,
       "mode": "walk",
       "order": 16,
-      "gmaps": "https://www.google.com/maps/search/?api=1&query=Janpara+Akihabara+5"
+      "gmaps": "https://www.google.com/maps/search/?api=1&query=Janpara+Akihabara+5",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d5a8",
