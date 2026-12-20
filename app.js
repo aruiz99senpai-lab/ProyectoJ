@@ -403,6 +403,8 @@ function render() {
         <label>Ciudad (color)<select name="city">${cityOptions(g.city || '', 'Sin ciudad')}</select></label>
         <label>Notas del día<textarea name="notes" placeholder="Check-in, check-out, maletas…">${esc(g.notes || '')}</textarea></label>
         <label class="chk"><input type="checkbox" name="variants"${g.variants ? ' checked' : ''}> Día con dos rutas: Fuji visible / Fuji tapado</label>
+        ${g.variants ? `<label>Notas solo con el Fuji visible<textarea name="visibleNotes">${esc(g.visibleNotes || '')}</textarea></label>
+        <label>Notas solo con el Fuji tapado<textarea name="cloudyNotes">${esc(g.cloudyNotes || '')}</textarea></label>` : ''}
         <div class="row"><button>Guardar</button><button type="button" class="ghost" data-day-move="-1" ${g.num > 1 ? '' : 'disabled'}>Antes</button><button type="button" class="ghost" data-day-move="1" ${g.num < data.days.length ? '' : 'disabled'}>Después</button>
         <button type="button" class="${armed === 'day:' + g.id ? 'confirm' : 'ghost'}" data-day-del="${esc(g.id)}">${armed === 'day:' + g.id ? (g.stops.length ? '¿Borrar con ' + g.stops.length + ' paradas?' : '¿Borrar día?') : 'Borrar día'}</button></div></form>`;
     }
@@ -454,8 +456,9 @@ $('list').addEventListener('submit', e => {
   const f = e.target.closest('form[data-day-form]'); if (!f) return;
   e.preventDefault();
   const id = f.dataset.dayForm, title = f.elements.title.value.trim(), date = f.elements.date.value, city = f.elements.city.value, notes = f.elements.notes.value.trim(), variants = f.elements.variants.checked;
+  const extra = f.elements.visibleNotes ? {visibleNotes: f.elements.visibleNotes.value.trim(), cloudyNotes: f.elements.cloudyNotes.value.trim()} : {};
   editDay = null;
-  change(d => { const x = d.days.find(y => y.id === id); if (x) Object.assign(x, {title, date, city, notes, variants}); }, 'Editar día');
+  change(d => { const x = d.days.find(y => y.id === id); if (x) Object.assign(x, {title, date, city, notes, variants}, extra); }, 'Editar día');
 });
 
 $('list').addEventListener('click', async e => {
@@ -470,7 +473,7 @@ $('list').addEventListener('click', async e => {
     editDay = id; change(d => d.days.push({id, title: '', date: ''}), 'Añadir día'); return;
   }
   const de = t.closest('[data-day-edit]');
-  if (de) { editDay = editDay === de.dataset.dayEdit ? null : de.dataset.dayEdit; armed = null; render(); return; }
+  if (de) { editDay = editDay === de.dataset.dayEdit ? null : de.dataset.dayEdit; armed = null; render(); fitAll(); return; }
   const mv = t.closest('[data-day-move]');
   if (mv) {
     const id = mv.closest('form').dataset.dayForm, dir = +mv.dataset.dayMove;
@@ -494,7 +497,7 @@ $('list').addEventListener('click', async e => {
   } else if (a === 'edit') {
     editing = id; picked = {lat: s.lat, lng: s.lng, query: s.query};
     $('fname').value = s.name; $('fday').value = s.day || ''; $('ftime').value = s.time || '';
-    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || ''; $('fcity').value = s.city || ''; syncVariantField(); $('fvariant').value = s.variant || '';
+    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || ''; fitAll(); $('fcity').value = s.city || ''; syncVariantField(); $('fvariant').value = s.variant || '';
     $('ftitle').textContent = 'Editar parada'; $('fsave').textContent = 'Guardar cambios'; $('fcancel').hidden = false;
     showPicked(); showView('add'); $('formbox').scrollIntoView({behavior: 'smooth'}); say('Puedes buscar otro lugar o elegirlo en el mapa para cambiar la ubicación.');
   } else if (a === 'done') {
@@ -590,6 +593,7 @@ function resetForm() {
   $('ftitle').textContent = 'Añadir parada'; $('fsave').textContent = 'Añadir parada'; $('fcancel').hidden = true;
   if (tempMarker) { tempMarker.remove(); tempMarker = null; }
   showPicked();
+  fitAll();
 }
 $('fcancel').onclick = () => { resetForm(); say(''); };
 
@@ -609,6 +613,11 @@ $('f').addEventListener('submit', async e => {
     if (ok !== false) { say('Parada añadida.'); resetForm(); }
   }
 });
+
+/* ---------- Cuadros de texto que crecen con el contenido ---------- */
+function fit(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+function fitAll() { requestAnimationFrame(() => document.querySelectorAll('textarea').forEach(fit)); }
+document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') fit(e.target); });
 
 /* ---------- Vistas en móvil: Mapa / Itinerario / Añadir ---------- */
 function showView(v) {

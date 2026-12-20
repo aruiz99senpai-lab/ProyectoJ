@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="view-map">
 <header>
@@ -64,10 +64,8 @@
         </div>
         <label>Ciudad (color)<select id="fcity"></select></label>
         <label id="fvariantbox" hidden>Ruta<select id="fvariant"><option value="">Las dos rutas</option><option value="visible">Fuji visible</option><option value="cloudy">Fuji tapado</option></select></label>
-        <div class="two">
-          <label>Cómo llegar desde la anterior<select id="fmode"></select></label>
-          <label>Detalles del trayecto<input id="flegs" placeholder="Línea Ginza, 15 min"></label>
-        </div>
+        <label>Cómo llegar desde la anterior<select id="fmode"></select></label>
+        <label>Detalles del trayecto<textarea id="flegs" placeholder="Línea Ginza, 15 min"></textarea></label>
         <label>Notas<textarea id="fnotes"></textarea></label>
         <div class="row">
           <button type="submit" id="fsave">Añadir parada</button>
@@ -110,6 +108,6 @@
 
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
