@@ -947,12 +947,13 @@
       "lng": 138.9827314,
       "day": "d9",
       "time": "11:30",
-      "notes": "Primera vista del Fuji, sobre Gotemba. 10 min.\nAparcar: apartadero pequeño junto al [Otome-tōge Fujimi-chaya (乙女峠ふじみ茶屋)](https://www.google.com/maps/search/?api=1&query=%E4%B9%99%E5%A5%B3%E5%B3%A0%E3%81%B5%E3%81%98%E3%81%BF%E8%8C%B6%E5%B1%8B), en la Ruta 138 (sin confirmar). Si está lleno, mirad el Fuji desde el coche y seguid.",
+      "notes": "Primera vista del Fuji, sobre Gotemba. 10 min.\nAparcar: apartadero pequeño junto al [Otome-tōge Fujimi-chaya (乙女峠ふじみ茶屋)](https://www.google.com/maps/search/?api=1&query=%E4%B9%99%E5%A5%B3%E5%B3%A0%E3%81%B5%E3%81%98%E3%81%BF%E8%8C%B6%E5%B1%8B), en la Ruta 138 (sin confirmar). Si está lleno, miramos el Fuji desde el coche y a seguir.",
       "order": 10,
       "done": false,
       "mode": "car",
       "legNotes": "Tomei → Gotemba IC · ~1 h 20 desde Haneda",
-      "variant": "visible"
+      "variant": "visible",
+      "city": ""
     },
     {
       "id": "d9v2",
