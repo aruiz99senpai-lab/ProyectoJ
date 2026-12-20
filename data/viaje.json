@@ -56,17 +56,6 @@
       "notes": "Año Nuevo. Sumo: no.\nEnviar la maleta a Kioto."
     },
     {
-      "id": "d10",
-      "title": "Kawaguchiko",
-      "date": "2027-01-03",
-      "city": "fuji",
-      "notes": "La Ruta 300 puede tener hielo a primera hora. Si os la desaconsejan: Chubu Odan al norte → Ruta 358 → lago Shōji (+30 min).\nMuchos parkings solo aceptan efectivo: coger monedas de 100 ¥ y billetes de 1.000 ¥.",
-      "variants": true,
-      "variant": "visible",
-      "visibleNotes": "Si vais tarde, recortad en este orden: ① lago Shōji → ② Kachi Kachi (la vista de Ōishi es parecida) → ③ Nenba en 30 min. Lo importante es llegar a Hananomiyako a las 15:15.",
-      "cloudyNotes": "Plan B «adrenalina»: [Fuji-Q Highland](https://www.google.com/maps/search/?api=1&query=Fuji-Q%20Highland) (montañas rusas récord, parking de pago) en lugar del museo y el santuario."
-    },
-    {
       "id": "d9",
       "title": "Mt. Fuji",
       "date": "2027-01-02",
@@ -76,6 +65,17 @@
       "variant": "visible",
       "visibleNotes": "Si vais tarde, recortad en este orden: ① Tagonoura Minato Park → ② parada en Otome-tōge → ③ cambiad el teleférico por la vista del lago Ashi desde [Kojiri](https://www.google.com/maps/search/?api=1&query=Kojiri%20Lake%20Ashi) (ahorra ~1 h). Yume no Ōhashi no se quita.",
       "cloudyNotes": "Si el teleférico para por viento o gases: [Hakone Glass Forest](https://www.google.com/maps/search/?api=1&query=Hakone%20Glass%20Forest%20Venetian%20Glass%20Museum) o [Lalique Museum](https://www.google.com/maps/search/?api=1&query=Lalique%20Museum%20Hakone), en Sengokuhara."
+    },
+    {
+      "id": "d10",
+      "title": "Kawaguchiko",
+      "date": "2027-01-03",
+      "city": "fuji",
+      "notes": "La Ruta 300 puede tener hielo a primera hora. Si os la desaconsejan: Chubu Odan al norte → Ruta 358 → lago Shōji (+30 min).\nMuchos parkings solo aceptan efectivo: coger monedas de 100 ¥ y billetes de 1.000 ¥.",
+      "variants": true,
+      "variant": "visible",
+      "visibleNotes": "Si vais tarde, recortad en este orden: ① lago Shōji → ② Kachi Kachi (la vista de Ōishi es parecida) → ③ Nenba en 30 min. Lo importante es llegar a Hananomiyako a las 15:15.",
+      "cloudyNotes": "Plan B «adrenalina»: [Fuji-Q Highland](https://www.google.com/maps/search/?api=1&query=Fuji-Q%20Highland) (montañas rusas récord, parking de pago) en lugar del museo y el santuario."
     },
     {
       "id": "d11",
