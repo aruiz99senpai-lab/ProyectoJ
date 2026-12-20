@@ -67,13 +67,6 @@
       "cloudyNotes": "Si el teleférico para por viento o gases: [Hakone Glass Forest](https://www.google.com/maps/search/?api=1&query=Hakone%20Glass%20Forest%20Venetian%20Glass%20Museum) o [Lalique Museum](https://www.google.com/maps/search/?api=1&query=Lalique%20Museum%20Hakone), en Sengokuhara."
     },
     {
-      "id": "d11",
-      "title": "Vuelta a Tokyo",
-      "date": "2027-01-04",
-      "city": "tokio",
-      "notes": "Check-out Yamanashi: 6:00–10:00. Devolución del coche en Haneda a las 9:30 como muy tarde.\nCheck-in hotel Disney: 14:00–00:00. Descanso en Tokio."
-    },
-    {
       "id": "d10",
       "title": "Kawaguchiko",
       "date": "2027-01-03",
@@ -83,6 +76,13 @@
       "variant": "visible",
       "visibleNotes": "Si vais tarde, recortad en este orden: ① lago Shōji → ② Kachi Kachi (la vista de Ōishi es parecida) → ③ Nenba en 30 min. Lo importante es llegar a Hananomiyako a las 15:15.",
       "cloudyNotes": "Plan B «adrenalina»: [Fuji-Q Highland](https://www.google.com/maps/search/?api=1&query=Fuji-Q%20Highland) (montañas rusas récord, parking de pago) en lugar del museo y el santuario."
+    },
+    {
+      "id": "d11",
+      "title": "Vuelta a Tokyo",
+      "date": "2027-01-04",
+      "city": "tokio",
+      "notes": "Check-out Yamanashi: 6:00–10:00. Devolución del coche en Haneda a las 9:30 como muy tarde.\nCheck-in hotel Disney: 14:00–00:00. Descanso en Tokio."
     },
     {
       "id": "d12",
