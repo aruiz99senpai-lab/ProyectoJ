@@ -917,12 +917,13 @@
       "lng": 139.7677139,
       "day": "d9",
       "time": "09:30",
-      "notes": "IX Rental · Honda Stepwagon o similar (furgoneta automática de 7 plazas, caben 3 maletas). Recogida a las 9:30. Contad ~30 min de papeleo.\nCómo llegar: en el vestíbulo de la Terminal 3, buscad el mapa 3D del parking. Id a la 3.ª planta del parking P5, subid en ascensor a la 8.ª y allí espera el personal, en la zona C. [punto de encuentro en Google Maps](https://maps.app.goo.gl/LqaGvm7XzaPUW3Co9).\nEscribidles por WhatsApp antes de ir y al llegar a la terminal. Contacto IX Rental: WhatsApp +81 70-9175-7234 · ☎ +81 3-5809-3228 · LINE @ixrental. Oficina de 9:01 a 20:00.\nLlevar: pasaporte; carnet de conducir físico + permiso internacional (convención de 1949) de TODOS los que vayan a conducir; tarjeta de CRÉDITO física a nombre del conductor principal (no débito; Visa, Mastercard o JCB; mejor llevar 2); voucher impreso.\nFianza: retienen ~100.000 ¥ en la tarjeta. Si el coche vuelve bien, se devuelve en 7 días hábiles (Klook dice que puede tardar 30–60 días).\nIncluido: neumáticos de invierno, GPS, seguro a todo riesgo y hasta 4 conductores adicionales gratis (registradlos aquí). La tarjeta ETC se paga en la tienda. Kilometraje ilimitado, lleno a lleno.\nAl recogerlo: fotos y vídeo del coche por fuera, de los golpes y del depósito lleno. Pedid el GPS en inglés y comprobad que lleva los neumáticos de invierno (スタッドレス).",
+      "notes": "Recogida a las 9:30. Contamos con ~30 min de papeleo.\nCómo llegar: en el vestíbulo de la Terminal 3, buscad el mapa 3D del parking. Id a la 3.ª planta del parking P5, subid en ascensor a la 8.ª y allí espera el personal, en la zona C. [punto de encuentro en Google Maps](https://maps.app.goo.gl/LqaGvm7XzaPUW3Co9).\nEscribimos por WhatsApp antes de ir y al llegar a la terminal. Contacto IX Rental: WhatsApp +81 70-9175-7234 · ☎ +81 3-5809-3228 · LINE @ixrental. Oficina de 9:01 a 20:00.\n\nLlevar: pasaporte; carnet de conducir físico + permiso internacional (convención de 1949) de TODOS los que vayan a conducir; tarjeta de CRÉDITO física a nombre del conductor principal (no débito; Visa, Mastercard o JCB; mejor llevar 2); voucher impreso.\nFianza: retienen ~100.000 ¥ en la tarjeta. Si el coche vuelve bien, se devuelve en 7 días hábiles (Klook dice que puede tardar 30–60 días).\nIncluido: neumáticos de invierno, GPS, seguro a todo riesgo y hasta 4 conductores adicionales gratis (registradlos aquí). La tarjeta ETC se paga en la tienda. Kilometraje ilimitado, lleno a lleno.\nAl recogerlo: hacemos fotos y vídeo del coche por fuera, de los golpes y del depósito lleno. Pedimos el GPS en inglés y comprobad que lleva los neumáticos de invierno (スタッドレス).",
       "order": 2,
       "done": false,
       "mode": "train",
-      "legNotes": "Por confirmar: línea Toei Asakusa desde Ningyōchō, que sigue directa como Keikyu hasta la estación Haneda Airport Terminal 3 (~35 min). Mirad que el tren vaya al aeropuerto.",
-      "city": "tokio"
+      "legNotes": "Por confirmar: línea Toei Asakusa desde Ningyōchō, que sigue directa como Keikyu hasta la estación Haneda Airport Terminal 3 (~35 min). Miramos que el tren vaya al aeropuerto.",
+      "city": "tokio",
+      "variant": ""
     },
     {
       "id": "d9s3",
