@@ -1148,11 +1148,13 @@
       "lng": 138.4270354,
       "day": "d10",
       "time": "06:00",
-      "notes": "☎ 0556-62-1011. Decenas de monjes cantando el Sutra del Loto con tambores taiko en el Hondō (~40 min). Abierto a todos y gratis. Imprescindible (con niebla, aún más).",
+      "notes": "☎ 0556-62-1011. Decenas de monjes cantando el Sutra del Loto con tambores taiko en el Hondō (~50 min). Abierto a todos y gratis.",
       "order": 2,
       "done": false,
       "mode": "walk",
-      "legNotes": ""
+      "legNotes": "",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d10s3",
