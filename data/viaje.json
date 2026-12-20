@@ -963,12 +963,13 @@
       "lng": 138.9949756,
       "day": "d9",
       "time": "11:55",
-      "notes": "El teleférico pasa sobre el lago Ashi con el Fuji. La mejor vista es a la vuelta (Ōwakudani → Tōgendai): sentaos mirando hacia delante. Ese día funciona entero.\nAparcar: [parking de Tōgendai (桃源台駐車場)](https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E6%BA%90%E5%8F%B0%E9%A7%85%20%E9%A7%90%E8%BB%8A%E5%A0%B4), junto a la estación y el puerto. Lejos de la carrera.",
+      "notes": "El teleférico pasa sobre el lago Ashi con el Fuji. La mejor vista es a la vuelta (Ōwakudani → Tōgendai): nos sentamos mirando hacia delante. Ese día funciona entero.\nAparcar: [parking de Tōgendai (桃源台駐車場)](https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E6%BA%90%E5%8F%B0%E9%A7%85%20%E9%A7%90%E8%BB%8A%E5%A0%B4), junto a la estación y el puerto. Lejos de la carrera.",
       "order": 11,
       "done": false,
       "mode": "car",
       "legNotes": "",
-      "variant": "visible"
+      "variant": "visible",
+      "city": ""
     },
     {
       "id": "d9v3",
