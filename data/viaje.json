@@ -564,7 +564,7 @@
       "notes": "Check-in 15:00–22:00. Recoger las maletas.",
       "order": 4,
       "done": false,
-      "mode": "metro",
+      "mode": "walk",
       "legNotes": "Por confirmar",
       "city": "",
       "variant": ""
