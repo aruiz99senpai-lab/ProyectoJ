@@ -1123,12 +1123,14 @@
       "lat": 35.3796021,
       "lng": 138.4274801,
       "day": "d10",
-      "time": "05:45",
+      "time": "05:00",
       "notes": "Salid a pie hacia Kuonji (15 min cuesta arriba). Frontal y mucho abrigo. El coche se queda en el parking de Kakurinbo.",
       "order": 1,
       "done": false,
-      "mode": "",
-      "legNotes": ""
+      "mode": "walk",
+      "legNotes": "",
+      "city": "",
+      "variant": ""
     },
     {
       "id": "d10s2",
