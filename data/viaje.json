@@ -1748,14 +1748,17 @@
       "day": "d5",
       "done": false,
       "legNotes": "Por confirmar: línea Hibiya de Naka-Okachimachi a Kodenmachō (2 paradas) + 5 min a pie, o ~25 min andando",
-      "notes": "Check-in antes de las 22:00 y descanso.",
+      "notes": "Cenamos y a descansar.",
       "time": "19:00",
-      "name": "TokyoGuest日本橋 (check-in)",
+      "name": "TokyoGuest日本橋",
       "query": "TOKYOGUEST NIHONBASHI, Nihonbashi Kobunacho 4-9, Tokyo",
       "lat": 35.686858,
       "lng": 139.778267,
       "order": 99,
-      "mode": "metro"
+      "mode": "metro",
+      "gmaps": "",
+      "city": "",
+      "variant": ""
     }
   ],
   "cities": {
