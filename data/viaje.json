@@ -374,12 +374,13 @@
       "lng": 135.7587667,
       "day": "d3",
       "time": "12:01",
-      "notes": "Los andenes pueden cambiar: comprobad la información en la estación.\nGuía de transbordo y avisos (Klook): https://www.klook.com/es/notice_content/200660/",
+      "notes": "Los andenes pueden cambiar: comprobamos la información en la estación.\nGuía de transbordo y avisos (Klook): https://www.klook.com/es/notice_content/200660/",
       "order": 2,
       "done": false,
       "mode": "walk",
       "legNotes": "",
-      "city": "kioto"
+      "city": "kioto",
+      "variant": ""
     },
     {
       "id": "d3s3",
