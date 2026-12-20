@@ -8,7 +8,14 @@ const ls = {
 };
 const say = t => { $('msg').textContent = t; };
 // Texto escapado con los enlaces https:// convertidos en enlaces pulsables
-const linkify = t => esc(t).replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.length > 44 ? u.slice(8, 44) + '…' : u.slice(8)}</a>`);
+const linkify = t => {
+  const links = [];
+  const marked = String(t ?? '').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)|(https:\/\/[^\s<]+)/g, (m, txt, u1, u2) => { links.push([txt, u1 || u2]); return '\u0000' + (links.length - 1) + '\u0000'; });
+  return esc(marked).replace(/\u0000(\d+)\u0000/g, (m, i) => {
+    const [txt, u] = links[i];
+    return `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(txt || (u.length > 44 ? u.slice(8, 44) + '…' : u.slice(8)))}</a>`;
+  });
+};
 
 /* ---------- Transporte ---------- */
 // kind: cómo se dibuja en el mapa. walk/road = ruta real por calles; rail/air = curva.
@@ -19,6 +26,8 @@ const MODES = {
   shinkansen: {label: 'Shinkansen', g: 'transit', kind: 'rail'},
   bus:        {label: 'Autobús',    g: 'transit', kind: 'road', profile: 'car'},
   taxi:       {label: 'Taxi',       g: 'driving', kind: 'road', profile: 'car'},
+  car:        {label: 'Coche',      g: 'driving', kind: 'road', profile: 'car'},
+  cable:      {label: 'Teleférico', g: null,      kind: 'air'},
   plane:      {label: 'Avión',      g: null,      kind: 'air'},
   other:      {label: 'Otro',       g: 'transit', kind: 'road', profile: 'car'}
 };
@@ -144,12 +153,18 @@ const fmt = s => { const d = pd(s); return WD[d.getDay()] + ' ' + d.getDate() + 
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
 
 // Lista de días en orden, cada uno con sus paradas; las paradas sin día van al final
+// Días con dos rutas según si se ve el Fuji. Cada parada tiene variant '' (las dos), 'visible' o 'cloudy'.
+// La ruta elegida se guarda en el día (la ven todos los dispositivos) o, sin clave de GitHub, solo en este.
+const VARIANTS = {visible: 'Fuji visible', cloudy: 'Fuji tapado'};
+let localVariant = ls.get('jp-variant', {});
+const dayVariant = d => (!cfg.token && localVariant[d.id]) || d.variant || 'visible';
 function groups() {
-  const out = data.days.map((d, i) => ({...d, num: i + 1, color: cityColor(d.city) || COLORS[i % COLORS.length], stops: []}));
+  const out = data.days.map((d, i) => ({...d, num: i + 1, color: cityColor(d.city) || COLORS[i % COLORS.length], stops: [], hidden: 0, shown: d.variants ? dayVariant(d) : null}));
   const idx = new Map(out.map(d => [d.id, d]));
   let orphan = null;
   [...data.stops].sort(byOrder).forEach(s => {
     let g = idx.get(s.day);
+    if (g && g.shown && s.variant && s.variant !== g.shown) { g.hidden++; return; }
     if (!g) { if (!orphan) orphan = {id: '', title: 'Sin día', date: '', num: 0, color: '#8a8478', stops: []}; g = orphan; }
     g.stops.push(s);
   });
@@ -181,12 +196,14 @@ function dayUrls(stops) {
   // Día de viaje largo (más de 30 km): de la primera a la última parada en transporte público
   const total = pts.slice(1).reduce((t, s, i) => t + (s.lat != null && pts[i].lat != null ? distKm(pts[i], s) : 0), 0);
   const loop = gq(pts[0]) === gq(pts[pts.length - 1]);
-  if (total > 30 && !loop) return [MAPS + 'dir/?' + new URLSearchParams({api: '1', origin: gq(pts[0]), destination: gq(pts[pts.length - 1]), travelmode: 'transit'})];
+  const byCar = pts.some(s => s.mode === 'car');
+  if (total > 30 && !loop && !byCar) return [MAPS + 'dir/?' + new URLSearchParams({api: '1', origin: gq(pts[0]), destination: gq(pts[pts.length - 1]), travelmode: 'transit'})];
   // Día de ciudad: todas las paradas a pie. Día largo que vuelve al mismo sitio: todas las paradas y Google elige el modo.
   const out = [];
   for (let i = 0; i < pts.length - 1; i += 10) {
     const seg = pts.slice(i, i + 11), p = new URLSearchParams({api: '1', origin: gq(seg[0]), destination: gq(seg[seg.length - 1])});
-    if (total <= 30) p.set('travelmode', 'walking');
+    if (byCar) p.set('travelmode', 'driving');
+    else if (total <= 30) p.set('travelmode', 'walking');
     if (seg.length > 2) p.set('waypoints', seg.slice(1, -1).map(gq).join('|'));
     out.push(MAPS + 'dir/?' + p);
   }
@@ -329,6 +346,7 @@ function drawMap() {
 
   // Botón flotante con la ruta del día cuando se ve un solo día
   const one = vis.length === 1 ? vis[0] : null, urls = one ? dayUrls(one.stops) : [];
+  $('mapvariant').innerHTML = one && one.shown ? variantSwitch(one) : '';
   $('maproute').innerHTML = urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' ' + (j + 1) + '/' + urls.length : ''}</a>`).join('')
     || (vis.length > 1 ? '<span class="hint">Elige un día arriba para abrir su ruta en Google Maps</span>' : '');
 
@@ -372,6 +390,7 @@ function render() {
   const cur = $('fday').value || (selected !== 'all' ? selected : data.days[0]?.id || '');
   $('fday').innerHTML = dayOptions(cur);
   const curCity = $('fcity').value; $('fcity').innerHTML = cityOptions(curCity, 'La del día');
+  syncVariantField();
 
   let html = '';
   for (const g of gs) {
@@ -383,10 +402,13 @@ function render() {
       html += `<form class="dayform" data-day-form="${esc(g.id)}"><div class="two"><label>Nombre<input name="title" value="${esc(g.title)}" placeholder="Kioto"></label><label>Fecha<input name="date" type="date" value="${esc(g.date)}"></label></div>
         <label>Ciudad (color)<select name="city">${cityOptions(g.city || '', 'Sin ciudad')}</select></label>
         <label>Notas del día<textarea name="notes" placeholder="Check-in, check-out, maletas…">${esc(g.notes || '')}</textarea></label>
+        <label class="chk"><input type="checkbox" name="variants"${g.variants ? ' checked' : ''}> Día con dos rutas: Fuji visible / Fuji tapado</label>
         <div class="row"><button>Guardar</button><button type="button" class="ghost" data-day-move="-1" ${g.num > 1 ? '' : 'disabled'}>Antes</button><button type="button" class="ghost" data-day-move="1" ${g.num < data.days.length ? '' : 'disabled'}>Después</button>
         <button type="button" class="${armed === 'day:' + g.id ? 'confirm' : 'ghost'}" data-day-del="${esc(g.id)}">${armed === 'day:' + g.id ? (g.stops.length ? '¿Borrar con ' + g.stops.length + ' paradas?' : '¿Borrar día?') : 'Borrar día'}</button></div></form>`;
     }
+    if (g.shown) html += variantSwitch(g);
     if (g.notes) html += `<p class="daynotes">${linkify(g.notes)}</p>`;
+    if (g.shown && g[g.shown + 'Notes']) html += `<p class="daynotes">${linkify(g[g.shown + 'Notes'])}</p>`;
     if (urls.length) html += `<div class="route">${urls.map((u, j) => `<a class="btn map" href="${esc(u)}" target="_blank" rel="noopener">Ruta del día en Google Maps${urls.length > 1 ? ' ' + (j + 1) + '/' + urls.length : ''}</a><button class="ghost" data-copy="${esc(u)}">Copiar enlace</button>`).join('')}</div>`;
     html += `<ol class="stops" data-day="${esc(g.id)}">`;
     g.stops.forEach((s, i) => {
@@ -431,9 +453,9 @@ $('list').addEventListener('change', e => {
 $('list').addEventListener('submit', e => {
   const f = e.target.closest('form[data-day-form]'); if (!f) return;
   e.preventDefault();
-  const id = f.dataset.dayForm, title = f.elements.title.value.trim(), date = f.elements.date.value, city = f.elements.city.value, notes = f.elements.notes.value.trim();
+  const id = f.dataset.dayForm, title = f.elements.title.value.trim(), date = f.elements.date.value, city = f.elements.city.value, notes = f.elements.notes.value.trim(), variants = f.elements.variants.checked;
   editDay = null;
-  change(d => { const x = d.days.find(y => y.id === id); if (x) Object.assign(x, {title, date, city, notes}); }, 'Editar día');
+  change(d => { const x = d.days.find(y => y.id === id); if (x) Object.assign(x, {title, date, city, notes, variants}); }, 'Editar día');
 });
 
 $('list').addEventListener('click', async e => {
@@ -472,7 +494,7 @@ $('list').addEventListener('click', async e => {
   } else if (a === 'edit') {
     editing = id; picked = {lat: s.lat, lng: s.lng, query: s.query};
     $('fname').value = s.name; $('fday').value = s.day || ''; $('ftime').value = s.time || '';
-    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || ''; $('fcity').value = s.city || '';
+    $('fmode').value = modeOf(s); $('flegs').value = s.legNotes || ''; $('fnotes').value = s.notes || ''; $('fcity').value = s.city || ''; syncVariantField(); $('fvariant').value = s.variant || '';
     $('ftitle').textContent = 'Editar parada'; $('fsave').textContent = 'Guardar cambios'; $('fcancel').hidden = false;
     showPicked(); showView('add'); $('formbox').scrollIntoView({behavior: 'smooth'}); say('Puedes buscar otro lugar o elegirlo en el mapa para cambiar la ubicación.');
   } else if (a === 'done') {
@@ -483,6 +505,28 @@ $('list').addEventListener('click', async e => {
     change(d => { d.stops = d.stops.filter(x => x.id !== id); }, 'Borrar ' + s.name);
   }
 });
+
+/* ---------- Fuji visible / Fuji tapado ---------- */
+function variantSwitch(g) {
+  return `<div class="variant" role="group" aria-label="Ruta según el Fuji">${Object.entries(VARIANTS).map(([k, label]) =>
+    `<button type="button" class="${k}" data-variant="${k}" data-day="${esc(g.id)}" aria-pressed="${g.shown === k}"><i></i>${label}</button>`).join('')}</div>`;
+}
+function setVariant(dayId, v) {
+  if (cfg.token) change(d => { const x = d.days.find(y => y.id === dayId); if (x) x.variant = v; }, 'Ruta ' + VARIANTS[v]);
+  else { localVariant[dayId] = v; ls.set('jp-variant', localVariant); render(); }
+  drawMap.refit = true;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-variant]');
+  if (b && b.getAttribute('aria-pressed') !== 'true') setVariant(b.dataset.day, b.dataset.variant);
+});
+// El campo «Ruta» del formulario solo aparece si el día elegido tiene dos rutas
+function syncVariantField() {
+  const d = data.days.find(x => x.id === $('fday').value);
+  $('fvariantbox').hidden = !d?.variants;
+  if (d?.variants && !editing) $('fvariant').value = dayVariant(d);
+}
+$('fday').addEventListener('change', syncVariantField);
 
 /* ---------- Búsqueda (OpenStreetMap Nominatim) ---------- */
 const shortQuery = r => {
@@ -553,7 +597,7 @@ $('f').addEventListener('submit', async e => {
   e.preventDefault();
   const name = $('fname').value.trim(); if (!name) return;
   if (!picked && !editing) { say('Primero busca el lugar o elígelo en el mapa.'); return; }
-  const v = {name, day: $('fday').value, city: $('fcity').value, time: $('ftime').value, mode: $('fmode').value, legNotes: $('flegs').value.trim(), notes: $('fnotes').value.trim()};
+  const v = {name, day: $('fday').value, city: $('fcity').value, variant: $('fvariantbox').hidden ? '' : $('fvariant').value, time: $('ftime').value, mode: $('fmode').value, legNotes: $('flegs').value.trim(), notes: $('fnotes').value.trim()};
   if (picked) Object.assign(v, {lat: picked.lat, lng: picked.lng, query: (picked.query && !/^-?\d/.test(picked.query)) ? picked.query : name});
   if (editing) {
     const id = editing;
