@@ -1403,13 +1403,14 @@
       "lat": 35.3899043,
       "lng": 138.4208955,
       "day": "d10",
-      "time": "09:00",
+      "time": "08:30",
       "notes": "",
       "order": 11,
       "done": false,
       "mode": "walk",
       "legNotes": "A pie desde Kakurinbo (14 min): del 1 al 4 ene no se circula en coche de 9:00 a 15:00",
-      "variant": "cloudy"
+      "variant": "cloudy",
+      "city": ""
     },
     {
       "id": "d10c3",
