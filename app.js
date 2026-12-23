@@ -527,8 +527,12 @@ $('list').addEventListener('click', async e => {
 // Los platos están en data.food. Con clave de GitHub el sello se guarda para todos; sin clave, en este dispositivo.
 const FOOD_GROUPS = {main: 'Platos principales', street: 'Callejero e izakaya', sweet: 'Dulces', drink: 'Bebidas', local: 'Especialidades de una zona'};
 const GROUP_ICON = {main: 'plato', street: 'yakitori', sweet: 'mochi', drink: 'amazake', local: 'plato'};
-let localFood = ls.get('jp-food', {}), foodEdit = false, foodEditing = null, foodArmed = null, foodFormOpen = false;
-const foodDone = f => !cfg.token && f.id in localFood ? localFood[f.id] : !!f.done;
+// Cada persona sella sus platos: data.people = ['Ana', …] y cada plato guarda by: {Ana: true}.
+// Cada dispositivo recuerda quién es (jp-me). Sin clave de GitHub, los sellos se quedan en el dispositivo.
+let localFood = ls.get('jp-food', {}), foodEdit = false, foodEditing = null, foodArmed = null, foodFormOpen = false, passMsg = '';
+let me = ls.get('jp-me', '');
+const people = () => Array.isArray(data.people) ? data.people : [];
+const foodDone = (f, who = me) => !cfg.token ? !!localFood[f.id] : !!(who && f.by && f.by[who]);
 // «Automático»: dibujo según palabras del nombre (en español, romaji o japonés)
 const ICON_WORDS = [
   ['bento', /bent[oō]|弁当|ekiben/], ['ramen', /ramen|ラーメン|拉麺/], ['tsukemen', /tsukemen|つけ麺/], ['udon', /udon|うどん/],
@@ -563,22 +567,32 @@ function foodForm() {
 }
 function renderPass() {
   const food = Array.isArray(data.food) ? data.food : [];
-  const n = food.filter(foodDone).length;
+  const ppl = people();
+  const meOk = ppl.includes(me); // si los datos aún no han llegado, no se olvida quién es
+  const n = food.filter(f => foodDone(f)).length;
+  let who = '';
+  if (cfg.token) {
+    who = `<div class="who" role="group" aria-label="Quién sella"><span>¿Quién sella?</span>${ppl.map(p => `<button type="button" data-food-a="me" data-p="${esc(p)}" aria-pressed="${p === me}">${esc(p)} <small>${food.filter(f => foodDone(f, p)).length}</small></button>${foodEdit ? `<button type="button" class="${foodArmed === 'p:' + p ? 'confirm' : 'ghost'} x" data-food-a="delperson" data-p="${esc(p)}" aria-label="Quitar a ${esc(p)}">${foodArmed === 'p:' + p ? '¿Quitar?' : '×'}</button>` : ''}`).join('')}
+      <button type="button" class="ghost add" data-food-a="person">+ Persona</button></div>`;
+    if (!meOk) who += `<p class="passmsg">${ppl.length ? 'Elegimos arriba quién somos para sellar nuestros platos.' : 'Añadimos a cada persona con «+ Persona» y elegimos quién somos para sellar.'}</p>`;
+  } else who = '<p class="passmsg">Sin clave de GitHub, los sellos se guardan solo en este dispositivo.</p>';
+  if (passMsg) { who += `<p class="passmsg err">${esc(passMsg)}</p>`; passMsg = ''; }
   let html = `<div class="pass-head"><h2><span lang="ja">食べ歩き</span>Pasaporte gastronómico</h2>
-    <p>Tocamos el dibujo de cada plato al probarlo para sellarlo.</p>
-    <div class="prog"><b>${n}</b>/${food.length} probados<div class="bar"><i style="width:${food.length ? Math.round(n / food.length * 100) : 0}%"></i></div></div>
+    <p>Tocamos el dibujo de cada plato al probarlo para sellarlo. Cada uno tiene sus sellos.</p>${who}
+    <div class="prog">${cfg.token && meOk ? esc(me) + ':' : ''}<b>${n}</b>/${food.length} probados<div class="bar"><i style="width:${food.length ? Math.round(n / food.length * 100) : 0}%"></i></div></div>
     <div class="pass-tools"><button type="button" data-food-a="new">+ Añadir plato</button>
     <button type="button" class="ghost" data-food-a="edit" aria-pressed="${foodEdit}">${foodEdit ? 'Terminar de editar' : 'Editar lista'}</button></div></div>`;
   if (foodFormOpen) html += foodForm();
   for (const [g, label] of Object.entries(FOOD_GROUPS)) {
     const items = food.filter(f => (f.group || 'main') === g);
     if (!items.length) continue;
-    html += `<h3 class="pg">${label}<span>${items.filter(foodDone).length}/${items.length}</span></h3><ul class="dishes">`;
+    html += `<h3 class="pg">${label}<span>${items.filter(f => foodDone(f)).length}/${items.length}</span></h3><ul class="dishes">`;
     for (const f of items) {
       const done = foodDone(f);
+      const others = cfg.token ? ppl.filter(p => p !== me && foodDone(f, p)) : [];
       html += `<li class="dish${done ? ' done' : ''}">
         <button type="button" class="pic" data-food="${esc(f.id)}" aria-pressed="${done}" aria-label="${done ? 'Quitar el sello de ' : 'Sellar '}${esc(f.name)}">${foodSvg(foodIcon(f), f.name)}<span class="seal" lang="ja" aria-hidden="true">食</span></button>
-        <div class="dbody"><div class="dn">${esc(f.name)}${f.jp ? `<span lang="ja">${esc(f.jp)}</span>` : ''}</div>
+        <div class="dbody"><div class="dn">${esc(f.name)}${f.jp ? `<span lang="ja">${esc(f.jp)}</span>` : ''}${others.length ? `<span class="dots" title="También lo han probado: ${esc(others.join(', '))}">${others.map(p => `<i>${esc(p.slice(0, 1).toUpperCase())}</i>`).join('')}</span>` : ''}</div>
         <div class="meta">${esc(f.desc || '')}${f.price ? `${f.desc ? ' · ' : ''}<span class="price">${esc(f.price)}</span>` : ''}</div>
         <div class="acts"><a class="btn ghost sm" href="${esc(MAPS + 'search/?api=1&query=' + encodeURIComponent(f.q || f.jp || f.name))}" target="_blank" rel="noopener">Dónde</a>${foodEdit ? `
           <button type="button" class="ghost sm" data-food-a="change" data-id="${esc(f.id)}">Editar</button>
@@ -594,8 +608,9 @@ $('pass').addEventListener('click', e => {
   const b = e.target.closest('button[data-food]');
   if (b) {
     const id = b.dataset.food, f = (data.food || []).find(x => x.id === id); if (!f) return;
-    const v = !foodDone(f);
-    if (cfg.token) change(d => { const x = (d.food || []).find(y => y.id === id); if (x) x.done = v; }, (v ? 'Probado: ' : 'Quitar sello: ') + f.name);
+    if (cfg.token && !people().includes(me)) { passMsg = 'Primero elegimos arriba quién somos.'; renderPass(); $('passpage').scrollTop = 0; return; }
+    const v = !foodDone(f), who = me;
+    if (cfg.token) change(d => { const x = (d.food || []).find(y => y.id === id); if (!x) return; x.by = x.by || {}; if (v) x.by[who] = true; else delete x.by[who]; delete x.done; }, who + (v ? ' probó: ' : ' quitó el sello: ') + f.name);
     else { localFood[id] = v; ls.set('jp-food', localFood); renderPass(); }
     return;
   }
@@ -603,6 +618,19 @@ $('pass').addEventListener('click', e => {
   const a = t.dataset.foodA, id = t.dataset.id;
   if (a === 'new') { foodFormOpen = true; foodEditing = null; renderPass(); $('foodform').scrollIntoView({behavior: 'smooth', block: 'center'}); $('foodform').elements.name.focus(); }
   else if (a === 'cancel') closeFoodForm();
+  else if (a === 'me') { me = t.dataset.p; ls.set('jp-me', me); renderPass(); }
+  else if (a === 'person') {
+    const name = (prompt('Nombre de la persona (solo el nombre de pila):') || '').trim().slice(0, 20); if (!name) return;
+    me = name; ls.set('jp-me', me);
+    if (people().includes(name)) { renderPass(); return; }
+    change(d => { d.people = d.people || []; if (!d.people.includes(name)) d.people.push(name); }, 'Añadir persona: ' + name);
+  }
+  else if (a === 'delperson') {
+    const p = t.dataset.p;
+    if (foodArmed !== 'p:' + p) { foodArmed = 'p:' + p; renderPass(); return; }
+    foodArmed = null; if (me === p) { me = ''; ls.set('jp-me', ''); }
+    change(d => { d.people = (d.people || []).filter(x => x !== p); (d.food || []).forEach(x => { if (x.by) delete x.by[p]; }); }, 'Quitar persona: ' + p);
+  }
   else if (a === 'edit') { foodEdit = !foodEdit; foodArmed = null; renderPass(); }
   else if (a === 'change') { foodFormOpen = true; foodEditing = id; renderPass(); $('foodform').scrollIntoView({behavior: 'smooth', block: 'center'}); }
   else if (a === 'del') {
@@ -620,7 +648,7 @@ $('pass').addEventListener('submit', e => {
   const id = foodEditing;
   closeFoodForm();
   if (id) change(d => { const x = (d.food || []).find(y => y.id === id); if (x) Object.assign(x, v); }, 'Editar plato: ' + v.name);
-  else change(d => { (d.food = d.food || []).push(Object.assign({id: 'f' + Date.now().toString(36)}, v, {done: false})); }, 'Añadir plato: ' + v.name);
+  else change(d => { (d.food = d.food || []).push(Object.assign({id: 'f' + Date.now().toString(36)}, v, {by: {}})); }, 'Añadir plato: ' + v.name);
 });
 $('btnPass').onclick = () => showView(document.body.classList.contains('view-pass') ? 'map' : 'pass');
 

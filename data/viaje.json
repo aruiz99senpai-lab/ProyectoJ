@@ -2743,7 +2743,7 @@
       "jp": "寿司",
       "desc": "Mejor en un mostrador o en un mercado.",
       "price": "2.000–5.000 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "kaitenzushi",
@@ -2752,7 +2752,7 @@
       "jp": "回転寿司",
       "desc": "Sushi en cinta: se paga por el color de los platos.",
       "price": "1.500–3.000 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "ramen",
@@ -2761,7 +2761,7 @@
       "jp": "ラーメン",
       "desc": "Caldo de cerdo, soja, miso o sal. Muchas veces se pide en una máquina de tickets.",
       "price": "900–1.500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "tsukemen",
@@ -2770,7 +2770,7 @@
       "jp": "つけ麺",
       "desc": "Fideos para mojar en un caldo muy denso.",
       "price": "1.000–1.500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "udon",
@@ -2779,7 +2779,7 @@
       "jp": "うどん",
       "desc": "Fideos gruesos de trigo, en caldo o fríos.",
       "price": "500–1.200 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "soba",
@@ -2788,7 +2788,7 @@
       "jp": "そば",
       "desc": "Fideos de alforfón, fríos con salsa o en caldo caliente.",
       "price": "600–1.500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "tempura",
@@ -2797,7 +2797,7 @@
       "jp": "天ぷら",
       "desc": "Gambas y verduras en un rebozado muy ligero.",
       "price": "1.500–4.000 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "tonkatsu",
@@ -2806,7 +2806,7 @@
       "jp": "とんかつ",
       "desc": "Chuleta de cerdo empanada, con col y salsa.",
       "price": "1.200–2.500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "kare",
@@ -2815,7 +2815,7 @@
       "jp": "カレーライス",
       "desc": "Curry japonés, espeso y algo dulce; a veces con katsu encima.",
       "price": "800–1.500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "gyudon",
@@ -2824,7 +2824,7 @@
       "jp": "牛丼",
       "desc": "Bol de arroz con ternera. Desayuno barato en las cadenas.",
       "price": "500–900 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "okonomiyaki",
@@ -2833,7 +2833,7 @@
       "jp": "お好み焼き",
       "desc": "Torta de col a la plancha con salsa y mayonesa.",
       "price": "1.000–1.800 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "yakiniku",
@@ -2842,7 +2842,7 @@
       "jp": "焼肉",
       "desc": "Carne a la parrilla en la mesa: buen sitio para probar wagyū.",
       "price": "3.000–8.000 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "sukiyaki",
@@ -2852,7 +2852,7 @@
       "desc": "Olla de ternera en lonchas finas que se hace en la mesa.",
       "price": "3.000–8.000 ¥",
       "q": "すき焼き しゃぶしゃぶ",
-      "done": false
+      "by": {}
     },
     {
       "id": "gyoza",
@@ -2861,7 +2861,7 @@
       "jp": "餃子",
       "desc": "Empanadillas a la plancha.",
       "price": "400–700 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "omurice",
@@ -2870,7 +2870,7 @@
       "jp": "オムライス",
       "desc": "Tortilla sobre arroz con kétchup o salsa demi-glace.",
       "price": "900–1.500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "takoyaki",
@@ -2879,7 +2879,7 @@
       "jp": "たこ焼き",
       "desc": "Bolitas de pulpo. Queman por dentro.",
       "price": "500–800 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "yakitori",
@@ -2888,7 +2888,7 @@
       "jp": "焼き鳥",
       "desc": "Brochetas de pollo a la brasa, con sal o con salsa tare.",
       "price": "150–300 ¥ la brocheta",
-      "done": false
+      "by": {}
     },
     {
       "id": "karaage",
@@ -2897,7 +2897,7 @@
       "jp": "唐揚げ",
       "desc": "Pollo frito marinado; también en las konbini.",
       "price": "300–800 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "kushikatsu",
@@ -2906,7 +2906,7 @@
       "jp": "串カツ",
       "desc": "Brochetas rebozadas. En la salsa común no se moja dos veces.",
       "price": "120–300 ¥ la brocheta",
-      "done": false
+      "by": {}
     },
     {
       "id": "onigiri",
@@ -2915,7 +2915,7 @@
       "jp": "おにぎり",
       "desc": "Bola de arroz con relleno. El envoltorio se abre siguiendo los números 1-2-3.",
       "price": "150–300 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "nikuman",
@@ -2924,7 +2924,7 @@
       "jp": "肉まん",
       "desc": "Bollo de cerdo al vapor; en invierno, en el mostrador de las konbini.",
       "price": "150–500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "mochi",
@@ -2934,7 +2934,7 @@
       "desc": "Pasteles y bolitas de arroz glutinoso.",
       "price": "150–500 ¥",
       "q": "和菓子 団子",
-      "done": false
+      "by": {}
     },
     {
       "id": "taiyaki",
@@ -2943,7 +2943,7 @@
       "jp": "たい焼き",
       "desc": "Pez de masa relleno de anko o crema, recién hecho.",
       "price": "200–300 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "matcha",
@@ -2953,7 +2953,7 @@
       "desc": "Helado, parfait o latte de té verde.",
       "price": "400–1.500 ¥",
       "q": "抹茶 スイーツ",
-      "done": false
+      "by": {}
     },
     {
       "id": "melonpan",
@@ -2962,7 +2962,7 @@
       "jp": "メロンパン",
       "desc": "Bollo dulce con costra crujiente.",
       "price": "200–400 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "crepe",
@@ -2971,7 +2971,7 @@
       "jp": "クレープ",
       "desc": "Crepe enrollado con nata y fruta.",
       "price": "500–900 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "cheesecake",
@@ -2980,7 +2980,7 @@
       "jp": "スフレチーズケーキ",
       "desc": "La esponjosa que tiembla.",
       "price": "300–1.000 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "kitkat",
@@ -2989,7 +2989,7 @@
       "jp": "キットカット",
       "desc": "De un sabor que no haya en España.",
       "price": "300–1.000 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "vending",
@@ -2998,7 +2998,7 @@
       "jp": "自販機",
       "desc": "Las latas con etiqueta roja están calientes: café, té o sopa de maíz.",
       "price": "130–200 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "amazake",
@@ -3007,7 +3007,7 @@
       "jp": "甘酒",
       "desc": "Bebida dulce de arroz, típica de Año Nuevo en los templos.",
       "price": "300–500 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "izakaya",
@@ -3016,7 +3016,7 @@
       "jp": "居酒屋",
       "desc": "En una taberna japonesa, con algo para picar.",
       "price": "500–1.000 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "kurotamago",
@@ -3026,7 +3026,7 @@
       "desc": "Huevo negro cocido en las fumarolas de Ōwakudani (día 9).",
       "price": "~500 ¥ los 5",
       "q": "大涌谷 黒たまご",
-      "done": false
+      "by": {}
     },
     {
       "id": "hoto",
@@ -3035,7 +3035,7 @@
       "jp": "ほうとう",
       "desc": "Fideos gruesos con verduras en miso, de la zona del Fuji (día 10).",
       "price": "1.100–1.600 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "toshikoshi",
@@ -3045,7 +3045,7 @@
       "desc": "La soba de la noche del 31, para despedir el año (día 7).",
       "price": "600–1.500 ¥",
       "q": "そば",
-      "done": false
+      "by": {}
     },
     {
       "id": "onsentamago",
@@ -3054,7 +3054,7 @@
       "jp": "温泉卵",
       "desc": "Huevo cocido despacio en agua termal (Nagano o Fuji).",
       "price": "100–300 ¥",
-      "done": false
+      "by": {}
     },
     {
       "id": "fmy0l2ir0",
@@ -3064,7 +3064,8 @@
       "desc": "Caja japonesa de cositas pequeñas muy ricas",
       "group": "main",
       "icon": "bento",
-      "done": false
+      "by": {}
     }
-  ]
+  ],
+  "people": []
 }

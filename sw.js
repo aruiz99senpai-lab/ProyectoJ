@@ -1,6 +1,6 @@
 // Service worker: la app abre sin conexión y guarda los trozos de mapa ya vistos.
-const SHELL = 'shell-v15', LIBS = 'libs-v1', TILES = 'tiles-v1', MAX_TILES = 3000;
-const SHELL_FILES = ['./', 'index.html', 'style.css?v=15', 'app.js?v=15', 'comida.js?v=15', 'manifest.webmanifest', 'data/viaje.json', 'icons/icon-192.png'];
+const SHELL = 'shell-v16', LIBS = 'libs-v1', TILES = 'tiles-v1', MAX_TILES = 3000;
+const SHELL_FILES = ['./', 'index.html', 'style.css?v=16', 'app.js?v=16', 'comida.js?v=16', 'manifest.webmanifest', 'data/viaje.json', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
