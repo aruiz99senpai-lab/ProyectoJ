@@ -2774,9 +2774,7 @@
       "jp": "つけ麺",
       "desc": "Fideos para mojar en un caldo muy denso.",
       "price": "1.000–1.500 ¥",
-      "by": {
-        "Alberto": true
-      }
+      "by": {}
     },
     {
       "id": "udon",
