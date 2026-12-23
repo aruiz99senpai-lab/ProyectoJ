@@ -2448,7 +2448,7 @@
       "jp": "居酒屋",
       "desc": "En una taberna japonesa, con algo para picar.",
       "price": "500–1.000 ¥",
-      "done": false
+      "done": true
     },
     {
       "id": "kurotamago",
