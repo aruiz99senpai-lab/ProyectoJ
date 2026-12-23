@@ -2175,7 +2175,7 @@
       "jp": "寿司",
       "desc": "Mejor en un mostrador o en un mercado.",
       "price": "2.000–5.000 ¥",
-      "done": true
+      "done": false
     },
     {
       "id": "kaitenzushi",
@@ -2202,7 +2202,7 @@
       "jp": "つけ麺",
       "desc": "Fideos para mojar en un caldo muy denso.",
       "price": "1.000–1.500 ¥",
-      "done": true
+      "done": false
     },
     {
       "id": "udon",
