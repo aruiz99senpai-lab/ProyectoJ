@@ -63,13 +63,12 @@ Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (And
 
 ## Pendiente
 
-- Muchos tramos tienen el transporte marcado "Por confirmar", con una propuesta en `legNotes`: Nagano ↔ Yamanouchi, el Monkey Park, cómo ir a Disneyland, los metros de Tokio, el acceso a los hoteles de Fuji, los traslados en Osaka…
-- Los días 6 (Disneyland), 12 (DisneySea), 13 y 14 (Kioto) y 15 y 16 (Osaka) siguen sin plan detallado.
-- Día 9: falta confirmar con Kakurinbo el acceso en coche en Año Nuevo.
-- Día 11: hay que reservar teamLab Planets (el día está montado con entrada a las 15:00).
-- Día 7: reservar la cena de Nochevieja.
-- Día 12: el tren llega a Kioto a las 23:03 y el check-in termina a las 00:00.
-- Día 17: la vuelta es a las 9:00, pero el check-out del hotel del aeropuerto pone 11:00.
-- Día 4: hay que elegir entre la opción A (Zenkō-ji) y la opción B (Shiga Kōgen).
-- Posición aproximada en el mapa (el botón Maps lleva al sitio exacto): Lakepia Angel, Omiya Yokocho, Don Quijote Dotonbori, GiGO Akihabara Building 3, JANPARA Akihabara 5 y SHIBUYA109.
+- Muchos tramos tienen el transporte marcado "Por confirmar", con una propuesta en `legNotes`: Nagano ↔ Yamanouchi, el Monkey Park, los metros de Tokio, Disneyland, los traslados en Kioto y Osaka, el tren de Rinku Town al aeropuerto a las 6:00…
+- Sin plan detallado: el día 6 (Disneyland) y la parte de DisneySea del día 12.
+- Reservas: teamLab Planets (día 11, montado con entrada a las 15:00), cena de Nochevieja (día 7), Pokémon Café (opcional) y cena en Pontochō (día 13, opcional).
+- Día 9: confirmar con Kakurinbo el acceso en coche en Año Nuevo.
+- Día 4: elegir entre la opción A (Zenkō-ji) y la opción B (Shiga Kōgen).
 - Día 1: confirmar hasta qué hora hace check-in el PIECE HOSTEL (llegamos hacia las 23:45).
+- Día 15: confirmar que el primer hotel de Osaka es el Via Inn Umeda (el enlace del usuario no traía nombre) y el precio de la torre del castillo.
+- Día 17: confirmar si el hotel del aeropuerto tiene lanzadera o tren a las 6:00.
+- Posición aproximada en el mapa (el botón Maps lleva al sitio exacto): Lakepia Angel, Omiya Yokocho, GiGO Akihabara Building 3, JANPARA Akihabara 5, SHIBUYA109, puente Tatsumi, estación Nankai Namba, Gyoza no Kacchan y el bar retro de Namba.
