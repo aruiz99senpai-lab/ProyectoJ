@@ -2752,9 +2752,7 @@
       "jp": "回転寿司",
       "desc": "Sushi en cinta: se paga por el color de los platos.",
       "price": "1.500–3.000 ¥",
-      "by": {
-        "Alberto": true
-      }
+      "by": {}
     },
     {
       "id": "ramen",
@@ -2772,9 +2770,7 @@
       "jp": "つけ麺",
       "desc": "Fideos para mojar en un caldo muy denso.",
       "price": "1.000–1.500 ¥",
-      "by": {
-        "Alberto": true
-      }
+      "by": {}
     },
     {
       "id": "udon",
