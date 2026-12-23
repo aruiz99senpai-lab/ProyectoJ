@@ -2211,7 +2211,7 @@
       "jp": "うどん",
       "desc": "Fideos gruesos de trigo, en caldo o fríos.",
       "price": "500–1.200 ¥",
-      "done": false
+      "done": true
     },
     {
       "id": "soba",
