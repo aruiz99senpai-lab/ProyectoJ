@@ -42,8 +42,7 @@ nav#days button[aria-pressed=true]{background:var(--sumi);color:#fff;border-colo
   .wrap>*{grid-area:1/1}
   body.view-map #panel{display:none}
   body:not(.view-map) #mapbox{display:none}
-  body.view-list #formbox,body.view-add #listbox,body.view-list #passbox,body.view-add #passbox,body.view-pass #listbox,body.view-pass #formbox{display:none}
-  body.view-pass #passbox{margin-top:0}
+  body.view-list #formbox,body.view-add #listbox{display:none}
   body.view-add #formbox{margin-top:0}
 }
 @media(min-width:900px){
@@ -149,27 +148,46 @@ dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,94vw);max-he
 dialog::backdrop{background:rgba(29,27,24,.55)}
 dialog p,dialog li{font-size:15px}
 code{overflow-wrap:anywhere}
-/* Pasaporte gastronómico */
-#passbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px}
-.pass-head h2{margin:0;font-family:"Shippori Mincho B1",serif;font-size:22px;line-height:1.2}
+/* Pasaporte gastronómico: página propia */
+#passpage{display:none;flex:1;min-height:0;overflow-y:auto;background:var(--washi);padding:18px 14px 40px}
+body.view-pass #passpage{display:block}
+body.view-pass .wrap,body.view-pass nav#days{display:none}
+#pass{max-width:1100px;margin:0 auto}
+button.hdr{display:none;background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;min-height:40px;padding:4px 14px;border-radius:999px;font-size:14px}
+button.hdr span{font-family:"Shippori Mincho B1",serif;color:#fff;background:var(--shu);border-radius:50%;width:24px;height:24px;display:inline-grid;place-items:center;font-size:14px}
+@media(min-width:900px){button.hdr{display:inline-flex}}
+.pass-head{display:grid;gap:4px}
+.pass-head h2{margin:0;font-family:"Shippori Mincho B1",serif;font-size:26px;line-height:1.2}
 .pass-head h2 span{display:block;font-size:13px;color:var(--shu);letter-spacing:.2em}
-.pass-head p{margin:6px 0 0;font-size:14px;color:var(--soft)}
-.prog{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:14px;color:var(--soft)}
-.prog b{font-size:22px;color:var(--shu);font-family:"Shippori Mincho B1",serif}
-.prog .bar{flex:1;height:8px;background:var(--washi);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.pass-head p{margin:0;font-size:14px;color:var(--soft)}
+.pass-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.prog{display:flex;align-items:center;gap:10px;margin:12px 0 4px;font-size:14px;color:var(--soft)}
+.prog b{font-size:24px;color:var(--shu);font-family:"Shippori Mincho B1",serif}
+.prog .bar{flex:1;height:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--shu);border-radius:999px;transition:width .4s}
-.pg{margin:20px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--kin);display:flex;justify-content:space-between}
-.dishes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.dish{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--washi)}
+.pg{margin:24px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--kin);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px}
+.dishes{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.dish{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
 .dish .dbody{flex:1;min-width:0}
 .dish .dn{font-weight:700;line-height:1.3}
 .dish .dn span{font-weight:500;color:var(--soft);font-size:14px;margin-left:6px}
 .dish .meta{font-size:13px;line-height:1.4;margin-top:2px}
 .dish .price{white-space:nowrap;color:var(--sumi);font-weight:500}
-.dish .btn.sm{padding:4px 10px;min-height:34px;font-size:13px}
-.stamp{flex:none;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;background:transparent;border:2px dashed var(--line);color:transparent;font-family:"Shippori Mincho B1",serif;font-size:24px;transition:transform .25s,color .25s,border-color .25s}
-.stamp:hover{border-color:var(--shu)}
-.dish.done{background:var(--paper)}
-.dish.done .stamp{border:3px double var(--shu);color:var(--shu);transform:rotate(-14deg);background:rgba(200,49,43,.06)}
+.dish .acts{margin-top:6px}
+.dish .btn.sm,.dish button.sm{padding:3px 10px;min-height:32px;font-size:13px}
+.pic{position:relative;flex:none;width:76px;height:76px;min-height:76px;padding:6px;border-radius:12px;background:var(--washi);border:1px solid var(--line)}
+.pic .fi{display:block;width:100%;height:100%}
+.pic .seal{position:absolute;right:-8px;bottom:-8px;width:40px;height:40px;border-radius:50%;border:3px double var(--shu);color:var(--shu);background:rgba(255,253,248,.85);font-family:"Shippori Mincho B1",serif;font-size:19px;line-height:34px;text-align:center;transform:rotate(-14deg) scale(.4);opacity:0;transition:transform .25s,opacity .25s}
+.dish.done .seal{opacity:1;transform:rotate(-14deg) scale(1)}
+.dish.done .pic .fi{opacity:.55}
 .dish.done .dn{color:var(--soft)}
+#foodform{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;display:grid;gap:12px;max-width:640px}
+#foodform h3{margin:0;font-size:17px}
+/* Dibujos */
+.fi .o{fill:none;stroke:#1d1b18;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fi .w{fill:#fffdf8}.fi .r{fill:#c8312b}.fi .k{fill:#ecd29a}.fi .n{fill:#2f3430}.fi .y{fill:#e9b44c}.fi .m{fill:#a4553c}.fi .g{fill:#7fa04d}.fi .b{fill:#7a4a2a}.fi .c{fill:#f4e6c4}.fi .p{fill:#f2a7b8}.fi .s{fill:#8a8378}.fi .t{fill:#f08a4b}
+.fi path:not(.o){fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fi path.w:not(.o){stroke:#fffdf8}.fi path.b:not(.o){stroke:#7a4a2a}.fi path.c:not(.o){stroke:#f4e6c4}.fi path.g:not(.o){stroke:#7fa04d}
+.fi path.band{stroke:#c8312b;stroke-width:3.5}.fi path.pk{stroke:#e2728f;stroke-width:1.4}.fi path.mayo{stroke:#fffdf8;stroke-width:2}
+.fi .ch{stroke:#8a5a35;stroke-width:2.6}.fi .st{stroke:#b9b2a3;stroke-width:1.8}.fi .sk{stroke:#c9a46a;stroke-width:2.6}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

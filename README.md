@@ -11,6 +11,7 @@ Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (And
 |---|---|
 | `index.html`, `style.css`, `app.js` | La app. Sin compilación: se edita y se sube tal cual. |
 | `data/viaje.json` | Todos los datos: ciudades, días y paradas. La app lo lee y lo escribe en GitHub. |
+| `comida.js` | Dibujos SVG de los platos del pasaporte gastronómico (estilo propio, sin imágenes externas). |
 | `sw.js`, `manifest.webmanifest`, `icons/` | App instalable y funcionamiento sin conexión. |
 
 - **Alojamiento:** GitHub Pages (gratis). Se publica solo al subir a la rama `main`, tarda alrededor de 1 minuto.
@@ -41,7 +42,7 @@ Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (And
 - `query` es lo que se busca en Google Maps: el nombre y la ciudad, nunca coordenadas.
 - `gmaps` (opcional) es un enlace de Google Maps propio de la parada: el botón «Maps» lo abre en lugar de buscar `query`. Si es un enlace largo con coordenadas, el formulario sitúa la parada con ellas.
 - `mode` y `legNotes` describen cómo se llega a esa parada desde la anterior. Los modos son `walk`, `metro`, `train`, `shinkansen`, `bus`, `taxi`, `car` (coche de alquiler), `cable` (teleférico), `plane` y `other`.
-- **Pasaporte gastronómico** (`food`): lista de platos `{id, group, name, jp, desc, price, q?, done}`. `group` es `main`, `street`, `sweet`, `drink` o `local`. El botón «Dónde» busca `q` (o el nombre en japonés) en Google Maps. Al tocar el sello cambia `done`: con clave de GitHub se guarda para todos; sin clave, solo en ese dispositivo. Es la última pestaña de la app.
+- **Pasaporte gastronómico** (`food`): lista de platos `{id, group, name, jp, desc, price, q?, icon?, done}`. `group` es `main`, `street`, `sweet`, `drink` o `local`. `icon` es la clave de un dibujo de `comida.js` (si falta, se usa el del `id` o el del grupo). El botón «Dónde» busca `q` (o el nombre en japonés) en Google Maps. Al tocar el dibujo se pone o quita el sello (`done`): con clave de GitHub se guarda para todos; sin clave, solo en ese dispositivo. Es una página propia: pestaña «Pasaporte» en el móvil y botón «Pasaporte» en la cabecera en el ordenador. Desde ella se añaden, editan y borran platos.
 - Cada parada toma el color de su `city` y, si no tiene, el de la ciudad del día. Así, por ejemplo, el tramo Kioto → Nagoya del día 3 sale en rosa.
 
 ## Colores por ciudad

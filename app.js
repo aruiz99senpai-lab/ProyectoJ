@@ -526,15 +526,31 @@ $('list').addEventListener('click', async e => {
 /* ---------- Pasaporte gastronómico ---------- */
 // Los platos están en data.food. Con clave de GitHub el sello se guarda para todos; sin clave, en este dispositivo.
 const FOOD_GROUPS = {main: 'Platos principales', street: 'Callejero e izakaya', sweet: 'Dulces', drink: 'Bebidas', local: 'Especialidades de una zona'};
-let localFood = ls.get('jp-food', {});
+const GROUP_ICON = {main: 'plato', street: 'yakitori', sweet: 'mochi', drink: 'amazake', local: 'plato'};
+let localFood = ls.get('jp-food', {}), foodEdit = false, foodEditing = null, foodArmed = null, foodFormOpen = false;
 const foodDone = f => !cfg.token && f.id in localFood ? localFood[f.id] : !!f.done;
+const foodIcon = f => f.icon && FOOD_ICONS[f.icon] ? f.icon : FOOD_ICONS[f.id] ? f.id : GROUP_ICON[f.group] || 'plato';
+function foodForm() {
+  const f = foodEditing ? (data.food || []).find(x => x.id === foodEditing) || {} : {};
+  const opt = (o, v) => Object.entries(o).map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  return `<form id="foodform" autocomplete="off"><h3>${foodEditing ? 'Editar plato' : 'Nuevo plato'}</h3>
+    <label>Nombre<input name="name" required value="${esc(f.name || '')}" placeholder="Karē pan"></label>
+    <div class="two"><label>En japonés (opcional)<input name="jp" lang="ja" value="${esc(f.jp || '')}" placeholder="カレーパン"></label>
+    <label>Precio aprox. (opcional)<input name="price" value="${esc(f.price || '')}" placeholder="200–300 ¥"></label></div>
+    <label>Qué es (opcional)<textarea name="desc" placeholder="Bollo frito relleno de curry.">${esc(f.desc || '')}</textarea></label>
+    <div class="two"><label>Grupo<select name="group">${opt(FOOD_GROUPS, f.group || 'main')}</select></label>
+    <label>Dibujo<select name="icon"><option value="">Automático</option>${opt(FOOD_ICON_NAMES, f.icon || '')}</select></label></div>
+    <div class="row"><button>${foodEditing ? 'Guardar cambios' : 'Añadir plato'}</button><button type="button" class="ghost" data-food-a="cancel">Cancelar</button></div></form>`;
+}
 function renderPass() {
   const food = Array.isArray(data.food) ? data.food : [];
-  if (!food.length) { $('pass').innerHTML = ''; return; }
   const n = food.filter(foodDone).length;
   let html = `<div class="pass-head"><h2><span lang="ja">食べ歩き</span>Pasaporte gastronómico</h2>
-    <p>Tocamos el sello al probar cada plato.</p>
-    <div class="prog"><b>${n}</b>/${food.length} probados<div class="bar"><i style="width:${Math.round(n / food.length * 100)}%"></i></div></div></div>`;
+    <p>Tocamos el dibujo de cada plato al probarlo para sellarlo.</p>
+    <div class="prog"><b>${n}</b>/${food.length} probados<div class="bar"><i style="width:${food.length ? Math.round(n / food.length * 100) : 0}%"></i></div></div>
+    <div class="pass-tools"><button type="button" data-food-a="new">+ Añadir plato</button>
+    <button type="button" class="ghost" data-food-a="edit" aria-pressed="${foodEdit}">${foodEdit ? 'Terminar de editar' : 'Editar lista'}</button></div></div>`;
+  if (foodFormOpen) html += foodForm();
   for (const [g, label] of Object.entries(FOOD_GROUPS)) {
     const items = food.filter(f => (f.group || 'main') === g);
     if (!items.length) continue;
@@ -542,22 +558,52 @@ function renderPass() {
     for (const f of items) {
       const done = foodDone(f);
       html += `<li class="dish${done ? ' done' : ''}">
-        <button type="button" class="stamp" data-food="${esc(f.id)}" aria-pressed="${done}" aria-label="${done ? 'Quitar el sello de ' : 'Sellar '}${esc(f.name)}" lang="ja">食</button>
+        <button type="button" class="pic" data-food="${esc(f.id)}" aria-pressed="${done}" aria-label="${done ? 'Quitar el sello de ' : 'Sellar '}${esc(f.name)}">${foodSvg(foodIcon(f), f.name)}<span class="seal" lang="ja" aria-hidden="true">食</span></button>
         <div class="dbody"><div class="dn">${esc(f.name)}${f.jp ? `<span lang="ja">${esc(f.jp)}</span>` : ''}</div>
-        <div class="meta">${esc(f.desc || '')}${f.price ? ` · <span class="price">${esc(f.price)}</span>` : ''}</div></div>
-        <a class="btn ghost sm" href="${esc(MAPS + 'search/?api=1&query=' + encodeURIComponent(f.q || f.jp || f.name))}" target="_blank" rel="noopener">Dónde</a></li>`;
+        <div class="meta">${esc(f.desc || '')}${f.price ? `${f.desc ? ' · ' : ''}<span class="price">${esc(f.price)}</span>` : ''}</div>
+        <div class="acts"><a class="btn ghost sm" href="${esc(MAPS + 'search/?api=1&query=' + encodeURIComponent(f.q || f.jp || f.name))}" target="_blank" rel="noopener">Dónde</a>${foodEdit ? `
+          <button type="button" class="ghost sm" data-food-a="change" data-id="${esc(f.id)}">Editar</button>
+          <button type="button" class="${foodArmed === f.id ? 'confirm' : 'ghost'} sm" data-food-a="del" data-id="${esc(f.id)}">${foodArmed === f.id ? '¿Borrar?' : 'Borrar'}</button>` : ''}</div></div></li>`;
     }
     html += '</ul>';
   }
   $('pass').innerHTML = html;
+  if (foodFormOpen) fitAll();
 }
+function closeFoodForm() { foodFormOpen = false; foodEditing = null; renderPass(); }
 $('pass').addEventListener('click', e => {
-  const b = e.target.closest('button[data-food]'); if (!b) return;
-  const id = b.dataset.food, f = (data.food || []).find(x => x.id === id); if (!f) return;
-  const v = !foodDone(f);
-  if (cfg.token) change(d => { const x = (d.food || []).find(y => y.id === id); if (x) x.done = v; }, (v ? 'Probado: ' : 'Quitar sello: ') + f.name);
-  else { localFood[id] = v; ls.set('jp-food', localFood); renderPass(); }
+  const b = e.target.closest('button[data-food]');
+  if (b) {
+    const id = b.dataset.food, f = (data.food || []).find(x => x.id === id); if (!f) return;
+    const v = !foodDone(f);
+    if (cfg.token) change(d => { const x = (d.food || []).find(y => y.id === id); if (x) x.done = v; }, (v ? 'Probado: ' : 'Quitar sello: ') + f.name);
+    else { localFood[id] = v; ls.set('jp-food', localFood); renderPass(); }
+    return;
+  }
+  const t = e.target.closest('[data-food-a]'); if (!t) return;
+  const a = t.dataset.foodA, id = t.dataset.id;
+  if (a === 'new') { foodFormOpen = true; foodEditing = null; renderPass(); $('foodform').scrollIntoView({behavior: 'smooth', block: 'center'}); $('foodform').elements.name.focus(); }
+  else if (a === 'cancel') closeFoodForm();
+  else if (a === 'edit') { foodEdit = !foodEdit; foodArmed = null; renderPass(); }
+  else if (a === 'change') { foodFormOpen = true; foodEditing = id; renderPass(); $('foodform').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+  else if (a === 'del') {
+    if (foodArmed !== id) { foodArmed = id; renderPass(); return; }
+    const f = (data.food || []).find(x => x.id === id); foodArmed = null;
+    change(d => { d.food = (d.food || []).filter(x => x.id !== id); }, 'Borrar plato: ' + (f ? f.name : id));
+  }
 });
+$('pass').addEventListener('submit', e => {
+  if (e.target.id !== 'foodform') return;
+  e.preventDefault();
+  const el = e.target.elements, v = {};
+  ['name', 'jp', 'price', 'desc', 'group', 'icon'].forEach(k => v[k] = el[k].value.trim());
+  if (!v.name) return;
+  const id = foodEditing;
+  closeFoodForm();
+  if (id) change(d => { const x = (d.food || []).find(y => y.id === id); if (x) Object.assign(x, v); }, 'Editar plato: ' + v.name);
+  else change(d => { (d.food = d.food || []).push(Object.assign({id: 'f' + Date.now().toString(36)}, v, {done: false})); }, 'Añadir plato: ' + v.name);
+});
+$('btnPass').onclick = () => showView(document.body.classList.contains('view-pass') ? 'map' : 'pass');
 
 /* ---------- Fuji visible / Fuji tapado ---------- */
 function variantSwitch(g) {
@@ -682,8 +728,10 @@ document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') f
 /* ---------- Vistas en móvil: Mapa / Itinerario / Añadir ---------- */
 function showView(v) {
   ['map', 'list', 'add', 'pass'].forEach(x => document.body.classList.toggle('view-' + x, x === v));
+  $('btnPass').querySelector('b').textContent = v === 'pass' ? 'Volver al viaje' : 'Pasaporte';
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   if (v === 'map') requestAnimationFrame(() => map.resize());
+  else if (v === 'pass') $('passpage').scrollTop = 0;
   else $('panel').scrollTop = 0;
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) { if (picking) setPicking(false); showView(b.dataset.view); } });
