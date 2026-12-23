@@ -2487,6 +2487,16 @@
       "desc": "Huevo cocido despacio en agua termal (Nagano o Fuji).",
       "price": "100–300 ¥",
       "done": false
+    },
+    {
+      "id": "fmy0l2ir0",
+      "name": "Bento",
+      "jp": "弁当",
+      "price": "",
+      "desc": "Caja japonesa de cositas pequeñas muy ricas",
+      "group": "main",
+      "icon": "",
+      "done": false
     }
   ]
 }
