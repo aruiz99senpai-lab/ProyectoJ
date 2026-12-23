@@ -529,7 +529,26 @@ const FOOD_GROUPS = {main: 'Platos principales', street: 'Callejero e izakaya', 
 const GROUP_ICON = {main: 'plato', street: 'yakitori', sweet: 'mochi', drink: 'amazake', local: 'plato'};
 let localFood = ls.get('jp-food', {}), foodEdit = false, foodEditing = null, foodArmed = null, foodFormOpen = false;
 const foodDone = f => !cfg.token && f.id in localFood ? localFood[f.id] : !!f.done;
-const foodIcon = f => f.icon && FOOD_ICONS[f.icon] ? f.icon : FOOD_ICONS[f.id] ? f.id : GROUP_ICON[f.group] || 'plato';
+// «Automático»: dibujo según palabras del nombre (en español, romaji o japonés)
+const ICON_WORDS = [
+  ['bento', /bent[oō]|弁当|ekiben/], ['ramen', /ramen|ラーメン|拉麺/], ['tsukemen', /tsukemen|つけ麺/], ['udon', /udon|うどん/],
+  ['soba', /soba|そば|蕎麦/], ['kaitenzushi', /kaiten|回転/], ['sushi', /sushi|寿司|鮨|nigiri|sashimi|刺身|maki/], ['tempura', /tempura|天ぷら|天丼|tendon/],
+  ['tonkatsu', /katsu|カツ/], ['kare', /kar[eē]|curry|カレー/], ['gyudon', /don\b|donburi|丼|oyako/], ['okonomiyaki', /okonomi|monja|お好み|もんじゃ/],
+  ['yakiniku', /yakiniku|焼肉|wagy[uū]|carne|barbacoa/], ['sukiyaki', /sukiyaki|shabu|nabe|鍋|oden|おでん|olla/], ['gyoza', /gyoza|gyōza|餃子|dumpling/],
+  ['omurice', /omu|オム|tortilla/], ['takoyaki', /takoyaki|たこ焼/], ['yakitori', /yakitori|焼き鳥|kushiyaki|brocheta/], ['kushikatsu', /kushikatsu|串カツ/],
+  ['karaage', /karaage|唐揚|frito|chicken|pollo/], ['onigiri', /onigiri|omusubi|おにぎり/], ['nikuman', /nikuman|butaman|肉まん|bao|vapor/],
+  ['taiyaki', /taiyaki|たい焼|imagawa/], ['mochi', /mochi|dango|daifuku|餅|団子|大福|wagashi|和菓子/], ['matcha', /matcha|抹茶|t[eé] verde/],
+  ['melonpan', /pan\b|パン|bollo|bread/], ['crepe', /crep|クレープ|helado|ice|soft/], ['cheesecake', /tarta|cake|ケーキ|pastel|pudin|pudding|プリン/],
+  ['kitkat', /kit ?kat|chocolat|チョコ/], ['izakaya', /sake|酒|cerveza|beer|ビール|whisk|highball|chu-?hai/], ['vending', /lata|m[aá]quina|自販機/],
+  ['amazake', /amazake|甘酒|caf[eé]|coffee|t[eé]\b|tea|leche/], ['kurotamago', /kuro/], ['onsentamago', /tamago|huevo|egg|卵|玉子/],
+];
+function foodIcon(f) {
+  if (f.icon && FOOD_ICONS[f.icon]) return f.icon;
+  if (FOOD_ICONS[f.id]) return f.id;
+  const t = ((f.name || '') + ' ' + (f.jp || '')).toLowerCase();
+  const hit = ICON_WORDS.find(([, re]) => re.test(t));
+  return hit ? hit[0] : GROUP_ICON[f.group] || 'plato';
+}
 function foodForm() {
   const f = foodEditing ? (data.food || []).find(x => x.id === foodEditing) || {} : {};
   const opt = (o, v) => Object.entries(o).map(([k, l]) => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(l)}</option>`).join('');

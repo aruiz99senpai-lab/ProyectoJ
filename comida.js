@@ -47,6 +47,7 @@
     izakaya: '<path class="w o" d="M14 56q-8-2-6-16t10-14v-8h8v8q8 0 10 14t-6 16z"/><path class="band" d="M10 40h22"/><path class="o" d="M16 18h12"/><path class="w o" d="M40 42h18l-3 12H43z"/><ellipse class="c o" cx="49" cy="42" rx="9" ry="2.5"/><circle class="r" cx="22" cy="48" r="2.5"/>',
     kurotamago: '<ellipse class="c o" cx="32" cy="52" rx="26" ry="5"/><ellipse class="n o" cx="22" cy="38" rx="11" ry="14"/><ellipse class="n o" cx="42" cy="38" rx="11" ry="14"/><path class="w" d="M16 30q2-5 5-6M36 30q2-5 5-6"/><path class="o st" d="M28 16q-3-4 0-8M38 16q-3-4 0-8"/>',
     onsentamago: make(B, '', '<ellipse class="w o" cx="32" cy="30" rx="12" ry="5"/><circle class="y o" cx="32" cy="29.5" r="4"/><circle class="g" cx="42" cy="30" r="1.2"/>') + steam,
+    bento: '<path class="o ch" d="M6 8l50 6M6 13l50 3"/><rect class="n o" x="5" y="19" width="54" height="38" rx="5"/><rect class="r o" x="9" y="23" width="46" height="30" rx="2"/><rect class="w" x="10.5" y="24.5" width="18" height="27" rx="1.5"/><path class="o" d="M30 23v30M30 38h25"/><circle class="r o" cx="19.5" cy="38" r="3.6"/><circle class="n" cx="14" cy="29" r=".8"/><circle class="n" cx="24" cy="31" r=".8"/><circle class="n" cx="15" cy="46" r=".8"/><circle class="n" cx="24" cy="47" r=".8"/><rect class="y o" x="32" y="25" width="10" height="11" rx="2"/><rect class="y o" x="43.5" y="25" width="10" height="11" rx="2"/><path class="c" d="M35 29q2-2 4 0q0 3-3 3M46.5 29q2-2 4 0q0 3-3 3"/><path class="m o" d="M32 46q0-6 6-6t6 5q0 6-6 6t-6-5z"/><circle class="g o" cx="50" cy="43.5" r="3.6"/><circle class="g o" cx="47" cy="47.5" r="3"/><path class="o" d="M50 51v-3"/>',
     plato: make(B, chop, '<path class="w o" d="M12 30q4-6 8-4t6-2t6 2t8-2t6 2t6 4q-20 5-40 0z"/><circle class="r" cx="32" cy="26" r="2.5"/>'),
   };
   // Nombres para el selector «Dibujo» del formulario
@@ -55,7 +56,7 @@
     okonomiyaki: 'Okonomiyaki', yakiniku: 'Parrilla', gyoza: 'Gyoza', omurice: 'Omurice', takoyaki: 'Takoyaki', yakitori: 'Brocheta', karaage: 'Fritos',
     kushikatsu: 'Kushikatsu', onigiri: 'Onigiri', nikuman: 'Bollo al vapor', mochi: 'Dango', taiyaki: 'Taiyaki', matcha: 'Matcha', melonpan: 'Bollo dulce',
     crepe: 'Crepe', cheesecake: 'Tarta', kitkat: 'Chocolatina', vending: 'Lata', amazake: 'Vaso caliente', izakaya: 'Sake', kurotamago: 'Huevos negros',
-    onsentamago: 'Huevo en cuenco'};
+    onsentamago: 'Huevo en cuenco', bento: 'Bento'};
   window.FOOD_ICONS = I;
   window.FOOD_ICON_NAMES = N;
   window.foodSvg = (k, label) => `<svg class="fi" viewBox="0 0 64 64" role="img" aria-label="${label || ''}">${I[k] || I.plato}</svg>`;
