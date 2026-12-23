@@ -2184,7 +2184,7 @@
       "jp": "回転寿司",
       "desc": "Sushi en cinta: se paga por el color de los platos.",
       "price": "1.500–3.000 ¥",
-      "done": false
+      "done": true
     },
     {
       "id": "ramen",
