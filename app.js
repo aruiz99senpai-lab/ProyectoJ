@@ -396,6 +396,7 @@ function renderLegInfo() {
 
 const sortables = [];
 function render() {
+  renderPass();
   if (hashDay && data.days[hashDay - 1]) { selected = data.days[hashDay - 1].id; hashDay = 0; drawMap.refit = true; }
   const gs = groups();
   if (selected !== 'all' && !gs.some(g => g.id === selected)) selected = 'all';
@@ -522,6 +523,42 @@ $('list').addEventListener('click', async e => {
   }
 });
 
+/* ---------- Pasaporte gastronómico ---------- */
+// Los platos están en data.food. Con clave de GitHub el sello se guarda para todos; sin clave, en este dispositivo.
+const FOOD_GROUPS = {main: 'Platos principales', street: 'Callejero e izakaya', sweet: 'Dulces', drink: 'Bebidas', local: 'Especialidades de una zona'};
+let localFood = ls.get('jp-food', {});
+const foodDone = f => !cfg.token && f.id in localFood ? localFood[f.id] : !!f.done;
+function renderPass() {
+  const food = Array.isArray(data.food) ? data.food : [];
+  if (!food.length) { $('pass').innerHTML = ''; return; }
+  const n = food.filter(foodDone).length;
+  let html = `<div class="pass-head"><h2><span lang="ja">食べ歩き</span>Pasaporte gastronómico</h2>
+    <p>Tocamos el sello al probar cada plato.</p>
+    <div class="prog"><b>${n}</b>/${food.length} probados<div class="bar"><i style="width:${Math.round(n / food.length * 100)}%"></i></div></div></div>`;
+  for (const [g, label] of Object.entries(FOOD_GROUPS)) {
+    const items = food.filter(f => (f.group || 'main') === g);
+    if (!items.length) continue;
+    html += `<h3 class="pg">${label}<span>${items.filter(foodDone).length}/${items.length}</span></h3><ul class="dishes">`;
+    for (const f of items) {
+      const done = foodDone(f);
+      html += `<li class="dish${done ? ' done' : ''}">
+        <button type="button" class="stamp" data-food="${esc(f.id)}" aria-pressed="${done}" aria-label="${done ? 'Quitar el sello de ' : 'Sellar '}${esc(f.name)}" lang="ja">食</button>
+        <div class="dbody"><div class="dn">${esc(f.name)}${f.jp ? `<span lang="ja">${esc(f.jp)}</span>` : ''}</div>
+        <div class="meta">${esc(f.desc || '')}${f.price ? ` · <span class="price">${esc(f.price)}</span>` : ''}</div></div>
+        <a class="btn ghost sm" href="${esc(MAPS + 'search/?api=1&query=' + encodeURIComponent(f.q || f.jp || f.name))}" target="_blank" rel="noopener">Dónde</a></li>`;
+    }
+    html += '</ul>';
+  }
+  $('pass').innerHTML = html;
+}
+$('pass').addEventListener('click', e => {
+  const b = e.target.closest('button[data-food]'); if (!b) return;
+  const id = b.dataset.food, f = (data.food || []).find(x => x.id === id); if (!f) return;
+  const v = !foodDone(f);
+  if (cfg.token) change(d => { const x = (d.food || []).find(y => y.id === id); if (x) x.done = v; }, (v ? 'Probado: ' : 'Quitar sello: ') + f.name);
+  else { localFood[id] = v; ls.set('jp-food', localFood); renderPass(); }
+});
+
 /* ---------- Fuji visible / Fuji tapado ---------- */
 function variantSwitch(g) {
   return `<div class="variant" role="group" aria-label="Ruta según el Fuji">${Object.entries(VARIANTS).map(([k, label]) =>
@@ -644,7 +681,7 @@ document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') f
 
 /* ---------- Vistas en móvil: Mapa / Itinerario / Añadir ---------- */
 function showView(v) {
-  ['map', 'list', 'add'].forEach(x => document.body.classList.toggle('view-' + x, x === v));
+  ['map', 'list', 'add', 'pass'].forEach(x => document.body.classList.toggle('view-' + x, x === v));
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   if (v === 'map') requestAnimationFrame(() => map.resize());
   else $('panel').scrollTop = 0;
@@ -656,5 +693,6 @@ render();
 load();
 if (location.hash === '#itinerario') showView('list');
 else if (location.hash === '#anadir') showView('add');
+else if (location.hash === '#pasaporte') showView('pass');
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }

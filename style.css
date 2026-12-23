@@ -42,7 +42,8 @@ nav#days button[aria-pressed=true]{background:var(--sumi);color:#fff;border-colo
   .wrap>*{grid-area:1/1}
   body.view-map #panel{display:none}
   body:not(.view-map) #mapbox{display:none}
-  body.view-list #formbox,body.view-add #listbox{display:none}
+  body.view-list #formbox,body.view-add #listbox,body.view-list #passbox,body.view-add #passbox,body.view-pass #listbox,body.view-pass #formbox{display:none}
+  body.view-pass #passbox{margin-top:0}
   body.view-add #formbox{margin-top:0}
 }
 @media(min-width:900px){
@@ -148,4 +149,27 @@ dialog{border:0;border-radius:16px;padding:20px;max-width:min(520px,94vw);max-he
 dialog::backdrop{background:rgba(29,27,24,.55)}
 dialog p,dialog li{font-size:15px}
 code{overflow-wrap:anywhere}
+/* Pasaporte gastronómico */
+#passbox{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px}
+.pass-head h2{margin:0;font-family:"Shippori Mincho B1",serif;font-size:22px;line-height:1.2}
+.pass-head h2 span{display:block;font-size:13px;color:var(--shu);letter-spacing:.2em}
+.pass-head p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.prog{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:14px;color:var(--soft)}
+.prog b{font-size:22px;color:var(--shu);font-family:"Shippori Mincho B1",serif}
+.prog .bar{flex:1;height:8px;background:var(--washi);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--shu);border-radius:999px;transition:width .4s}
+.pg{margin:20px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--kin);display:flex;justify-content:space-between}
+.dishes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dish{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--washi)}
+.dish .dbody{flex:1;min-width:0}
+.dish .dn{font-weight:700;line-height:1.3}
+.dish .dn span{font-weight:500;color:var(--soft);font-size:14px;margin-left:6px}
+.dish .meta{font-size:13px;line-height:1.4;margin-top:2px}
+.dish .price{white-space:nowrap;color:var(--sumi);font-weight:500}
+.dish .btn.sm{padding:4px 10px;min-height:34px;font-size:13px}
+.stamp{flex:none;width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;background:transparent;border:2px dashed var(--line);color:transparent;font-family:"Shippori Mincho B1",serif;font-size:24px;transition:transform .25s,color .25s,border-color .25s}
+.stamp:hover{border-color:var(--shu)}
+.dish.done{background:var(--paper)}
+.dish.done .stamp{border:3px double var(--shu);color:var(--shu);transform:rotate(-14deg);background:rgba(200,49,43,.06)}
+.dish.done .dn{color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

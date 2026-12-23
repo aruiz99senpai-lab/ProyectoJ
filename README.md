@@ -19,7 +19,7 @@ Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (And
 - **Buscador de lugares:** Nominatim de OpenStreetMap.
 - **Google Maps:** solo enlaces, sin API. Están el botón "Ruta del día" (a pie con todas las paradas en días de ciudad, en transporte público de la primera a la última parada en días de más de 30 km) y los botones "Cómo ir" (cada tramo con su modo de transporte) y "Maps" (cada parada).
 - **Editar desde la app:** necesita una clave de GitHub (*fine-grained token*, Contents: Read and write, solo este repo), que se pega en el engranaje ⚙ una vez en cada dispositivo. Cada cambio hace un commit en `data/viaje.json`.
-- **Atajos de URL:** `#dia-5` abre el día 5, `#itinerario` abre la lista y `#anadir` abre el formulario.
+- **Atajos de URL:** `#dia-5` abre el día 5, `#itinerario` abre la lista, `#anadir` abre el formulario y `#pasaporte` abre el pasaporte gastronómico.
 
 ## Datos (`data/viaje.json`)
 
@@ -41,6 +41,7 @@ Se instala desde el navegador del móvil con "Añadir a pantalla de inicio" (And
 - `query` es lo que se busca en Google Maps: el nombre y la ciudad, nunca coordenadas.
 - `gmaps` (opcional) es un enlace de Google Maps propio de la parada: el botón «Maps» lo abre en lugar de buscar `query`. Si es un enlace largo con coordenadas, el formulario sitúa la parada con ellas.
 - `mode` y `legNotes` describen cómo se llega a esa parada desde la anterior. Los modos son `walk`, `metro`, `train`, `shinkansen`, `bus`, `taxi`, `car` (coche de alquiler), `cable` (teleférico), `plane` y `other`.
+- **Pasaporte gastronómico** (`food`): lista de platos `{id, group, name, jp, desc, price, q?, done}`. `group` es `main`, `street`, `sweet`, `drink` o `local`. El botón «Dónde» busca `q` (o el nombre en japonés) en Google Maps. Al tocar el sello cambia `done`: con clave de GitHub se guarda para todos; sin clave, solo en ese dispositivo. Es la última pestaña de la app.
 - Cada parada toma el color de su `city` y, si no tiene, el de la ciudad del día. Así, por ejemplo, el tramo Kioto → Nagoya del día 3 sale en rosa.
 
 ## Colores por ciudad
