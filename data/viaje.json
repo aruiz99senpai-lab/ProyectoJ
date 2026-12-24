@@ -39,14 +39,14 @@
       "title": "Disneyland",
       "date": "2026-12-30",
       "city": "tokio",
-      "notes": "¿Cómo ir y volver? Por decidir."
+      "notes": "Entradas ya compradas. ¿Cómo ir y volver? Por decidir."
     },
     {
       "id": "d7",
       "title": "Nochevieja en Tokyo",
       "date": "2026-12-31",
       "city": "tokio",
-      "notes": "Nochevieja: Shinjuku, Harajuku y Shibuya de día, cena en Shibuya y fuegos artificiales en la bahía a medianoche.\nHorarios especiales del 31: Disney Flagship 10:00–17:00, PARCO 11:00–18:00, Hands 10:00–18:00, Sanrio SHIBUYA109 10:00–20:00. Cerradas, así que las quitamos: las Godzilla Store (del 31 al 3) y la Sanrio de Harajuku.\nReservamos ya la cena. En Shibuya no hay cuenta atrás oficial y está prohibido beber en la calle de 18:00 a 5:00.\nFuegos: la cuenta atrás oficial de Odaiba (TOKYO NEW YEAR'S EVE '26/27) es con entrada por sorteo, que cerró el 10 de diciembre; sin entrada pueden no dejarnos pasar. Por eso los vemos desde el otro lado del agua, en Toyosu. La hora exacta de los fuegos no está publicada: la miramos en la web oficial el mismo día.\nMucho abrigo para la noche: en la bahía hace frío y viento."
+      "notes": "Nochevieja: Shinjuku, Harajuku y Shibuya de día, cena en Shibuya y fuegos artificiales en la bahía a medianoche.\nHorarios especiales del 31: Disney Flagship 10:00–17:00, PARCO 11:00–18:00, Hands 10:00–18:00, Sanrio SHIBUYA109 10:00–20:00. Cerradas, así que las quitamos: las Godzilla Store (del 31 al 3) y la Sanrio de Harajuku.\nLa cena, sin reserva: cenamos donde encontremos sitio. En Shibuya no hay cuenta atrás oficial y está prohibido beber en la calle de 18:00 a 5:00.\nFuegos: la cuenta atrás oficial de Odaiba (TOKYO NEW YEAR'S EVE '26/27) es con entrada por sorteo, que cerró el 10 de diciembre; sin entrada pueden no dejarnos pasar. Por eso los vemos desde el otro lado del agua, en Toyosu. La hora exacta de los fuegos no está publicada: la miramos en la web oficial el mismo día.\nMucho abrigo para la noche: en la bahía hace frío y viento."
     },
     {
       "id": "d8",
@@ -82,14 +82,14 @@
       "title": "Vuelta a Tokyo",
       "date": "2027-01-04",
       "city": "tokio",
-      "notes": "Check-out Yamanashi: 6:00–10:00. Devolución del coche en Haneda a las 9:30 como muy tarde. Check-in hotel Disney: 14:00–00:00.\nVamos en nuestro coche hasta Haneda (~2 h), no en autobús. Solo llevamos mochilas: la maleta está en Kioto.\nteamLab Planets necesita entrada con hora: la reservamos ya y el resto del día se ajusta a esa hora.\nEs el primer día laborable tras Año Nuevo: algunas tiendas aún tienen horario especial."
+      "notes": "Check-out Yamanashi: 6:00–10:00. Devolución del coche en Haneda a las 9:30 como muy tarde. Check-in hotel Disney: 14:00–00:00.\nVamos en nuestro coche hasta Haneda (~2 h), no en autobús. Solo llevamos mochilas: la maleta está en Kioto.\nEntradas de teamLab Planets ya compradas, con hora: el resto del día se ajusta a esa hora.\nEs el primer día laborable tras Año Nuevo: algunas tiendas aún tienen horario especial."
     },
     {
       "id": "d12",
       "title": "Disneysea",
       "date": "2027-01-05",
       "city": "tokio",
-      "notes": "Check-out hotel Disney: 10:00. Dejamos las mochilas en consigna o en taquillas de la estación de Maihama.\nCheck-in en Kioto hasta las 00:00: el Nozomi llega a las 22:49, así que vamos bien.\nRecogemos en el hotel de Kioto la maleta que enviamos desde Tokio."
+      "notes": "Entradas ya compradas. Check-out hotel Disney: 10:00. Dejamos las mochilas en consigna o en taquillas de la estación de Maihama.\nCheck-in en Kioto hasta las 00:00: el Nozomi llega a las 22:49, así que vamos bien.\nRecogemos en el hotel de Kioto la maleta que enviamos desde Tokio."
     },
     {
       "id": "d13",
@@ -1904,7 +1904,7 @@
       "day": "d11",
       "done": false,
       "legNotes": "~10 min a pie",
-      "notes": "En el edificio Este de Nihonbashi Takashimaya (no es el Mega Tokyo de Ikebukuro). Puede haber cola para entrar y el stock cambia. 45 min.\nAl lado está el Pokémon Café: solo con reserva, que se abre 31 días antes a las 18:00 de Japón (11:00 en España) y se agota en minutos.\nComemos por aquí (restaurantes de Takashimaya), 12:30–13:15.",
+      "notes": "En el edificio Este de Nihonbashi Takashimaya (no es el Mega Tokyo de Ikebukuro). Puede haber cola para entrar y el stock cambia. 45 min.\nAl lado está el Pokémon Café: no tenemos reserva, pero preguntamos en la puerta por si queda algún hueco de cancelación. Si no, nada: hay otro en Osaka (día 16).\nComemos por aquí (restaurantes de Takashimaya), 12:30–13:15.",
       "time": "11:45",
       "order": 4,
       "name": "Pokémon Center TOKYO DX",
@@ -2431,7 +2431,7 @@
       "day": "d16",
       "done": false,
       "legNotes": "Metro Midōsuji de Namba a Shinsaibashi (1 parada) o ~20 min a pie",
-      "notes": "Calle comercial cubierta de casi 600 m. Al oeste, Amerikamura: tiendas vintage y de segunda mano. En la parte norte está la tienda Donguri (Studio Ghibli). 1 h 30.",
+      "notes": "Calle comercial cubierta de casi 600 m. Al oeste, Amerikamura: tiendas vintage y de segunda mano. En la parte norte está la tienda Donguri (Studio Ghibli). 1 h 30.\nEn el Daimaru Shinsaibashi (edificio principal, 9.ª planta) están el Pokémon Center Osaka DX y el Pokémon Café: no tenemos reserva, pero preguntamos por si queda algún hueco de cancelación.",
       "time": "11:00",
       "mode": "metro",
       "name": "Shinsaibashi y Amerikamura",
@@ -2708,7 +2708,7 @@
       "time": "18:30",
       "mode": "walk",
       "legNotes": "",
-      "notes": "Cena reservada en Shibuya. Si no hay reserva, miramos en Google Maps qué está abierto: muchos restaurantes cierran pronto o tienen menú especial. 2 h 30.",
+      "notes": "Sin reserva: buscamos sitio pronto, hacia las 18:00, antes de que se llene. Miramos en Google Maps qué está abierto: muchos restaurantes cierran pronto o tienen menú especial. Plan B: izakaya de cadena, ramen (Ichiran, abierto 24 h) o un konbini. Es tradición cenar toshikoshi soba (soba de fin de año) para despedir el año. 2 h.",
       "gmaps": "https://www.google.com/maps/search/?api=1&query=restaurants+Shibuya"
     },
     {
