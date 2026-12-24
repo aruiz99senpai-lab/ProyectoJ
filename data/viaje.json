@@ -110,14 +110,14 @@
       "title": "Osaka",
       "date": "2027-01-08",
       "city": "osaka",
-      "notes": "Check-out Kioto: 10:00. Check-in Osaka: 15:00–00:00. Llegamos con la maleta: la dejamos en el hotel nada más llegar.\nHoy: castillo de Osaka y Umeda, el barrio del hotel. Mañana: Namba, Shinsaibashi y Shinsekai.\nPara el pasaporte gastronómico: Osaka es la ciudad del takoyaki, la okonomiyaki y el kushikatsu.\nNo hace falta reservar nada. El mirador del Umeda Sky Building tiene mucha cola cerca del atardecer (~17:10): llegamos antes."
+      "notes": "Check-out Kioto: 10:00. Check-in Osaka: 15:00–00:00. Llegamos con la maleta: la dejamos en el hotel nada más llegar.\nHoy: castillo de Osaka y Umeda, el barrio del hotel. Mañana: Namba, Shinsaibashi y Shinsekai.\nPara el pasaporte gastronómico: Osaka es la ciudad del takoyaki, la okonomiyaki y el kushikatsu.\nSolo hay que reservar la cafetería de Apothecary Diaries (si la queremos sin arriesgar). El mirador del Umeda Sky Building tiene mucha cola cerca del atardecer (~17:10): llegamos antes."
     },
     {
       "id": "d16",
       "title": "Osaka",
       "date": "2027-01-09",
       "city": "osaka",
-      "notes": "Check-out Osaka: 10:00. Check-in hotel del aeropuerto: desde las 15:00.\nMaleta: o la enviamos la noche antes al hotel del aeropuerto desde recepción, o la dejamos en las taquillas grandes de la estación Nankai Namba, de donde sale nuestro tren por la noche.\nLa nota decía que hay trenes al aeropuerto hasta las 21:00; los trenes a Rinku Town suelen ir hasta más tarde, pero planeamos salir de Namba hacia las 20:30 para ir sin prisa.\nSábado: Dotonbori y Shinsaibashi estarán llenos."
+      "notes": "Check-out Osaka: 10:00. Check-in hotel del aeropuerto: desde las 15:00.\nMaleta: o la enviamos la noche antes al hotel del aeropuerto desde recepción, o la dejamos en las taquillas grandes de la estación Nankai Namba, de donde sale nuestro tren por la noche.\nLa nota decía que hay trenes al aeropuerto hasta las 21:00; los trenes a Rinku Town suelen ir hasta más tarde, pero planeamos salir de Namba hacia las 20:45 para ir sin prisa.\nSábado: Dotonbori y Shinsaibashi estarán llenos."
     },
     {
       "id": "d17",
@@ -833,12 +833,12 @@
       "lat": 34.4112298,
       "lng": 135.3014786,
       "day": "d16",
-      "time": "21:30",
+      "time": "21:45",
       "notes": "Check-in desde las 15:00. Dejamos todo preparado para salir a las 6:00: mañana madrugamos.",
       "order": 99,
       "done": false,
       "mode": "train",
-      "legNotes": "Recogemos la maleta en Nankai Namba y tren Nankai hasta Rinku Town (~40 min; mejor el exprés rápido). Salimos hacia las 20:30",
+      "legNotes": "Recogemos la maleta en Nankai Namba y tren Nankai hasta Rinku Town (~40 min; mejor el exprés rápido). Salimos hacia las 20:45",
       "gmaps": "https://www.google.com/maps/place/Washington+Hotel+Kansai+Airport/@34.4112298,135.3014786,17z"
     },
     {
@@ -2370,16 +2370,16 @@
       "id": "d15o5",
       "day": "d15",
       "done": false,
-      "legNotes": "Mismo edificio, en el sótano",
-      "notes": "Callejón que recrea el Osaka de los años 20, con restaurantes de okonomiyaki, kushikatsu y más. Otra opción: un buen ramen en Nakanoshima. 1 h.",
-      "time": "17:45",
+      "legNotes": "~15 min a pie",
+      "notes": "Cafetería temática de «Los diarios de la boticaria» (Kusuriya no Hitorigoto), por la película: sopa medicinal de Maomao, postres de la serie y productos exclusivos. En la 7.ª planta de HEP FIVE, el centro comercial de la noria roja. Solo hasta el 17 de enero. Turnos de ~75 min con reserva en su web: si no reservamos, preguntamos en la puerta por si queda sitio. 1 h 15.\nPlan B para cenar: Takimi Kōji, en el sótano del Umeda Sky Building, con okonomiyaki y kushikatsu.",
+      "time": "18:00",
       "mode": "walk",
-      "name": "Takimi Kōji (cena)",
-      "query": "Takimi Koji, Umeda Sky Building, Osaka",
-      "lat": 34.7045485,
-      "lng": 135.4906374,
+      "name": "Cena: cafetería de Apothecary Diaries (HEP FIVE)",
+      "query": "HEP FIVE 7F BOX cafe&space",
+      "lat": 34.7040592,
+      "lng": 135.500379,
       "order": 9,
-      "gmaps": "https://www.google.com/maps/search/?api=1&query=Takimi+Koji%2C+Umeda+Sky+Building%2C+Osaka"
+      "gmaps": "https://www.google.com/maps/place/BOX+cafe%26space+HEP+FIVE%E5%BA%97/@34.7040592,135.500379,17z/data=!4m2!3m1!1s0x6000e7a583105685:0x17fcd7006f85641d"
     },
     {
       "id": "d15s9",
@@ -2387,7 +2387,7 @@
       "done": false,
       "legNotes": "~10 min a pie",
       "notes": "Descanso. Esta noche, si queremos, mandamos la maleta al hotel del aeropuerto desde recepción (así mañana vamos ligeros).",
-      "time": "19:00",
+      "time": "19:30",
       "mode": "walk",
       "order": 99,
       "name": "Via Inn Umeda",
@@ -2491,7 +2491,7 @@
       "day": "d16",
       "done": false,
       "legNotes": "~10 min a pie hacia el este",
-      "notes": "Templo con estatuas de Buda hechas con las cenizas de miles de personas, y una puerta moderna de bronce muy original. Gratis. 30 min. Tennōji y el rascacielos Abeno Harukas quedan a 10 min.",
+      "notes": "Templo con estatuas de Buda hechas con las cenizas de miles de personas, y una puerta moderna de bronce muy original. Gratis. 30 min. La estación de Tennōji y el rascacielos Abeno Harukas quedan a 10 min.",
       "time": "15:50",
       "mode": "walk",
       "name": "Templo Isshin-ji",
@@ -2505,15 +2505,15 @@
       "id": "d16n8",
       "day": "d16",
       "done": false,
-      "legNotes": "Metro Sakaisuji de Ebisuchō a Nippombashi (~10 min)",
+      "legNotes": "Metro Midōsuji de Tennōji a Namba (~10 min)",
       "notes": "Dotonbori con los letreros encendidos. En Don Quijote, de todo y tax-free (pasaporte); la noria de fuera es la Ebisu Tower. 1 h.",
-      "time": "17:00",
+      "time": "18:05",
       "mode": "metro",
       "name": "Dotonbori de noche y Don Quijote",
       "query": "Don Quijote Dotonbori",
       "lat": 34.6687239,
       "lng": 135.503184,
-      "order": 9,
+      "order": 10,
       "gmaps": "https://www.google.com/maps/search/?api=1&query=Don+Quijote+Dotonbori"
     },
     {
@@ -2521,14 +2521,14 @@
       "day": "d16",
       "done": false,
       "legNotes": "~5 min a pie",
-      "notes": "Gyoza no Kacchan (gyozas baratas en Ura-Namba) o un izakaya de cadena como Torikizoku (todo a precio fijo). 1 h.\nUbicación aproximada en el mapa: el botón Maps lleva al sitio exacto.",
-      "time": "18:15",
+      "notes": "Después de la cafetería quizá no tengamos mucha hambre: algo ligero o lo saltamos. Gyoza no Kacchan (gyozas baratas en Ura-Namba) o un izakaya de cadena como Torikizoku (todo a precio fijo). 1 h.\nUbicación aproximada en el mapa: el botón Maps lleva al sitio exacto.",
+      "time": "19:05",
       "mode": "walk",
       "name": "Cena: izakaya o gyoza",
       "query": "Gyoza no Kacchan Namba, Osaka",
       "lat": 34.6659,
       "lng": 135.504,
-      "order": 10,
+      "order": 11,
       "gmaps": "https://www.google.com/maps/search/?api=1&query=Gyoza+no+Kacchan+Namba%2C+Osaka"
     },
     {
@@ -2536,14 +2536,14 @@
       "day": "d16",
       "done": false,
       "legNotes": "Por confirmar: ~10 min a pie",
-      "notes": "Opcional: bar con consolas retro para jugar con una copa (tienen el E.T. de Atari). 45 min.\nUbicación aproximada en el mapa: el botón Maps lo busca.",
-      "time": "19:20",
+      "notes": "Opcional, solo si vamos con tiempo: bar con consolas retro para jugar con una copa (tienen el E.T. de Atari). 45 min.\nUbicación aproximada en el mapa: el botón Maps lo busca.",
+      "time": "19:50",
       "mode": "walk",
       "name": "Bar retro (opcional)",
       "query": "Space Station retro game bar, Osaka",
       "lat": 34.668,
       "lng": 135.5,
-      "order": 11,
+      "order": 12,
       "gmaps": "https://www.google.com/maps/search/?api=1&query=Space+Station+retro+game+bar%2C+Osaka"
     },
     {
@@ -2822,6 +2822,23 @@
       "lat": 35.6618899,
       "lng": 139.7010954,
       "notes": "Edificio entero de música; Tower Vinyl, la planta de vinilos, en la 2.ª. El 31 del año pasado abrió de 11:00 a 18:00 y cerró del 1 al 3: miramos el horario de este año. 40 min."
+    },
+    {
+      "id": "d16n11",
+      "day": "d16",
+      "order": 9,
+      "time": "16:30",
+      "name": "Cafetería de Frieren (Tennōji MIO)",
+      "query": "天王寺MIO 本館 BOX cafe&space",
+      "lat": 34.6467277,
+      "lng": 135.5145395,
+      "done": false,
+      "mode": "walk",
+      "legNotes": "~10 min a pie hacia la estación de Tennōji",
+      "city": "",
+      "variant": "",
+      "gmaps": "https://www.google.com/maps/place/BOX+cafe%26space+%E5%A4%A9%E7%8E%8B%E5%AF%BAMIO%E5%BA%97/@34.6467277,135.5145395,17z/data=!4m2!3m1!1s0x6000ddb23a837f69:0xd797fb4859e2e447",
+      "notes": "«Frieren Cafe ~Winter Journey~», en la 11.ª planta de Tennōji MIO, junto a la estación. Potaje de patata de Frieren, el bocadillo del grimorio (~1.590 ¥) y productos exclusivos. Del 17 de diciembre al 17 de enero, 11:15–21:30, turnos de 75 min. Reserva en su web: 660 ¥ por persona aparte de lo que comamos (regalan una carpeta A4). Sin reserva, preguntamos en la puerta. 1 h 15."
     }
   ],
   "cities": {
