@@ -96,7 +96,7 @@
       "title": "Kioto",
       "date": "2027-01-06",
       "city": "kioto",
-      "notes": "Higashiyama y Gion a pie, de sur a norte. Empezamos pronto en Kiyomizu-dera para evitar la multitud.\nEs miércoles: algunos puestos de Nishiki cierran ese día. Llevamos efectivo.\nAtardece hacia las 17:00. No hace falta reservar nada, salvo la cena en Pontochō si queremos un sitio concreto (muchos cobran entrada o «otōshi»).\nGion: en las calles privadas de Hanamikōji está prohibido hacer fotos (multa de 10.000 ¥). Si vemos geikos o maikos, no las paramos ni las seguimos."
+      "notes": "Higashiyama y Gion a pie, de sur a norte. Empezamos pronto en Kiyomizu-dera para evitar la multitud.\nEs miércoles: algunos puestos de Nishiki cierran ese día. Llevamos efectivo.\nAtardece hacia las 17:00. Hay que reservar la danza de geishas de las 15:00 (Klook). Lo demás no hace falta reservarlo, salvo la cena en Pontochō si queremos un sitio concreto (muchos cobran entrada o «otōshi»).\nGion: en las calles privadas de Hanamikōji está prohibido hacer fotos (multa de 10.000 ¥). Si vemos geikos o maikos, no las paramos ni las seguimos."
     },
     {
       "id": "d14",
@@ -2057,7 +2057,7 @@
       "done": false,
       "legNotes": "~8 min a pie",
       "notes": "El canal con sauces y casas de té: la parte más bonita de Gion. 20 min.\nUbicación aproximada en el mapa: el botón Maps lleva al sitio exacto.",
-      "time": "14:30",
+      "time": "14:20",
       "mode": "walk",
       "name": "Shirakawa y puente Tatsumi",
       "query": "Tatsumi Bridge Shirakawa Gion, Kyoto",
@@ -2070,15 +2070,15 @@
       "id": "d13g9",
       "day": "d13",
       "done": false,
-      "legNotes": "~15 min a pie cruzando el río por el puente Shijō",
-      "notes": "«La cocina de Kioto»: 400 m de puestos de encurtidos, tamagoyaki, pulpitos rellenos de huevo, mochi y matcha. Cierra hacia las 17:00–18:00 y algunos puestos descansan los miércoles. No se come andando: lo comemos junto al puesto. 1 h 15.",
-      "time": "15:00",
+      "legNotes": "Salimos y estamos ya en el mercado: lo recorremos hacia el este, hasta Teramachi",
+      "notes": "«La cocina de Kioto»: 400 m de puestos de encurtidos, tamagoyaki, pulpitos rellenos de huevo, mochi y matcha. Cierra hacia las 17:00–18:00 y algunos puestos descansan los miércoles. No se come andando: lo comemos junto al puesto. 45 min: algunos puestos empiezan a recoger hacia las 17:00.",
+      "time": "16:00",
       "mode": "walk",
       "name": "Mercado Nishiki",
       "query": "Nishiki Market, Kyoto",
       "lat": 35.0050258,
       "lng": 135.764723,
-      "order": 10,
+      "order": 11,
       "gmaps": "https://www.google.com/maps/search/?api=1&query=Nishiki+Market%2C+Kyoto"
     },
     {
@@ -2086,14 +2086,14 @@
       "day": "d13",
       "done": false,
       "legNotes": "~10 min a pie",
-      "notes": "Paseo por la orilla al atardecer (~17:00). Las terrazas sobre el río (noryō-yuka) solo se montan de mayo a septiembre: en enero no hay. 30 min.",
-      "time": "16:30",
+      "notes": "Paseo por la orilla al atardecer (~17:00). Las terrazas sobre el río (noryō-yuka) solo se montan de mayo a septiembre: en enero no hay. 20 min.",
+      "time": "16:50",
       "mode": "walk",
       "name": "Paseo por el río Kamo",
       "query": "Kamo River Shijo, Kyoto",
       "lat": 35.0053447,
       "lng": 135.7713594,
-      "order": 11,
+      "order": 12,
       "gmaps": "https://www.google.com/maps/search/?api=1&query=Kamo+River+Shijo%2C+Kyoto"
     },
     {
@@ -2102,13 +2102,13 @@
       "done": false,
       "legNotes": "5 min a pie",
       "notes": "Callejón estrecho de farolillos paralelo al río, con restaurantes y bares. Miramos precios en la puerta: muchos cobran entrada. Al acabar, el hotel está a ~10 min a pie por el norte del callejón (puente Sanjō).",
-      "time": "17:15",
+      "time": "17:20",
       "mode": "walk",
       "name": "Pontochō (cena)",
       "query": "Pontocho, Kyoto",
       "lat": 35.0073035,
       "lng": 135.7710573,
-      "order": 12,
+      "order": 13,
       "gmaps": "https://www.google.com/maps/search/?api=1&query=Pontocho%2C+Kyoto"
     },
     {
@@ -2839,6 +2839,23 @@
       "variant": "",
       "gmaps": "https://www.google.com/maps/place/BOX+cafe%26space+%E5%A4%A9%E7%8E%8B%E5%AF%BAMIO%E5%BA%97/@34.6467277,135.5145395,17z/data=!4m2!3m1!1s0x6000ddb23a837f69:0xd797fb4859e2e447",
       "notes": "«Frieren Cafe ~Winter Journey~», en la 11.ª planta de Tennōji MIO, junto a la estación. Potaje de patata de Frieren, el bocadillo del grimorio (~1.590 ¥) y productos exclusivos. Del 17 de diciembre al 17 de enero, 11:15–21:30, turnos de 75 min. Reserva en su web: 660 ¥ por persona aparte de lo que comamos (regalan una carpeta A4). Sin reserva, preguntamos en la puerta. 1 h 15."
+    },
+    {
+      "id": "d13g12",
+      "day": "d13",
+      "order": 10,
+      "time": "15:00",
+      "name": "Danza de geishas (Nihon Buyō) en ZEN, Nishiki",
+      "query": "ZEN Kyoto Wagyu Teppanyaki Steakhouse Nishiki",
+      "lat": 35.00505,
+      "lng": 135.7648,
+      "done": false,
+      "mode": "walk",
+      "legNotes": "~15 min a pie cruzando el río por el puente Shijō",
+      "city": "",
+      "variant": "",
+      "gmaps": "https://www.google.com/maps/search/?api=1&query=ZEN%20Kyoto%20Wagyu%20Teppanyaki%20Steakhouse%20%26%20Bar%20Lounge",
+      "notes": "Espectáculo de Nihon Buyō, la danza clásica en la que se forman las geikos, por bailarinas de la compañía Senju con vestuario y maquillaje completos. Dos bailes, preguntas y una pequeña clase de baile, un baile final y fotos con la bailarina. Incluye una bebida sin alcohol. Pase de las 15:00, en inglés. 3.ª planta del First Court Kyoto Nishiki, en la calle del mercado, justo al este de la calle Takakura. Llegamos a las 14:50. Con reserva (~20 € por persona en Klook; cancelación gratis hasta 24 h antes). 1 h.\nUbicación aproximada en el mapa: el botón Maps lleva al sitio exacto."
     }
   ],
   "cities": {
