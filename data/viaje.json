@@ -1874,9 +1874,9 @@
       "id": "d8s9",
       "day": "d8",
       "done": false,
-      "legNotes": "Por confirmar: Toei Asakusa de Asakusa a Ningyōchō (~10 min)",
-      "notes": "Tarde de descanso: venimos de Nochevieja y mañana madrugamos para el coche. Dejamos lista la mochila del road trip (la maleta ya va a Kioto) y cenamos cerca: miramos en Google Maps qué está abierto.",
-      "time": "14:00",
+      "legNotes": "Por confirmar: Toei Asakusa directo de Oshiage a Ningyōchō (~15 min) + 5 min a pie. Sin Skytree: de Asakusa a Ningyōchō (~10 min), hacia las 14:00",
+      "notes": "Sin Skytree, volvemos hacia las 14:00. Tarde de descanso: venimos de Nochevieja y mañana madrugamos para el coche. Dejamos lista la mochila del road trip (la maleta ya va a Kioto) y cenamos cerca: miramos en Google Maps qué está abierto.",
+      "time": "17:30",
       "order": 99,
       "name": "TokyoGuest日本橋 - CITY HOTEL",
       "mode": "metro",
@@ -2856,6 +2856,23 @@
       "variant": "",
       "gmaps": "https://www.google.com/maps/search/?api=1&query=First%20Court%20Kyoto%20Nishiki%2C%20509-2%20Nakauoya-cho%2C%20Nakagyo-ku%2C%20Kyoto",
       "notes": "Espectáculo de Nihon Buyō, la danza clásica en la que se forman las geikos, por bailarinas de la compañía Senju con vestuario y maquillaje completos. Dos bailes, preguntas y una pequeña clase de baile, un baile final y fotos con la bailarina. Incluye una bebida sin alcohol. Pase de las 15:00, en inglés. Dirección: 3F First Court Kyoto Nishiki, 509-2 Nakauoya-chō, Nakagyō-ku: subimos a la 3.ª planta del edificio, en la calle del mercado, justo al este de la calle Takakura (5 min a pie de las estaciones Shijō y Karasuma). Llegamos a las 14:50. Reservado en Klook para las 15:00: llevamos el cupón en el móvil (cancelación gratis hasta 24 h antes). 1 h.\nUbicación aproximada en el mapa: el botón Maps lleva al sitio exacto."
+    },
+    {
+      "id": "d8n7",
+      "day": "d8",
+      "order": 9,
+      "time": "15:45",
+      "name": "Tokyo Skytree al atardecer (opcional)",
+      "query": "東京スカイツリー",
+      "lat": 35.7100543,
+      "lng": 139.8107141,
+      "done": false,
+      "mode": "walk",
+      "legNotes": "~15–20 min a pie cruzando el puente Azuma",
+      "city": "",
+      "variant": "",
+      "gmaps": "https://www.google.com/maps/search/?api=1&query=Tokyo%20Skytree",
+      "notes": "Solo si nos animamos. Entre el puente Azuma y esta hora, paseo tranquilo por Asakusa o un café. Mirador de 350 m: el atardecer es hacia las 16:40, así que vemos Tokio de día, la puesta de sol (con suerte, el Fuji) y las luces encendidas. El 1 de enero abre de 8:00 a 22:00. Entrada con hora en tokyo-skytree.jp, ~3.000–3.600 ¥ ese día (en taquilla, 500 ¥ más). Mucha gente: compramos por internet. 1 h 15."
     }
   ],
   "cities": {
