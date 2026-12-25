@@ -155,7 +155,7 @@
       "time": "23:32",
       "notes": "Llegada a las 23:32. El hostel está a ~5–10 min a pie por la salida Hachijō (lado sur).",
       "order": 2,
-      "done": false,
+      "done": true,
       "mode": "train",
       "legNotes": "Haruka 60 · sale 22:16 del andén 3/4 · llega 23:32 · asiento reservado"
     },
