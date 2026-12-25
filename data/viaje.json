@@ -138,7 +138,7 @@
       "time": "20:10",
       "notes": "20:10 - Llegada a Japón.\nTren a Kioto: Haruka 60 a las 22:16, andén 3 o 4 (puede cambiar: miramos las pantallas de la estación).\nAntes de subir, recogemos los billetes en una máquina de JR de la estación Kansai Airport escaneando el QR de la reserva de Klook (el código está en el correo/app). Salen 2 billetes por persona. Asiento reservado en coche ordinario, 2 adultos. Como recogerlo:\nhttps://www.klook.com/en-US/notice_content/20297/?from_source=email&from_medium=system_email&from_campaign=mob_ptp_voucher\nTenemos billete flexible si el vuelo se retrasa, miramos en Klook si nos deja cambiar de tren.",
       "order": 1,
-      "done": false,
+      "done": true,
       "mode": "walk",
       "legNotes": "",
       "city": "",
