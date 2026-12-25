@@ -2931,7 +2931,9 @@
       "jp": "ラーメン",
       "desc": "Caldo de cerdo, soja, miso o sal. Muchas veces se pide en una máquina de tickets.",
       "price": "900–1.500 ¥",
-      "by": {}
+      "by": {
+        "Alberto": true
+      }
     },
     {
       "id": "tsukemen",
