@@ -2909,9 +2909,7 @@
       "jp": "寿司",
       "desc": "Mejor en un mostrador o en un mercado.",
       "price": "2.000–5.000 ¥",
-      "by": {
-        "Alberto": true
-      }
+      "by": {}
     },
     {
       "id": "kaitenzushi",
