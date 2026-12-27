@@ -3029,7 +3029,9 @@
       "jp": "餃子",
       "desc": "Empanadillas a la plancha.",
       "price": "400–700 ¥",
-      "by": {}
+      "by": {
+        "Alberto": true
+      }
     },
     {
       "id": "omurice",
