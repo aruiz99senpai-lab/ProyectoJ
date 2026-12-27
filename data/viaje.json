@@ -3109,7 +3109,9 @@
       "jp": "たい焼き",
       "desc": "Pez de masa relleno de anko o crema, recién hecho.",
       "price": "200–300 ¥",
-      "by": {}
+      "by": {
+        "Alberto": true
+      }
     },
     {
       "id": "matcha",
