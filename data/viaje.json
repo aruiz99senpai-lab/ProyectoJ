@@ -3085,7 +3085,9 @@
       "jp": "おにぎり",
       "desc": "Bola de arroz con relleno. El envoltorio se abre siguiendo los números 1-2-3.",
       "price": "150–300 ¥",
-      "by": {}
+      "by": {
+        "Alberto": true
+      }
     },
     {
       "id": "nikuman",
