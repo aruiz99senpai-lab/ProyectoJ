@@ -3130,7 +3130,9 @@
       "jp": "メロンパン",
       "desc": "Bollo dulce con costra crujiente.",
       "price": "200–400 ¥",
-      "by": {}
+      "by": {
+        "Alberto": true
+      }
     },
     {
       "id": "crepe",
