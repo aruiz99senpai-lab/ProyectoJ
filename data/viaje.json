@@ -2956,7 +2956,9 @@
       "jp": "そば",
       "desc": "Fideos de alforfón, fríos con salsa o en caldo caliente.",
       "price": "600–1.500 ¥",
-      "by": {}
+      "by": {
+        "Alberto": true
+      }
     },
     {
       "id": "tempura",
